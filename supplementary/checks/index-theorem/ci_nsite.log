@@ -1,0 +1,13 @@
+zero roots 3 p0 -195567822265625/84 imag root? False nR(p) 1
+M0 {'nR': 1, 'r0pos': False, 'W': -6.558056190438732e+22, 'fires': False}
+M1 {'nR': 1, 'r0pos': False, 'W': -2.880665273709332e+23, 'fires': False}
+M2 {'nR': 1, 'r0pos': False, 'W': -6.568316961453945e+24, 'fires': False}
+M3 {'nR': 1, 'r0pos': False, 'W': -2.0073076423804344e+25, 'fires': False}
+E {'nR': 0, 'r0pos': True, 'W': -6.809041518319193e+24, 'fires': True, 'w': '7/3', 'q1': True, 'div': True, 'rest_nR': 0, 're_dl_dalpha': -0.2828616259073743}
+F {'nR': 1, 'r0pos': False, 'W': 2.9281179635532396e+24, 'fires': False}
+M0E {'nR': 1, 'r0pos': False, 'W': 5.268948770508997e+24, 'fires': False}
+M1E {'nR': 1, 'r0pos': False, 'W': 1.282815742534604e+24, 'fires': True, 'w': '7/12', 'q1': True, 'div': True, 'rest_nR': 1, 're_dl_dalpha': 0.02322382510878587}
+M2E {'nR': 2, 'r0pos': True, 'W': -8.052182467377668e+23, 'fires': False}
+M1F {'nR': 0, 'r0pos': True, 'W': -4.273962190012903e+22, 'fires': True, 'w': '13/12', 'q1': True, 'div': True, 'rest_nR': 0, 're_dl_dalpha': -0.019635185137074327}
+M2F {'nR': 1, 'r0pos': False, 'W': -4.533314643783197e+24, 'fires': False}
+M3F {'nR': 1, 'r0pos': False, 'W': 5.927662218418972e+22, 'fires': False}

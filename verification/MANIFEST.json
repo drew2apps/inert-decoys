@@ -1,0 +1,5225 @@
+{
+ "description": "Every file of the verification package (code, certificates, data, recorded outputs; not out/), with SHA-256. \"storage\": git (in the repository), zenodo (the layer certificates in data/), regenerated (written by the verifier, hash pinned).",
+ "files": [
+  {
+   "path": "README.md",
+   "sha256": "42748e146c4ee9a26976626d6941218c8e0170236faf33eefd9373a9d53d3d6f",
+   "bytes": 16196,
+   "statement": "documentation",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "STATEMENTS.md",
+   "sha256": "7dc301eca6a65c2cca8843f61f8ccaffd420e49a04a9135e080cae5a6954d04c",
+   "bytes": 20885,
+   "statement": "documentation",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "items.py",
+   "sha256": "a3183a5dd8c5477bf4f710bba24d97c1c7952c8eb8b7ede3a09f1bfa3a217d8d",
+   "bytes": 33738,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "requirements.txt",
+   "sha256": "7f25b0f46199e6277be95135025328448ab5d090cab683f5b4968399d49b9c46",
+   "bytes": 205,
+   "statement": "documentation",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "verify_all.py",
+   "sha256": "6b4dbb1f8fda657e08ba1398a7828004b07ea5a227933b26e06d4cf6a8ed463f",
+   "bytes": 7076,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "certs/charts/delta5_r_chart.spec.json",
+   "sha256": "eba7182c877a62070f8aa7c0333091263cd7781431c452c1f0cd41b10a006413",
+   "bytes": 429,
+   "statement": "chart spec: Delta5(r) > 0 where r6 > 0 (r Hurwitz on R0)",
+   "verifier": "checks/chart_images.py check delta5_r_chart",
+   "paper": "I Thm B.5",
+   "storage": "git"
+  },
+  {
+   "path": "certs/charts/y_fold_chart_A.spec.json",
+   "sha256": "aa1f9534584fa6a395e8fb86908fccd5bd220e4c8147dc1fdf1ad5bd2c266823",
+   "bytes": 1022,
+   "statement": "chart spec: Y > 0 at the folds, case A",
+   "verifier": "checks/chart_images.py check y_fold_chart_A",
+   "paper": "I Thm B.5",
+   "storage": "git"
+  },
+  {
+   "path": "certs/charts/y_fold_chart_B.spec.json",
+   "sha256": "439a07200b62caac709e6dd7edbc20ddc386d50e8c1db4cd8875ad1417426fba",
+   "bytes": 1072,
+   "statement": "chart spec: Y > 0 at the folds, case B",
+   "verifier": "checks/chart_images.py check y_fold_chart_B",
+   "paper": "I Thm B.5",
+   "storage": "git"
+  },
+  {
+   "path": "certs/dfc_face/q1_minus.json",
+   "sha256": "74703863f106b4786a17da0533c84ae78d4f826ddbe60a45a96849ec1e629867",
+   "bytes": 42111,
+   "statement": "Q1 >= 0 on the gate where L <= 0 and Q2 >= 0 (DFC face)",
+   "verifier": "checks/face_certificates.py q1_minus",
+   "paper": "I Prop. B.4 (Table 3)",
+   "storage": "git"
+  },
+  {
+   "path": "certs/dfc_face/q1_plus.json",
+   "sha256": "9874941b29099fbb72dadfa2132d2f68b613d5c6c77cb22c3937d2292a9a7a4d",
+   "bytes": 177827,
+   "statement": "Q1 >= 0 on the gate where L >= 0 (DFC face)",
+   "verifier": "checks/face_certificates.py q1_plus",
+   "paper": "I Prop. B.4 (Table 3)",
+   "storage": "git"
+  },
+  {
+   "path": "certs/dfc_face/q3.json",
+   "sha256": "fe08e5fd361dbdb628eefe08d71e6bf047b72bc9fa04c0c8e6dd58771172e971",
+   "bytes": 1397,
+   "statement": "Q3 >= 0 on the gate GB0 >= 0, T0 >= 0 (DFC face)",
+   "verifier": "checks/face_certificates.py q3",
+   "paper": "I Prop. B.4 (Table 3)",
+   "storage": "git"
+  },
+  {
+   "path": "certs/dfc_face/u2p.json",
+   "sha256": "57f6476f86db79d489bd55b1b5d64445216c0086398293b850983439db580ac3",
+   "bytes": 5283,
+   "statement": "U2' >= 0 on the gate (DFC face)",
+   "verifier": "checks/face_certificates.py u2p",
+   "paper": "I Prop. B.4 (Table 3)",
+   "storage": "git"
+  },
+  {
+   "path": "certs/dfc_face/w3.json",
+   "sha256": "3b8663b50afded922954d3199bb5bb32c5c85a89ec90f620f49e0638f62451a8",
+   "bytes": 161545,
+   "statement": "W3 >= 0 on the gate (DFC face)",
+   "verifier": "checks/face_certificates.py w3",
+   "paper": "I Prop. B.4 (Table 3)",
+   "storage": "git"
+  },
+  {
+   "path": "certs/dfc_face/w4p.json",
+   "sha256": "f4b9372d0cbf686352f8dfc356913a2210a1f8ef52a3e3424f92a6ed4918cf42",
+   "bytes": 92725,
+   "statement": "W4' >= 0 on the gate (DFC face)",
+   "verifier": "checks/face_certificates.py w4p",
+   "paper": "I Prop. B.4 (Table 3)",
+   "storage": "git"
+  },
+  {
+   "path": "certs/dfcr/affb_a_REc0.json",
+   "sha256": "0c62728196a4bb46b161efeefd3c34676dc8cde15e0c36b52e0bbd38937cb1a5",
+   "bytes": 232389,
+   "statement": "two-gate certificate -m1^2 Do-hat(zM) = sigma0 + sigma1 GB0 + sigma2 G2 on c2 = 0",
+   "verifier": "checks/window_dfcr.py",
+   "paper": "I Lemma B.8(a)",
+   "storage": "git"
+  },
+  {
+   "path": "certs/dfcr/m1_sigma1.json",
+   "sha256": "511d6d5a391a5bfb4cd4ed45fc4dcf60fcf9ea7f2ea8457bc374f7148b08488b",
+   "bytes": 8959,
+   "statement": "z0 >= delta1, DFC_R, whole orthant",
+   "verifier": "checks/lemma_m1.py",
+   "paper": "I remark after Prop. B.3",
+   "storage": "git"
+  },
+  {
+   "path": "certs/dfcr/q3_c2zero.json",
+   "sha256": "15cfa185306ba89663537330577599efb8a8e879863b71d0140a1438bf52d2b9",
+   "bytes": 85741,
+   "statement": "Q3 >= 0, DFC_R on the face c2 = 0",
+   "verifier": "checks/face_certificates_dfcr.py q3_c2zero",
+   "paper": "I Prop. B.9",
+   "storage": "git"
+  },
+  {
+   "path": "certs/dfcr/transR_ends_M3.json",
+   "sha256": "84d1da43b0964ddcdc1d47ea2f4bce4b6215be56b6b7668163ebae41ea2a37ca",
+   "bytes": 4504,
+   "statement": "gated certificate -Dh2^2 R1e(z0) = sigma0 + sigma1 V3 (ends of the transverse inequality)",
+   "verifier": "checks/window_dfcr.py",
+   "paper": "I Prop. B.10",
+   "storage": "git"
+  },
+  {
+   "path": "certs/dfcr/u2p_c2zero.json",
+   "sha256": "39af7a04af5aa3cfc2f6477ad62966ea058b69293c99140fe3eeacbc555a12a4",
+   "bytes": 13670,
+   "statement": "U >= 0, DFC_R on the face c2 = 0",
+   "verifier": "checks/face_certificates_dfcr.py u2p_c2zero",
+   "paper": "I Prop. B.9",
+   "storage": "git"
+  },
+  {
+   "path": "certs/dfcr/leaf3/n3_V3.json",
+   "sha256": "91f7442f9964b4653b97ef0d77c1ff50c687ae117c5b71cf762fdbcf934712d8",
+   "bytes": 1193,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "certs/dfcr/leaf3/qh1_T1.json",
+   "sha256": "0a486cf3303bec300f6b4ff7b58ec5cf609d059a18b1388b50f87810114a4bfa",
+   "bytes": 544678,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "certs/dfcr/leaf3/qh2_T1.json",
+   "sha256": "e65692e779bd13d1dfa96efd2fe035d7f8794ecb0f1429bc8c391565ac9be346",
+   "bytes": 2843,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "certs/dfcr/leaf3/qh3_T1.json",
+   "sha256": "9dc57ac3fb63a250f62bf0fe8e64036f9e52eca494e770434ea4c64931046772",
+   "bytes": 1900,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "certs/layer_compact/crateseg_k2_u8_k64.json",
+   "sha256": "6e018466f040023e12382f35e2c3d5ac2bf9d197f56433a2826cd41b9d02b839",
+   "bytes": 87088,
+   "statement": "compact layer segment certificate (rounded unknowns; exact correction by the verifier)",
+   "verifier": "checks/layer_certificates.py --set compact",
+   "paper": "II Thm 4.3",
+   "storage": "git"
+  },
+  {
+   "path": "certs/layer_compact/cseg_layer_u0_to_2_k64.json",
+   "sha256": "9a197de6eb3863fbeb4ceaa30ab28bb7f39fef1d4ae80a9d4f2dddaa98628ea7",
+   "bytes": 86924,
+   "statement": "compact layer segment certificate (rounded unknowns; exact correction by the verifier)",
+   "verifier": "checks/layer_certificates.py --set compact",
+   "paper": "II Thm 4.3",
+   "storage": "git"
+  },
+  {
+   "path": "certs/layer_compact/cseg_layer_u10_to_12_k64.json",
+   "sha256": "255abcf9971e5438ebad07d877e4b92c94d83b3c7a3ab13d7dfff8fd4b876c0a",
+   "bytes": 87834,
+   "statement": "compact layer segment certificate (rounded unknowns; exact correction by the verifier)",
+   "verifier": "checks/layer_certificates.py --set compact",
+   "paper": "II Thm 4.3",
+   "storage": "git"
+  },
+  {
+   "path": "certs/layer_compact/cseg_layer_u12_to_14_k64.json",
+   "sha256": "9a7b1340783a2b5890bd7cb5523fe5cf9aa511b0762052c4bad1b189859e8417",
+   "bytes": 88054,
+   "statement": "compact layer segment certificate (rounded unknowns; exact correction by the verifier)",
+   "verifier": "checks/layer_certificates.py --set compact",
+   "paper": "II Thm 4.3",
+   "storage": "git"
+  },
+  {
+   "path": "certs/layer_compact/cseg_layer_u14_to_15_k64.json",
+   "sha256": "84e470896d817d46b164de0258330551585f26f6ef0907a96486ee92293d1c41",
+   "bytes": 88532,
+   "statement": "compact layer segment certificate (rounded unknowns; exact correction by the verifier)",
+   "verifier": "checks/layer_certificates.py --set compact",
+   "paper": "II Thm 4.3",
+   "storage": "git"
+  },
+  {
+   "path": "certs/layer_compact/cseg_layer_u15_to_31over2_k64.json",
+   "sha256": "df19af4f2780694211470046397e3568299aba7ec8fb4d3240ca8bbd6ceaff6b",
+   "bytes": 88124,
+   "statement": "compact layer segment certificate (rounded unknowns; exact correction by the verifier)",
+   "verifier": "checks/layer_certificates.py --set compact",
+   "paper": "II Thm 4.3",
+   "storage": "git"
+  },
+  {
+   "path": "certs/layer_compact/cseg_layer_u17over2_to_9_k64.json",
+   "sha256": "7ef72d5f627d66ae891139744abe40e13b1ff3205c3f380107eddaae97b6fb53",
+   "bytes": 86789,
+   "statement": "compact layer segment certificate (rounded unknowns; exact correction by the verifier)",
+   "verifier": "checks/layer_certificates.py --set compact",
+   "paper": "II Thm 4.3",
+   "storage": "git"
+  },
+  {
+   "path": "certs/layer_compact/cseg_layer_u2_to_4_k64.json",
+   "sha256": "120d74c72939331b7af89f71c8fa1d15cdb5f47fd6c944afdb8f84746da6b2f4",
+   "bytes": 87310,
+   "statement": "compact layer segment certificate (rounded unknowns; exact correction by the verifier)",
+   "verifier": "checks/layer_certificates.py --set compact",
+   "paper": "II Thm 4.3",
+   "storage": "git"
+  },
+  {
+   "path": "certs/layer_compact/cseg_layer_u4_to_6_k64.json",
+   "sha256": "c7f6d828a1147d034c56a31abda6e1b522104bf5555509c5173c9096200bf255",
+   "bytes": 86920,
+   "statement": "compact layer segment certificate (rounded unknowns; exact correction by the verifier)",
+   "verifier": "checks/layer_certificates.py --set compact",
+   "paper": "II Thm 4.3",
+   "storage": "git"
+  },
+  {
+   "path": "certs/layer_compact/cseg_layer_u6_to_7_k64.json",
+   "sha256": "48f97650416174200d86dcaf3a305cb8309310ec843a53786742cfb6c910ff0c",
+   "bytes": 86720,
+   "statement": "compact layer segment certificate (rounded unknowns; exact correction by the verifier)",
+   "verifier": "checks/layer_certificates.py --set compact",
+   "paper": "II Thm 4.3",
+   "storage": "git"
+  },
+  {
+   "path": "certs/layer_compact/cseg_layer_u7_to_8_k64.json",
+   "sha256": "c637d5ef379e17cb4016fee516551203e9d2f29c3ad25f2773f516c20df576c1",
+   "bytes": 86886,
+   "statement": "compact layer segment certificate (rounded unknowns; exact correction by the verifier)",
+   "verifier": "checks/layer_certificates.py --set compact",
+   "paper": "II Thm 4.3",
+   "storage": "git"
+  },
+  {
+   "path": "certs/layer_compact/cseg_layer_u8_to_17over2_k64.json",
+   "sha256": "e188f97f2f1cb36460fc57b06085ecf933fd4a5aea7869b832b3e6616f744642",
+   "bytes": 86856,
+   "statement": "compact layer segment certificate (rounded unknowns; exact correction by the verifier)",
+   "verifier": "checks/layer_certificates.py --set compact",
+   "paper": "II Thm 4.3",
+   "storage": "git"
+  },
+  {
+   "path": "certs/layer_compact/cseg_layer_u9_to_10_k64.json",
+   "sha256": "5657938d72dfc54171a592d7cba0b3089a928baf1a245ee64a84a5bcb5b161a9",
+   "bytes": 87128,
+   "statement": "compact layer segment certificate (rounded unknowns; exact correction by the verifier)",
+   "verifier": "checks/layer_certificates.py --set compact",
+   "paper": "II Thm 4.3",
+   "storage": "git"
+  },
+  {
+   "path": "certs/nohopf/T_squares.json",
+   "sha256": "81a48f66e435e6675bac8daaa2338f602a083df478772caf739df8e80b14da2b",
+   "bytes": 146202,
+   "statement": "666 two-term squares k x^w (x^dp - x^dm)^2 with 2T = R + S, R >= 0 coefficientwise",
+   "verifier": "checks/nohopf_T.py",
+   "paper": "I Thm 2.1",
+   "storage": "git"
+  },
+  {
+   "path": "certs/scarce/fold_o2_eps3e-06.json",
+   "sha256": "251b40a67ed89f4c8f84496af5a457448a1df38bf00417f1c01dda89ea377654",
+   "bytes": 1686,
+   "statement": "weights: scarce-enzyme certificate for the fold-shaped class",
+   "verifier": "checks/scarce_enzyme.py fold",
+   "paper": "II Prop. 3.7",
+   "storage": "git"
+  },
+  {
+   "path": "certs/scarce/paper_eps7e-08.json",
+   "sha256": "0a4224b0d5969c106c797035944ab46d9e63d263b53094cd999e3e7bf2d04a26",
+   "bytes": 1250,
+   "statement": "weights and tube radii: scarce-enzyme certificate, first order, eps* = 7e-8",
+   "verifier": "checks/scarce_enzyme.py first",
+   "paper": "II Prop. 3.7",
+   "storage": "git"
+  },
+  {
+   "path": "certs/scarce/paper_o2_eps3e-06.json",
+   "sha256": "e98d5428a7c67e2ad6b4c040c589da3f16b6a92b876418a80041dbfd31830d85",
+   "bytes": 1709,
+   "statement": "weights and tube radii: scarce-enzyme certificate, second order, eps* = 3e-6",
+   "verifier": "checks/scarce_enzyme.py second",
+   "paper": "II Prop. 3.7",
+   "storage": "git"
+  },
+  {
+   "path": "certs/scarce/tube2_fold_eps3e-06_d8.json",
+   "sha256": "13324477f2197dfef0b928f9b15718f2543eaf6280e9e077745fa0601e88c3e6",
+   "bytes": 681,
+   "statement": "tube data for the fold-shaped class (input of the certificate search; not read by the verifier)",
+   "verifier": "-",
+   "paper": "II Prop. 3.7",
+   "storage": "git"
+  },
+  {
+   "path": "certs/stable_points/cex_NINE_MpE_cand_NINE_MpE_2.json_0.json",
+   "sha256": "5369f01c75b2a5cdb3c622db7fe14d8c46102280c4e117a7009898771049c216",
+   "bytes": 7710,
+   "statement": "exact stable-core points with a decoy-induced simple imaginary pair (reaction lists, rates, state, omega)",
+   "verifier": "checks/stable_points.py",
+   "paper": "I Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "certs/stable_points/cex_NINE_Mp_cand_NINE_Mp_11.json_0.json",
+   "sha256": "ac4dd0e2a42ef4662d2dba3cb9bfc6caf5c0bfda8c94fa471d660f8c38414230",
+   "bytes": 7788,
+   "statement": "exact stable-core points with a decoy-induced simple imaginary pair (reaction lists, rates, state, omega)",
+   "verifier": "checks/stable_points.py",
+   "paper": "I Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "certs/stable_points/cex_NINE_R_E_cand_NINE_R_E_12.json_0.json",
+   "sha256": "da2707f67ad958338e0c7398f409140cfa692de7d58440cf9bb7fc7fc45f50eb",
+   "bytes": 11136,
+   "statement": "exact stable-core points with a decoy-induced simple imaginary pair (reaction lists, rates, state, omega)",
+   "verifier": "checks/stable_points.py",
+   "paper": "I Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "certs/stable_points/cex_NINE_R_MpE_cand_NINE_R_MpE_12.json_0.json",
+   "sha256": "db2867db5ae32f0d07d5d676fdcdf40eb94fa2ec7e3dc2682526345faa2df1ac",
+   "bytes": 9605,
+   "statement": "exact stable-core points with a decoy-induced simple imaginary pair (reaction lists, rates, state, omega)",
+   "verifier": "checks/stable_points.py",
+   "paper": "I Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "certs/stable_points/cex_NINE_R_Mp_cand_NINE_R_Mp_12.json_0.json",
+   "sha256": "1cd9c419ef4d73f964e3534783e618175e64f64a5d7425d6b6ba6551af9471c7",
+   "bytes": 9468,
+   "statement": "exact stable-core points with a decoy-induced simple imaginary pair (reaction lists, rates, state, omega)",
+   "verifier": "checks/stable_points.py",
+   "paper": "I Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "certs/stable_points/cex_bt_NINE_E.json",
+   "sha256": "d6082c21f405e3ec725e3dbc3178a1ca9b5c124ee87580a4d17709117b7d786c",
+   "bytes": 6511,
+   "statement": "exact stable-core points with a decoy-induced simple imaginary pair (reaction lists, rates, state, omega)",
+   "verifier": "checks/stable_points.py",
+   "paper": "I Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "certs/stable_points/cex_lowspread_NINE_E.json",
+   "sha256": "ffe3ff0ebc75c1c7d6b5b43f6b15fa0cc734e258c745326a300bc0496cfcfcb0",
+   "bytes": 13964,
+   "statement": "exact stable-core points with a decoy-induced simple imaginary pair (reaction lists, rates, state, omega)",
+   "verifier": "checks/stable_points.py",
+   "paper": "I Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "certs/stable_points/cex_lowspread_NINE_Mp.json",
+   "sha256": "43cd2a84f554b3baa142b3e5216398a14a7c7d29f2dafd8039a71a560551ad76",
+   "bytes": 11002,
+   "statement": "exact stable-core points with a decoy-induced simple imaginary pair (reaction lists, rates, state, omega)",
+   "verifier": "checks/stable_points.py",
+   "paper": "I Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "certs/stable_points/cex_lowspread_NINE_MpE.json",
+   "sha256": "940b13fbe4388a008c3d58dbee9f0d6bff931ac5e7f589eb0e743038696c8252",
+   "bytes": 7151,
+   "statement": "exact stable-core points with a decoy-induced simple imaginary pair (reaction lists, rates, state, omega)",
+   "verifier": "checks/stable_points.py",
+   "paper": "I Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "certs/stable_points/cex_mirror_NINE_F.json",
+   "sha256": "6383aa48504a4b4f360d4232f345900d71e454a2d58db3da923951e66879be69",
+   "bytes": 2236,
+   "statement": "exact stable-core points with a decoy-induced simple imaginary pair (reaction lists, rates, state, omega)",
+   "verifier": "checks/stable_points.py",
+   "paper": "I Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "certs/stable_points/cex_mirror_NINE_R_F.json",
+   "sha256": "aaa0bbb0ecbc1b90b2afa5b67c73b2c5552b371da79d456be18e41b76f30b5e6",
+   "bytes": 5859,
+   "statement": "exact stable-core points with a decoy-induced simple imaginary pair (reaction lists, rates, state, omega)",
+   "verifier": "checks/stable_points.py",
+   "paper": "I Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "certs/stable_points/cex_nice_NINE_MpE.json",
+   "sha256": "2d6285141acf4164d3390113ce39aa8c70aa621c738675f01352b67b6bddeb87",
+   "bytes": 9965,
+   "statement": "exact stable-core points with a decoy-induced simple imaginary pair (reaction lists, rates, state, omega)",
+   "verifier": "checks/stable_points.py",
+   "paper": "I Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "certs/stable_points/cex_nice_NINE_MpF.json",
+   "sha256": "ce3bc3b354a0c4d45ddc3e0d5e016c77dbbc263d038c005144aeb5eff176b39e",
+   "bytes": 11187,
+   "statement": "exact stable-core points with a decoy-induced simple imaginary pair (reaction lists, rates, state, omega)",
+   "verifier": "checks/stable_points.py",
+   "paper": "I Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "certs/stable_points/cex_nice_NINE_R_MpF.json",
+   "sha256": "616d9abbb9ccec2b5dafa83d0b81ef7faa0e091458fe13e5f73ddcf9883889cd",
+   "bytes": 10786,
+   "statement": "exact stable-core points with a decoy-induced simple imaginary pair (reaction lists, rates, state, omega)",
+   "verifier": "checks/stable_points.py",
+   "paper": "I Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "certs/stable_points/check_converted.json",
+   "sha256": "1cd28c01343723dfc03810dd5ed6c79e80ebed98315aef35c7da56543857049b",
+   "bytes": 17079,
+   "statement": "exact stable-core points with a decoy-induced simple imaginary pair (reaction lists, rates, state, omega)",
+   "verifier": "checks/stable_points.py",
+   "paper": "I Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "certs/witnesses/h2_tight_points.json",
+   "sha256": "c134c0f9137308617c6cef046a39b9fb7578d29f97132efb1aed3fe494f8c5c6",
+   "bytes": 8916,
+   "statement": "exact points of R0 (DFC_R) where (R2) holds with relative gap down to 1.3e-11 (evidence)",
+   "verifier": "checks/witness_points.py",
+   "paper": "I App. D item 3 (evidence)",
+   "storage": "git"
+  },
+  {
+   "path": "certs/witnesses/h2rp_negative_R0.json",
+   "sha256": "a0ca60659b44d02369e2e4ee96f68ceb16f1a25af7a14d9d7efa2b54e804a00e",
+   "bytes": 468,
+   "statement": "exact point of R0 (DFC_R) with P_delta < 0 while (R2) holds (counterexample to a sufficient condition)",
+   "verifier": "checks/witness_points.py",
+   "paper": "I App. D item 3 (evidence)",
+   "storage": "git"
+  },
+  {
+   "path": "checks/bt_point.py",
+   "sha256": "1307a8af1a5cc5217a98f97463ed7ec621817b6c02a940cd6e74f3e656cf4864",
+   "bytes": 6253,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/builders_agree.py",
+   "sha256": "7a6cc58124ab915bf86e0080c661dc0ddcca3e403cc056a520ae014bc69acc94",
+   "bytes": 2422,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/chart_images.py",
+   "sha256": "6754c0b54dcd794d487c0d56251b9cf19b1c338168671649a14e08d6c9eabc14",
+   "bytes": 6420,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/chart_maps.py",
+   "sha256": "fc59f8cbc06c0dbbe830413190bb88b4c194bbf79a6006fde6d2604250364a42",
+   "bytes": 16546,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/coefficientwise.py",
+   "sha256": "dc70ad9cb89435f1bb79d1301d1c0283de69d31515f084a28494a319d499b284",
+   "bytes": 2847,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/companion_checks.py",
+   "sha256": "b9e1e75bcd229fac91811d4117c0cd4ee2eb5917fec34c471632659d4220cb9f",
+   "bytes": 20074,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/d6pos.py",
+   "sha256": "40e1c18e7a3a3ae3a13a532f51af95141de342a9d738f0b429b139858fadda16",
+   "bytes": 3460,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/design_hopf.py",
+   "sha256": "3d914814577f5e5cd0a7c4efc5a67080462106bcc2b1023c5334ae962abc04af",
+   "bytes": 3676,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/design_lyapunov.py",
+   "sha256": "740dde048ff5c25ad3cf68f7fa70983be475267205399378e20a98b6885bad53",
+   "bytes": 7663,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/dfcr_charts.py",
+   "sha256": "d217df1d076c07e9755c9d0971874b0b4e3d8e27683a0d6148d6fe347b3d7aa4",
+   "bytes": 3332,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/dfcr_r6.py",
+   "sha256": "8bf081ed0f40543d4bfc4b389d84ce4b2fa778f72e321802f675c5668de86d9c",
+   "bytes": 2415,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/dq_negative.py",
+   "sha256": "26643d68da9f65d724e709af241e2b2c2169562b02166c678ea6c2ea818795ea",
+   "bytes": 1455,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/face_certificates.py",
+   "sha256": "e1ac0f6cec6733385a79e93fd90419e88d7f29dda226174d6b2409e13cd593fd",
+   "bytes": 4941,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/face_certificates_dfcr.py",
+   "sha256": "b9173a71229626a17e3516ded9f3b5802f34c80efa37994c698950cb0fcf81c1",
+   "bytes": 4941,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/fb_charts.py",
+   "sha256": "751d94a099752a8c8d19f9c559acd78c3927bce86f2966e55050e1b9c1e00c2e",
+   "bytes": 5588,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/identities.py",
+   "sha256": "ae920380943285ce81abbb6e46896b5af15a5ba935d794579ad6add835c67710",
+   "bytes": 8093,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/layer_certificates.py",
+   "sha256": "52d05c44e48b0fa095c15ca742430b972c3e35fc641c6982b7a41fd43a029b2e",
+   "bytes": 7883,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/leaf3_cert.py",
+   "sha256": "50b867802c234b7e834ee2b7161b9aa06628d6c1f7a9a9786e4b6597abbe4298",
+   "bytes": 3321,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/lean_build.py",
+   "sha256": "b47cf5fbec11cf62d5cf48e714c55dc4e59a819567e1d9bb1641c981be2c9439",
+   "bytes": 617,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/lemma_m1.py",
+   "sha256": "6b455fecca5aa30691eb27f0780686f92db680b99661d03af6a0ccf48b09e9d2",
+   "bytes": 1897,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/manifest_check.py",
+   "sha256": "17e55f85ef4612544c0f93c13e7ed8c685ff4813a1664926161825bf2ec369f9",
+   "bytes": 2225,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/nohopf_T.py",
+   "sha256": "75b75e0e3d42ade402dc3e3ab29b61c9d648684db5d188632d47cbd1432a8aa6",
+   "bytes": 8663,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/nohopf_impl2.py",
+   "sha256": "bfe6e8218a8668c91ebe24e82b5f0715fa8aecb1a45a355e03eda74aa89c074a",
+   "bytes": 1140,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/nsite_all.py",
+   "sha256": "831c4f21cda85759b3f6780ff2dc8b9adf727070b25ded16311127d914fabc9d",
+   "bytes": 6330,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/pencil.py",
+   "sha256": "859b41c10492cf47dd5081e36be3dfcdb53967a960370e7013b7a9073ae404f4",
+   "bytes": 6640,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/pencil_d34.py",
+   "sha256": "600d4a63b10692337092f0a94d6f569072a48f677115581b8f676948185bbbaa",
+   "bytes": 2123,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/pencil_sliced.py",
+   "sha256": "65694287e3080031e8508ee142b07a2775fab71a9c41318de675ee993f0d1b11",
+   "bytes": 4447,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/r2r_face.py",
+   "sha256": "484b2368dd96f8aaa4f3463530f8b1bd99addda5e1c31b55d5f2638cfca83220",
+   "bytes": 3494,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/relax_cert.py",
+   "sha256": "61739190b23d846c236a01f6d2d4ecbeee0ebe03e04748c5a9a5246b986ea084",
+   "bytes": 6488,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/relax_indep.py",
+   "sha256": "93a4417c6f601595ce28722c5384e203e9d1ec77b6f6467781ef13467ed01309",
+   "bytes": 1172,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/relax_landing.py",
+   "sha256": "6cec25a41d181b27c19b046095ed568f124d1b8d3d7df24f9f631f8ebd212695",
+   "bytes": 3724,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/scarce_enzyme.py",
+   "sha256": "2d2684ef6903ffcc91c0b22ff660f46a0acf984e82ea0981d0031715f0a544fd",
+   "bytes": 1999,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/scarce_mu0.py",
+   "sha256": "23656ac09f2b17205f6ef9948e8c267d1323914ac7e212b0b3a94f6010f86d77",
+   "bytes": 1765,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/second_exact.py",
+   "sha256": "5a9deaedb2e2c75ee09f88f3bff698e13482c5d81039469962f1700faadb6751",
+   "bytes": 10478,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/sign_lemmas.py",
+   "sha256": "355c23249a5b6418d57e01ebeed84e92276de92d06020c5800078dfe366804d9",
+   "bytes": 4946,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/slow_flow.py",
+   "sha256": "badd373d400c51a3bcfdd871c67516a01c79d2753047074c91598b0a72716ae0",
+   "bytes": 3399,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/ss_counts.py",
+   "sha256": "2de62ac2c5693df191b5563ae6589997baf9a10bf8935611942681f0c1493c09",
+   "bytes": 3610,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/stable_points.py",
+   "sha256": "827f6b201591f5200695c569b0e8d19cb08fe2816b3f97e787575b77d46b0138",
+   "bytes": 4827,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/validated_orbit.py",
+   "sha256": "cd34aa55c10562597d5085e36cbfdb2b14f362048e984cb851a73c1f9566efee",
+   "bytes": 2669,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/window_dfcr.py",
+   "sha256": "ef20730230776a7a6751f989b3366f0ee3080f549baa722572706b8584a5fab8",
+   "bytes": 7407,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/witness_points.py",
+   "sha256": "5859d6ca52a69d0108e2871fc460fa1067e766bf2424ba9ce9ba9089ed8d33d0",
+   "bytes": 4430,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/bt/bt.py",
+   "sha256": "daabe76006109dad10364c48191e620948a1c51dbd73ace43c79f9e97fdd51ba",
+   "bytes": 2815,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/bt/bt_check2.py",
+   "sha256": "de2fa16ed675421c97179db61ccbbe18d29f82e817ff078d696c48f7befac8a8",
+   "bytes": 2070,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/bt/double_zero_example.json",
+   "sha256": "990358792d8826690a260e8767ec8aba7c430222436e77491012dfbb908913ca",
+   "bytes": 740,
+   "statement": "Example 2.5 with the binder on MpE at the double zero (reactions, rates, state)",
+   "verifier": "checks/bt_point.py",
+   "paper": "I Example 2.5, Prop. 3.2",
+   "storage": "git"
+  },
+  {
+   "path": "checks/companion/src/checks/decoy-unification/check_lib.py",
+   "sha256": "cc0a0955fad9a3d6ad8293836a0931670177afeb50be948299384e445c141915",
+   "bytes": 1695,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/companion/src/checks/decoy-unification/check_thirdsite.out",
+   "sha256": "150ba3c860233dcf1f7e91e5f083d3a74abe3131e34327ea9652a9f334abfaa7",
+   "bytes": 1579,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/companion/src/checks/decoy-unification/check_thirdsite.py",
+   "sha256": "f6479c3274a1211a4e596d2edd30bc12634ebee58bce292c21fcee43e9dc3575",
+   "bytes": 3618,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/companion/src/checks/decoy-unification/check_witness.out",
+   "sha256": "9a52553b856adb294ee4c31f0dc382387b295e9484a98f7993d2a837a40967cd",
+   "bytes": 1549,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/companion/src/checks/decoy-unification/check_witness.py",
+   "sha256": "8e3bdd9a48efa6ea25d3e58eff4c5ddfe12a9bdff3011d33832fb6d4cbb5b63f",
+   "bytes": 6576,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/companion/src/checks/decoy-unification/input_3site_irreversible.json",
+   "sha256": "6766eed9d042a26fc83821f8ec98336699218c0539dac33061dd620afcd78bb0",
+   "bytes": 1648,
+   "statement": "exact witness data (state, fluxes, bracket) read by the check",
+   "verifier": "checks/companion_checks.py cascade / nsite3",
+   "paper": "III Rem. 27, Sec. 10",
+   "storage": "git"
+  },
+  {
+   "path": "checks/companion/src/checks/decoy-unification/input_4site_reversible.json",
+   "sha256": "6e6a9824efe2ca919802648f8f78d58ad5d89529c21d6aed0af2f3e043b77f39",
+   "bytes": 1979,
+   "statement": "exact witness data (state, fluxes, bracket) read by the check",
+   "verifier": "checks/companion_checks.py cascade / nsite3",
+   "paper": "III Rem. 27, Sec. 10",
+   "storage": "git"
+  },
+  {
+   "path": "checks/companion/src/checks/decoy-unification/input_witness.json",
+   "sha256": "d206c4d5521399b8b955e12779577e2a71733fb2b7416a6f0c67e18da003cfe8",
+   "bytes": 2001,
+   "statement": "exact witness data (state, fluxes, bracket) read by the check",
+   "verifier": "checks/companion_checks.py cascade / nsite3",
+   "paper": "III Rem. 27, Sec. 10",
+   "storage": "git"
+  },
+  {
+   "path": "checks/companion/src/checks/index-theorem/census_recheck.json",
+   "sha256": "c33858cdb48a418db9b59cf2f9473ec71e100b9b2e45c88d7100aab2c857cfc0",
+   "bytes": 18816,
+   "statement": "recorded output of a companion check (a rerun must reproduce it) or its input",
+   "verifier": "checks/companion_checks.py",
+   "paper": "III",
+   "storage": "git"
+  },
+  {
+   "path": "checks/companion/src/checks/index-theorem/cex_rebuild.json",
+   "sha256": "9b78d3f79441ef16ba28f10a71e3a36044e4921769862a7361d9cfa969944374",
+   "bytes": 1846,
+   "statement": "recorded output of a companion check (a rerun must reproduce it) or its input",
+   "verifier": "checks/companion_checks.py",
+   "paper": "III",
+   "storage": "git"
+  },
+  {
+   "path": "checks/companion/src/checks/index-theorem/checklib.py",
+   "sha256": "a8103109e7ccbe35c53ffa69431b1f9d793b44356f50e1a3fa7413b089188876",
+   "bytes": 9006,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/companion/src/checks/index-theorem/mk_M_MKP3.json",
+   "sha256": "dfb87de71ee35a2251bc72b7a58f2576a7cc2bbbeba080e97bcc7b7cc74b8e01",
+   "bytes": 562,
+   "statement": "recorded output of a companion check (a rerun must reproduce it) or its input",
+   "verifier": "checks/companion_checks.py",
+   "paper": "III",
+   "storage": "git"
+  },
+  {
+   "path": "checks/companion/src/checks/index-theorem/mk_Mp_MAPKK.json",
+   "sha256": "58069022bb28a7df1226593f2c24b39590105c66b46c16110624c6fb1f7fc108",
+   "bytes": 564,
+   "statement": "recorded output of a companion check (a rerun must reproduce it) or its input",
+   "verifier": "checks/companion_checks.py",
+   "paper": "III",
+   "storage": "git"
+  },
+  {
+   "path": "checks/companion/src/checks/index-theorem/mk_Mp_MKP3.json",
+   "sha256": "95cc2500500ea0e72c79ce6be9cb49b8db6b80f99677f58c382e39838d05d010",
+   "bytes": 562,
+   "statement": "recorded output of a companion check (a rerun must reproduce it) or its input",
+   "verifier": "checks/companion_checks.py",
+   "paper": "III",
+   "storage": "git"
+  },
+  {
+   "path": "checks/companion/src/checks/index-theorem/mk_core.json",
+   "sha256": "2b4f4021d349bf8faad0d6849aee4417cb3c767f5e57d51b9b919e3c7cbed6cc",
+   "bytes": 561,
+   "statement": "recorded output of a companion check (a rerun must reproduce it) or its input",
+   "verifier": "checks/companion_checks.py",
+   "paper": "III",
+   "storage": "git"
+  },
+  {
+   "path": "checks/companion/src/checks/index-theorem/nsite3_recheck.json",
+   "sha256": "01949513be601c57ffd395edd323162cf6ffd5664c95969ee3e0e6b11eb1bc9b",
+   "bytes": 1488,
+   "statement": "recorded output of a companion check (a rerun must reproduce it) or its input",
+   "verifier": "checks/companion_checks.py",
+   "paper": "III",
+   "storage": "git"
+  },
+  {
+   "path": "checks/companion/src/checks/index-theorem/tN_seed11.json",
+   "sha256": "5031ff4c5d204208900b70087dbd349f1439deb03cff7675f75ae823ae4cd271",
+   "bytes": 713,
+   "statement": "recorded output of a companion check (a rerun must reproduce it) or its input",
+   "verifier": "checks/companion_checks.py",
+   "paper": "III",
+   "storage": "git"
+  },
+  {
+   "path": "checks/companion/src/checks/index-theorem/tN_seed2.json",
+   "sha256": "858f99cf558e0a3d0c09caa4f6b91921ffabc5ff9be561326a0fa49e20f3b5b1",
+   "bytes": 714,
+   "statement": "recorded output of a companion check (a rerun must reproduce it) or its input",
+   "verifier": "checks/companion_checks.py",
+   "paper": "III",
+   "storage": "git"
+  },
+  {
+   "path": "checks/companion/src/checks/index-theorem/tN_seed3.json",
+   "sha256": "ef8fb7e67c1f1be8397419ebc28fd4f37ee1201646a9fc6593d81ecb860754c5",
+   "bytes": 1460,
+   "statement": "recorded output of a companion check (a rerun must reproduce it) or its input",
+   "verifier": "checks/companion_checks.py",
+   "paper": "III",
+   "storage": "git"
+  },
+  {
+   "path": "checks/companion/src/checks/index-theorem/t_N.py",
+   "sha256": "851fb7ce7a401734efdfc43155af777e2dcbfa0a09925f7f2683e7d40b58864a",
+   "bytes": 5327,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/companion/src/checks/index-theorem/t_census.py",
+   "sha256": "edd3c16fcc8f84c1332b192b8f98d1111592ddb0de81010c8c7de32cb2ee14bc",
+   "bytes": 4430,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/companion/src/checks/index-theorem/t_cex.py",
+   "sha256": "d0bdbf4e5e0dcd42068e7709f11fc730d7363f17394afd332a6c3a2e41a236ca",
+   "bytes": 4744,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/companion/src/checks/index-theorem/t_mk.py",
+   "sha256": "7df7beb9aaba06a3958315df6ad422ccb4f2ef5f8f67f6a077df4fd876c49e2f",
+   "bytes": 5656,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/companion/src/checks/index-theorem/t_nsite.py",
+   "sha256": "9d6a18fe9e6b3fcd72c5b2a3f15a8e187666ca765f9b55404ae99b5c7cc3eeff",
+   "bytes": 1570,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/companion/src/checks/sign-lemmas-and-witnesses/nsite3_nofire_saddle.json",
+   "sha256": "4e5d3e5b1bcb3f93b19b11c39db3403568aab1a9240848b57472b2617ada4415",
+   "bytes": 532,
+   "statement": "recorded output of a companion check (a rerun must reproduce it) or its input",
+   "verifier": "checks/companion_checks.py",
+   "paper": "III",
+   "storage": "git"
+  },
+  {
+   "path": "checks/companion/src/checks/stable-core-firing/check_decide.py",
+   "sha256": "a1a7ab57bbbf14b812cf0aaf1630269a47b485bb5155594ff1bd33e0fd242a98",
+   "bytes": 3472,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/companion/src/checks/stable-core-firing/checklib.py",
+   "sha256": "f6c7d4ee8a0643fec9239fe23e261ed0d122a7606f6e20687b393e83532d4776",
+   "bytes": 7202,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/companion/src/data/extraction.json",
+   "sha256": "285e77286b9f98469d8391a88b9c10c3908670bc3fa59f4f0f51b3895cad01ad",
+   "bytes": 1222127,
+   "statement": "published-model data (reactions, stored witness points) read by the census check",
+   "verifier": "checks/companion_checks.py census",
+   "paper": "III Sec. 10",
+   "storage": "git"
+  },
+  {
+   "path": "checks/companion/src/data/verdicts.json",
+   "sha256": "bd1e30a5ba54c3ef0464686756b1d82ff59020faabcfb61ee7d364c6c2689792",
+   "bytes": 124289,
+   "statement": "published-model data (reactions, stored witness points) read by the census check",
+   "verifier": "checks/companion_checks.py census",
+   "paper": "III Sec. 10",
+   "storage": "git"
+  },
+  {
+   "path": "checks/companion/src/results/decoy-criterion/qlib.py",
+   "sha256": "334654794efa85410091671160715dedf8455fe829d83e1a25cb52645005a9d7",
+   "bytes": 5122,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/companion/src/results/index-theorem/census_full.json",
+   "sha256": "2d0c571d8b87a2ce64444badfe90bdd13a581bcc135dc55077297377ec9955a0",
+   "bytes": 12440,
+   "statement": "recorded output of a companion check (a rerun must reproduce it) or its input",
+   "verifier": "checks/companion_checks.py",
+   "paper": "III",
+   "storage": "git"
+  },
+  {
+   "path": "checks/companion/src/results/index-theorem/g_census.py",
+   "sha256": "20f52f51f87c37c390d63625bbffca1bbf51f79a2ba51fa7431a3e992ef9c0f3",
+   "bytes": 2764,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/companion/src/results/index-theorem/g_mk.py",
+   "sha256": "f041a433a52a6423b09eb45f76143926cd7ca635c68fe1d7db42e8096df2d18c",
+   "bytes": 4554,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/companion/src/results/index-theorem/g_nofire2.py",
+   "sha256": "0301fdb4c5021063e602168057a89bf3741cd757e7ec34b0d54a680c3f90b689",
+   "bytes": 1503,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/companion/src/results/index-theorem/gfast.py",
+   "sha256": "48f3fa80ad680b84c2e21861784eb876ef9f548db0d99e6b100b88945887615e",
+   "bytes": 6003,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/companion/src/results/index-theorem/glib.py",
+   "sha256": "b6fe7d2e15371d5f86cc1f1dd216a5dab827cb967dbe7b650d4262dfeb7da65e",
+   "bytes": 2037,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/companion/src/results/index-theorem/mk_clamped_M.json",
+   "sha256": "ab798a59290f40196d697ce1767be0c01d1ab6b36ed8bf6685f7765730b767ed",
+   "bytes": 594,
+   "statement": "recorded output of a companion check (a rerun must reproduce it) or its input",
+   "verifier": "checks/companion_checks.py",
+   "paper": "III",
+   "storage": "git"
+  },
+  {
+   "path": "checks/companion/src/results/index-theorem/mk_clamped_MAPKK.json",
+   "sha256": "d035110dd8647fbee9d9b287d3dd4985b73dfae91669267e2cc2c928fa4ab9a4",
+   "bytes": 598,
+   "statement": "recorded output of a companion check (a rerun must reproduce it) or its input",
+   "verifier": "checks/companion_checks.py",
+   "paper": "III",
+   "storage": "git"
+  },
+  {
+   "path": "checks/companion/src/results/index-theorem/mk_clamped_MKP3.json",
+   "sha256": "4f65dd36d3363e2af93d6c3b56142b8b7f28a9f034ee207d305a96593e7edce3",
+   "bytes": 596,
+   "statement": "recorded output of a companion check (a rerun must reproduce it) or its input",
+   "verifier": "checks/companion_checks.py",
+   "paper": "III",
+   "storage": "git"
+  },
+  {
+   "path": "checks/companion/src/results/index-theorem/mk_clamped_M_MAPKK.json",
+   "sha256": "92240d4d0f49dee84ea1dec4ec6f2b8e9987271c6bf7c626a4d9695e1e0ac7c7",
+   "bytes": 601,
+   "statement": "recorded output of a companion check (a rerun must reproduce it) or its input",
+   "verifier": "checks/companion_checks.py",
+   "paper": "III",
+   "storage": "git"
+  },
+  {
+   "path": "checks/companion/src/results/index-theorem/mk_clamped_M_MKP3.json",
+   "sha256": "bf0adef51b67f8d19211dfe5e5541fea538f8aaf310e74697b958078757f3a06",
+   "bytes": 599,
+   "statement": "recorded output of a companion check (a rerun must reproduce it) or its input",
+   "verifier": "checks/companion_checks.py",
+   "paper": "III",
+   "storage": "git"
+  },
+  {
+   "path": "checks/companion/src/results/index-theorem/mk_clamped_Mp.json",
+   "sha256": "73a38dd99a3ef27ad00d3546885c207772dd90e3da61f8a93d2a4de412e63d28",
+   "bytes": 595,
+   "statement": "recorded output of a companion check (a rerun must reproduce it) or its input",
+   "verifier": "checks/companion_checks.py",
+   "paper": "III",
+   "storage": "git"
+  },
+  {
+   "path": "checks/companion/src/results/index-theorem/mk_clamped_Mp_MAPKK.json",
+   "sha256": "d6a9a110e79b1336f6443ea80f109f32261b26bc69435ced618f81b96751eb98",
+   "bytes": 601,
+   "statement": "recorded output of a companion check (a rerun must reproduce it) or its input",
+   "verifier": "checks/companion_checks.py",
+   "paper": "III",
+   "storage": "git"
+  },
+  {
+   "path": "checks/companion/src/results/index-theorem/mk_clamped_Mp_MKP3.json",
+   "sha256": "2794985e277b394b8ff5e18aa0a8f265df3895930641b1143acd07cb4535c596",
+   "bytes": 600,
+   "statement": "recorded output of a companion check (a rerun must reproduce it) or its input",
+   "verifier": "checks/companion_checks.py",
+   "paper": "III",
+   "storage": "git"
+  },
+  {
+   "path": "checks/companion/src/results/index-theorem/mk_clamped_Mp_MKP3_dep.json",
+   "sha256": "d5ba6a5e4689fcb8036d58b28f6314c280d2a97bdd33e66da63d68c7670b4838",
+   "bytes": 607,
+   "statement": "recorded output of a companion check (a rerun must reproduce it) or its input",
+   "verifier": "checks/companion_checks.py",
+   "paper": "III",
+   "storage": "git"
+  },
+  {
+   "path": "checks/companion/src/results/index-theorem/mk_clamped_Mpp.json",
+   "sha256": "8b370a4850a26dc2ba51133d43e05cfdbe1a80f56aa34e0738b1e6b3dfff3624",
+   "bytes": 597,
+   "statement": "recorded output of a companion check (a rerun must reproduce it) or its input",
+   "verifier": "checks/companion_checks.py",
+   "paper": "III",
+   "storage": "git"
+  },
+  {
+   "path": "checks/companion/src/results/index-theorem/mk_clamped_Mpp_MKP3.json",
+   "sha256": "6fac467355e8ee108ef694f801bef28e3e95aeacf92a968d8b0fcee1896cf7e3",
+   "bytes": 602,
+   "statement": "recorded output of a companion check (a rerun must reproduce it) or its input",
+   "verifier": "checks/companion_checks.py",
+   "paper": "III",
+   "storage": "git"
+  },
+  {
+   "path": "checks/companion/src/results/index-theorem/mk_clamped_core.json",
+   "sha256": "087276f5ba2e0937129dcb48c77842e41169721173b7641bcbf554afb7ae8f0d",
+   "bytes": 598,
+   "statement": "recorded output of a companion check (a rerun must reproduce it) or its input",
+   "verifier": "checks/companion_checks.py",
+   "paper": "III",
+   "storage": "git"
+  },
+  {
+   "path": "checks/companion/src/results/index-theorem/nofire_saddle_recheck.json",
+   "sha256": "27852db7feac00ef119b00044d2b0ee3400cf0f6db022b7644a2ca66f9bb56ad",
+   "bytes": 11431,
+   "statement": "recorded output of a companion check (a rerun must reproduce it) or its input",
+   "verifier": "checks/companion_checks.py",
+   "paper": "III",
+   "storage": "git"
+  },
+  {
+   "path": "checks/companion/src/results/markevich-no-hopf/rmodel.py",
+   "sha256": "d06238f8c6c7a3fe528043d3d5d5508114aedb46092372268ca72e5cb61cc45c",
+   "bytes": 5763,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/companion/src/results/markevich-no-hopf/symb.py",
+   "sha256": "26169008bd0056fb9271322b94c6bdc5c84b2194586bcc17334b2b65cb299c0e",
+   "bytes": 6008,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/companion/src/results/sign-lemmas-and-witnesses/beyond/thmD.py",
+   "sha256": "b94b9eb0c79c2dfc9ddb9684343dbf6fdbb2f27382ad8ab34ae2ed1c925ff7de",
+   "bytes": 8276,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/companion/src/results/stable-core-firing/c_polys.py",
+   "sha256": "16bad98e98c6aa0e1a7b7701e338b178beafc693db6eed54417da4d2391243d9",
+   "bytes": 1704,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/companion/src/results/stable-core-firing/clib.py",
+   "sha256": "2023daea346b4abf0f8d911506a64293ad898e8dd7d157e01270a8e6a1b9e1ef",
+   "bytes": 3078,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/companion/src/results/stable-core-firing/verify_one.py",
+   "sha256": "9e8780dffe9dbfbccd1d7ee9b9cbf89b464fb4e063051907c297bf307abbdc38",
+   "bytes": 2824,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/companion/src/studies/nsite-hopf/CycleHopfLib.lean",
+   "sha256": "25e687581326360d1eb4f45067cefd84d5b2f15273c481135ac9668e48ffe951",
+   "bytes": 4691,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/companion/src/studies/nsite-hopf/cases.py",
+   "sha256": "df0caebb427a9930504335286353fcc28c2a87a17e4295daab0d37e6467191f5",
+   "bytes": 4880,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/companion/src/studies/nsite-hopf/cert_3site_irreversible.json",
+   "sha256": "6766eed9d042a26fc83821f8ec98336699218c0539dac33061dd620afcd78bb0",
+   "bytes": 1648,
+   "statement": "stored n-site Hopf certificate (a rerun must reproduce it)",
+   "verifier": "checks/companion_checks.py nsite-base",
+   "paper": "IV Thm 1, instances",
+   "storage": "git"
+  },
+  {
+   "path": "checks/companion/src/studies/nsite-hopf/cert_3site_mixed_E_only.json",
+   "sha256": "6ab96f1f2d4af618341f72a743be66ea6c0ad3ba6bddf80c2f0603a94a41d50a",
+   "bytes": 1739,
+   "statement": "stored n-site Hopf certificate (a rerun must reproduce it)",
+   "verifier": "checks/companion_checks.py nsite-base",
+   "paper": "IV Thm 1, instances",
+   "storage": "git"
+  },
+  {
+   "path": "checks/companion/src/studies/nsite-hopf/cert_3site_reversible_O1.json",
+   "sha256": "9481774ce29609e34e9a4e31e2c4092505124be98318c9e919f2e4cb4b05d0fc",
+   "bytes": 1762,
+   "statement": "stored n-site Hopf certificate (a rerun must reproduce it)",
+   "verifier": "checks/companion_checks.py nsite-base",
+   "paper": "IV Thm 1, instances",
+   "storage": "git"
+  },
+  {
+   "path": "checks/companion/src/studies/nsite-hopf/cert_3site_reversible_small.json",
+   "sha256": "44792d831630436bae8b6aa0c03123fc711ed09e4b43d2095e2a8fc1574ae606",
+   "bytes": 1794,
+   "statement": "stored n-site Hopf certificate (a rerun must reproduce it)",
+   "verifier": "checks/companion_checks.py nsite-base",
+   "paper": "IV Thm 1, instances",
+   "storage": "git"
+  },
+  {
+   "path": "checks/companion/src/studies/nsite-hopf/cert_4site_irreversible.json",
+   "sha256": "e17c8f18852ecc416acd6c4c01b892431ae64928461e894eb37058714a7b5c97",
+   "bytes": 1797,
+   "statement": "stored n-site Hopf certificate (a rerun must reproduce it)",
+   "verifier": "checks/companion_checks.py nsite-base",
+   "paper": "IV Thm 1, instances",
+   "storage": "git"
+  },
+  {
+   "path": "checks/companion/src/studies/nsite-hopf/cert_4site_reversible.json",
+   "sha256": "6e6a9824efe2ca919802648f8f78d58ad5d89529c21d6aed0af2f3e043b77f39",
+   "bytes": 1979,
+   "statement": "stored n-site Hopf certificate (a rerun must reproduce it)",
+   "verifier": "checks/companion_checks.py nsite-base",
+   "paper": "IV Thm 1, instances",
+   "storage": "git"
+  },
+  {
+   "path": "checks/companion/src/studies/nsite-hopf/gen_lean.py",
+   "sha256": "934414f28006a21ec3b76ede8a8a2d7ebce0555a9b7e4c79739e5834e771635f",
+   "bytes": 4592,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/companion/src/studies/nsite-hopf/hopfcert.py",
+   "sha256": "d8e990a6d70825c323f1e1a908052762790ef1c1558c5aff8dd4044bc320133b",
+   "bytes": 3297,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/companion/src/studies/nsite-hopf/l1ball.py",
+   "sha256": "683e3b97e687384e4e20d2a5627418d08f5196dcfb25e25122ffa706f1c923de",
+   "bytes": 5387,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/companion/src/studies/nsite-hopf/n1_check.py",
+   "sha256": "ddf0c81c3a8022fd5338869356948ff7e00afede7d1718866afdb46fa7d904df",
+   "bytes": 1264,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/companion/src/studies/nsite-hopf/nlib.py",
+   "sha256": "cebf74d2f1732b09d0e2a4e2d520ea71ed787c1ed4f6360b28cb920e9368ee31",
+   "bytes": 4247,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/companion/src/studies/nsite-hopf/lean/Forge_3site_irreversible.lean",
+   "sha256": "b3dc35716e5dc666f43d9cc449995b9863d931c82a696dfd8d46ea3963471e61",
+   "bytes": 15040,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/companion/src/studies/nsite-hopf/lean/Hopf_3site_irreversible.lean",
+   "sha256": "9fad7e531e2779ff5e011c56235e5874210e6e168bf89e346347840d76d28cc5",
+   "bytes": 13749,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/companion/src/studies/nsite-hopf/lean/Hopf_3site_reversible_O1.lean",
+   "sha256": "402e555b30ffe85f1f02e7819a80d987504dbd04542648b1167fb07d91bed43e",
+   "bytes": 14329,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/companion/src/studies/nsite-hopf/lean/Hopf_4site_irreversible.lean",
+   "sha256": "b62b38f93ae3efa6440f4f58eaeb3a76eefffbc2019b131fe7f95bd20abc194a",
+   "bytes": 17708,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/companion/src/studies/nsite-hopf/lean/Hopf_4site_reversible.lean",
+   "sha256": "3d1a79356e55b27a1675b5f5869460b8663ef8e2ed7ba356370022d5a25a7286",
+   "bytes": 18734,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/companion/src/studies/nsite-hopf/lean/build3irr.log",
+   "sha256": "8c083de147bcbbe358c9d6c2b000a8963c7741e12fbe2648699e553ff33c504b",
+   "bytes": 44,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/companion/src/studies/nsite-hopf/lean/build_3site_reversible_O1.log",
+   "sha256": "f7f00e305671ff398e3dcd697ae9a6d8c1456194b40d3f955d5729446bf2c624",
+   "bytes": 32,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/companion/src/studies/nsite-hopf/lean/build_4site_irreversible.log",
+   "sha256": "b7cd38810fe73b2e3e3acf5f65a5f7090d44e19fd22beb02661bf12bda6215af",
+   "bytes": 31,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/companion/src/studies/nsite-hopf/lean/build_4site_reversible.log",
+   "sha256": "7451ef2a0fcff35f6c7c4ce35a703e688c74d194ae9980f211c178fa065b596d",
+   "bytes": 30,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/companion/src/studies/nsite-hopf/lean/flip.log",
+   "sha256": "2180da5a011264bc1ba6be8009a0c9dfe43900093101f4a398967ca30d296c90",
+   "bytes": 331,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/companion/src/studies/nsite-hopf/lean/forge.log",
+   "sha256": "a5eafb50ead50967a440d3e808fa8de4d9bd952293be7d57f6191794f9ba2a98",
+   "bytes": 208,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/design/cont.py",
+   "sha256": "3ba18b92975775804dd1b4509585a27afad9e6c9fda3223cd6561a4335d3f8ab",
+   "bytes": 6005,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/design/design_model.py",
+   "sha256": "b8cd056245017f07f2b111525147f30191c0e4cae7489dd293a691035b66ed0f",
+   "bytes": 4082,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/design/gen.py",
+   "sha256": "754f9ec522db0644dc73889e9597d8d546f07b197ac97c3ba654502b1559920c",
+   "bytes": 3181,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/design/hopf_cert.py",
+   "sha256": "73426b733a316c332938b0dfe294c79b68cb03b92a5751cb68c17565b8b74830",
+   "bytes": 7994,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/design/lyapunov.py",
+   "sha256": "bb0c2c7f12d4c845a260b3f74de972c19998c30a76187c2e15fbb826ab1cf09e",
+   "bytes": 3459,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/design_indep/hopf_hkw.py",
+   "sha256": "3c541910a76912e5ee63bcbf268fceded267cfea88ddd5efe3cc67e35e6d0918",
+   "bytes": 9263,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/design_l1/checks/design/certify.py",
+   "sha256": "a9cf7c81fc04750ad53c70c53936dde93fcb26668ec37a126802b2983e9fe91f",
+   "bytes": 32527,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/design_l1/checks/design/l1_two_basis.py",
+   "sha256": "c24bad0eae39b4ae668506e44bc878d35f2ca16c0c49050001ea95741a3e08bd",
+   "bytes": 4612,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/design_l1/checks/design/nondeg.py",
+   "sha256": "488811261fc1e84721795c8798e714e41e1781ef40c0b8063bccf4f1d206c938",
+   "bytes": 11105,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/design_l1/checks/design/prop38.py",
+   "sha256": "3fbb76b25dac30297b3900ae5b3e5be4529c035a88dfc206e114635cb1336cab",
+   "bytes": 5003,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/design_l1/checks/realistic-decoys/BIOMD0000000026.xml",
+   "sha256": "68ebc764e418fca9795c3bf731490218f47b3bb76b3197ee86cb812148f33ac0",
+   "bytes": 28864,
+   "statement": "SBML of the ERK2/MEK1/MKP3 model (BioModels, public)",
+   "verifier": "checks/design_lyapunov.py",
+   "paper": "I Prop. 3.8",
+   "storage": "git"
+  },
+  {
+   "path": "checks/design_l1/results/markevich-no-hopf/rmodel.py",
+   "sha256": "6c4053918317c584c140f18df72c99edf94b742c47942d5f3a6141fc50859db7",
+   "bytes": 5738,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/design_l1/studies/design/dlib.py",
+   "sha256": "b033bed9268fdb4d9c2eb94172c9833aef492d48196068793fda51777a36526c",
+   "bytes": 6936,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/design_l1/studies/design/pacont.py",
+   "sha256": "5fe62b01974d4dbd847aa270c03d8ccbf18c32bb50381f6c594f6576fc561e28",
+   "bytes": 22442,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/design_l1/studies/realistic-decoys/rdlib.py",
+   "sha256": "2284a461ad04316fc712e56731d0d1b614949b3ece69bf1ba109cbba9ed3542e",
+   "bytes": 2409,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/indep/cauchy_binet.py",
+   "sha256": "4dbdc917ad9baf735ac2c4a3324b3fc64a62a26e7dfb2215f5b237c8bd0c6461",
+   "bytes": 2739,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/indep/rb.py",
+   "sha256": "15aeae9362ed445dd1566bfb7582e81abeda831d66a0b7cddc903c6092734199",
+   "bytes": 4503,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/layer/compact_ldl.py",
+   "sha256": "9f62c98d4036f0693240b6066a5f856bf49b680a3041a76e315f4dbfb82d5082",
+   "bytes": 515,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/layer/compact_lin.py",
+   "sha256": "27dedefeac2241b2578383a160051cfec8a2962aebfe9714cb0072de7132fe1d",
+   "bytes": 2096,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/layer/compact_model.py",
+   "sha256": "b588c9ab4265b6d96d73db19c86e2792369ee9e820e02e74a72a2271d7614595",
+   "bytes": 3531,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/layer/compact_verify.py",
+   "sha256": "423d82955a6b7e97600ed1959f8ad5f4e908027aa057ffc0bef9f470b2bb114b",
+   "bytes": 6888,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/layer/layer_pointcheck.py",
+   "sha256": "fa34bb405c7d9f683a5ea3ab94f66c04692b64a450cc19f84c8547c479b63ba7",
+   "bytes": 3771,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/layer/layer_verify.py",
+   "sha256": "596080cd7a1f65d1f64bdce3bd45dab81c81a669751ed8ac5be62a99ede41110",
+   "bytes": 9340,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/leaf3/build.py",
+   "sha256": "3ea7e29d12399720eb26322bce06a338fe7c03e21f249057e9ebcc539233136c",
+   "bytes": 4086,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/leaf3/certchk.py",
+   "sha256": "10455ce4107f298c87d39ad03eef0ed3f2c0ecd3540d26d7ae761a4aa8fbd66c",
+   "bytes": 4528,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/leaf3/facts.py",
+   "sha256": "c71fed54dad9a3c5466bbe3b6a8563d9f1d02865df58dbef02b09033d8d3c6b5",
+   "bytes": 1357,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/leaf3/modchk.py",
+   "sha256": "ef1758e45725f9f1aec12661af6ee3a9bec624bfc3ff92a6ffd90b7488752f3f",
+   "bytes": 5208,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/leaf3/net.py",
+   "sha256": "8d5ddba2063bf13af1b82408adfbb564819ac66f120e88202703b1ad66e8e017",
+   "bytes": 2015,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/leaf3/numcp.py",
+   "sha256": "bd2e990ec04474c3cd5a57618c61bcaf307be99573e7477b57327e185323ba6d",
+   "bytes": 1936,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/nohopf/core.py",
+   "sha256": "a243e1426eb43243ba5347a444f3a2ab96904862a03e79622f92fe3c22aa765d",
+   "bytes": 3505,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/nohopf/num.py",
+   "sha256": "9fe25d64c33b69f50ede7d5d5efb8034d7c9c43db965eed3d0e215bac7b9199a",
+   "bytes": 5088,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/nohopf/impl2/check_T.py",
+   "sha256": "7d782b013c89c36bf2effe8525d5eb5651c8db734c3d0be6090d37986e893905",
+   "bytes": 4745,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/nohopf/impl2/check_charpoly.py",
+   "sha256": "bcabd7ce6e16a89652aaee90930a76eb65f0f64eae16fad7188926979334de06",
+   "bytes": 3360,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/nohopf/impl2/check_model.py",
+   "sha256": "50ca4d33820b0bb6448dd2a40c314d14bdcb69a68dafc7ed5a8d89c37f30347f",
+   "bytes": 4080,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/nsite/checks/end_complex_cert.py",
+   "sha256": "d806d12bd2f789490eaebffb2339398c36064f04d0f113d6a32f470f3b6926a3",
+   "bytes": 3583,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/nsite/checks/firing.py",
+   "sha256": "db0726158cc2ce68467715c83fb6acc873dbdcbc122513c6ae084cc06b1c2eee",
+   "bytes": 3294,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/nsite/checks/firing_survey_n5_s1.json",
+   "sha256": "ee57157c9abd1c475722cd53d481cf7fd8a31d7367f200d4c932840f9ea0272b",
+   "bytes": 8416,
+   "statement": "exact n-site states: Table 5 (non-firing) and double-zero states, n = 3, 4, 5",
+   "verifier": "checks/nsite_all.py",
+   "paper": "I Thm 5.2(c), (d)",
+   "storage": "git"
+  },
+  {
+   "path": "checks/nsite/checks/nsite_closed_form.py",
+   "sha256": "ed931eef396c95285367caeb610a8bb67c9d75c363f08be1e49f9ad36d39f840",
+   "bytes": 3783,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/nsite/checks/nsite_tools.py",
+   "sha256": "15a9a0088cb34b518cceb57c555aa4b191005be93c9cda82c1a5ce1ade21c459",
+   "bytes": 2500,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/nsite/checks/state_dependence.py",
+   "sha256": "9d4e55ff8fcedc22cb9cf5540e7485e8b8a8447898460a2a73a7dbac123e4189",
+   "bytes": 2284,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/nsite/checks/verify_witnesses.py",
+   "sha256": "020a35b9f9c534bedd1fcbd24ce866fd7249906f45dcc2fe40bcbb3f1dcb8c0d",
+   "bytes": 3077,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/nsite/w4/firing2.py",
+   "sha256": "8a27cbc4f53da0bb284ea758ea2a2b0be05995723b57fbee40b0bb9caff87b18",
+   "bytes": 4664,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/nsite/w4/hopf_nd.py",
+   "sha256": "6ad5cbdfb2943ab5e81653cdd1fc8fc4a4436a6ab7d0d184cb9831acbb068781",
+   "bytes": 4719,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/nsite/w4/hopf_pad_limit.py",
+   "sha256": "a4292e3a3fbafa883b919c561db996cf7234ca6a231802931075d8200a4dd581",
+   "bytes": 1128,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/nsite/w4/hopf_witnesses_lib.py",
+   "sha256": "cd205f99be574b3613acae54257112f10157e17fc75d393f3965dca6e64e018b",
+   "bytes": 717,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/nsite/w4/pad.py",
+   "sha256": "d91070821984f45747135633384f120ea6fd90f7b365e180ba65b82cb4bbdc59",
+   "bytes": 3122,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/nsite/w4/rev_nofire.py",
+   "sha256": "3082274331d5573c4f31504566a368114b10ec4fbe6eca5c9508ed475114c623",
+   "bytes": 2381,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/nsite/w4/revclamp.py",
+   "sha256": "3f17229c959b6af8cc992118ca76b67dd8ce40193619e6e0c42eae8cb631ec9a",
+   "bytes": 5327,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/nsite/w4/revfactor.py",
+   "sha256": "17dc04e378a7c78d38d1fc8267cd8ddf2733d3ad7e529c195fb89df69f4c6240",
+   "bytes": 1353,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/nsite/w4/test_firing2.py",
+   "sha256": "dff1e6cd6500491946009d4ff4c7da9bec2223978dd0eaf6398c98f5d2618a35",
+   "bytes": 830,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/nsite/w4/test_firing_patch.py",
+   "sha256": "89cc5d17db6ef4e63ea67212f85f142c7dd375bff352f6961208b731796bff59",
+   "bytes": 942,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/orbit/fastsys.py",
+   "sha256": "39585f5b2d66290c0db5b5505ad206e1df001ca109ed3dde8834aca06187cefe",
+   "bytes": 2619,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/orbit/hptaylor.py",
+   "sha256": "29aac9ec890e8e0a72b61df90b0e8cce8c8f0c03080b157ed3e65463d1416bc8",
+   "bytes": 3601,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/orbit/orbit_num.py",
+   "sha256": "f3b49c48ab7e13597d074903a15ef58eb9b8c34cec11388e1889700458178632",
+   "bytes": 3132,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/orbit/vorbit_hp.py",
+   "sha256": "a52a5b9b21c38ae7778b0b4c528d5fe521482c9346871e381b82cb6cd1adadd7",
+   "bytes": 29278,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/relax/a6_core.txt",
+   "sha256": "0a2c69f6ad40c607bf1490ca11e8c432bf0b74e3b713dee4be5c7582113423ed",
+   "bytes": 285,
+   "statement": "a6 of the core on the critical set (input of singular.py; regenerated by a6poly.py)",
+   "verifier": "checks/relax_cert.py",
+   "paper": "I Thm 3.5",
+   "storage": "git"
+  },
+  {
+   "path": "checks/relax/a6poly.py",
+   "sha256": "b9004cf1d74f99fd934935432b7dd876c81e355457bdb6b4009af5960ed49171",
+   "bytes": 1130,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/relax/arbtools.py",
+   "sha256": "52c90b2a94aeda72b4668e34f164c4a359eda50c5209ab0c01e91b517525ae0c",
+   "bytes": 1977,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/relax/cert_manifold.py",
+   "sha256": "418f28159567059b18a63788c44a99293d48d3933d49ac8dba234e11ef32a001",
+   "bytes": 19225,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/relax/charcoeffs.py",
+   "sha256": "374a5a42ae29197afe538a888ce7c0bee60488c7e802b16992eb9bf3a878433d",
+   "bytes": 1221,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/relax/charcoeffs.txt",
+   "sha256": "0f09df38e56cda796e83ed5a2460f09176157e3a6e7930e9b69fbafeed303085",
+   "bytes": 2401,
+   "statement": "characteristic coefficients of the layer problem (input of cert_manifold.py; regenerated by charcoeffs.py)",
+   "verifier": "checks/relax_cert.py",
+   "paper": "I Thm 3.5",
+   "storage": "git"
+  },
+  {
+   "path": "checks/relax/fastsys.py",
+   "sha256": "39585f5b2d66290c0db5b5505ad206e1df001ca109ed3dde8834aca06187cefe",
+   "bytes": 2619,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/relax/indep_H.py",
+   "sha256": "c5b0337033e9c1bc25209ea70e7b31e49d7715413eafb5f3bd6dc6b2a882d04e",
+   "bytes": 9597,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/relax/model.py",
+   "sha256": "a3bace7eba7aa94f1a20b0b442483855d0ed3b0307dc900619fad889fc0a5a40",
+   "bytes": 1723,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/relax/replicate_manifold.py",
+   "sha256": "50e82794b7b2ca9f27ffd794005ecbdab549bd4867b1a8f4b0b28c7ec5a33f0f",
+   "bytes": 18843,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/relax/singular.py",
+   "sha256": "caf4ad8ab2208189e908d9d3e7a35e2853b07ce7dee8fe07d99898f5e0181e98",
+   "bytes": 1130,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/relax/landing/basin.py",
+   "sha256": "f58321fc7b6450b5dc09dc7d656cd3b9236ab934d188520c7fe9170db2a1c267",
+   "bytes": 6356,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/relax/landing/ckauth.py",
+   "sha256": "94d23210d973ea765462f55ee058d3bc5860935559947e9e3eaef269e39e30b2",
+   "bytes": 2712,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/relax/landing/drive2.sh",
+   "sha256": "e3918498ff553b4c678f0cd23f41a2801e5124fcf6b786aa9206ed6483a99615",
+   "bytes": 511,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/relax/landing/endphase.py",
+   "sha256": "c40a33164960c1386ca9ce2592d0c99e8824e14ab8b977302ce4e970165cc2b4",
+   "bytes": 588,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/relax/landing/explore_s.py",
+   "sha256": "0250bc8be9879dfccd6d57b91587a96e02ff557a590feb6347fe88ac0ca04afb",
+   "bytes": 2363,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/relax/landing/fault_tests.sh",
+   "sha256": "909be76044c12ce1c11ec5c46aa0d29e1fb304c2889c9d2a0ad12764979a8299",
+   "bytes": 4257,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/relax/landing/fibre.py",
+   "sha256": "8f39ad3ca1f36b4390c9065eb3997e8b5a3164c40417e8c38404220e8d3d5465",
+   "bytes": 2519,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/relax/landing/fibre_var.py",
+   "sha256": "822241da7d7b7a3c865fe58cfdff01c1de278dc79a284836f86747906d4b7924",
+   "bytes": 2329,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/relax/landing/frame_src.py",
+   "sha256": "2dc1269830c93863baec425a8040551775dc3cdd01e0cfe6910e85bca95402ce",
+   "bytes": 2969,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/relax/landing/growth.py",
+   "sha256": "c125be06f57945792c201ddf4c46232051dc2a83069a6ca5447d1a3bbacff20a",
+   "bytes": 850,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/relax/landing/indep.py",
+   "sha256": "d422b876b6c1fd479a081422d27836fbc0b0fdd37a3b25ba845714ef6209049c",
+   "bytes": 2342,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/relax/landing/indep2.py",
+   "sha256": "5d5c68d76476b71ff8b6af223cd09ab6103f63990bbe6dc6d7f56caf7e45a043",
+   "bytes": 4564,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/relax/landing/localexit.py",
+   "sha256": "f7f31b5ba7c819f7b4abb98ccc961bdef08f83bfa04c9505454a28f4a528c03f",
+   "bytes": 7549,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/relax/landing/monotone.py",
+   "sha256": "659a9e98052782fea43b984d2da134f94be3937cd7f324b8b837f4c21a100742",
+   "bytes": 2606,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/relax/landing/monotone2.py",
+   "sha256": "99e1806b65dd11ff7f15db7f8d36b1fe98025cfc5526cfbbe5e56bfd17a4384b",
+   "bytes": 2780,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/relax/landing/periods.py",
+   "sha256": "7e4117bdcb80d7f132ca3e1fefb8e75a09858e8e91c39d2823cdd7ddf7dce25b",
+   "bytes": 926,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/relax/landing/run_landing.sh",
+   "sha256": "958d4e05d0b2702f3125baa1dbd51aa42acec4b1fdbe0f0189a5ed8986184fde",
+   "bytes": 1145,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/relax/landing/ss8.json",
+   "sha256": "912c16d2a242cca7d82ed1e9db00bd739d68a4a63a92d98af518e8513aa56738",
+   "bytes": 1227,
+   "statement": "steady state at u = 8 (seed of the basin step)",
+   "verifier": "checks/relax_landing.py main",
+   "paper": "I Thm 3.5 (G6)",
+   "storage": "git"
+  },
+  {
+   "path": "checks/relax/landing/tube.py",
+   "sha256": "8175a38968b36881b00d881dfd2ab175c6a98d9b63ed8aedeea7e6bd8e9e8c1d",
+   "bytes": 22238,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/relax/landing/tube_t.py",
+   "sha256": "0a73112aa44314ba3b2e3c9e75630d2e3f2d34fa6349d7f726fd7869fdb1e638",
+   "bytes": 9574,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/relax/landing_ex2/basin.py",
+   "sha256": "9a89d602ada119d8d871424afb13accd5ec4c6ed2e225ea5a4097ce847188112",
+   "bytes": 7723,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/relax/landing_ex2/ckauth.py",
+   "sha256": "94d23210d973ea765462f55ee058d3bc5860935559947e9e3eaef269e39e30b2",
+   "bytes": 2712,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/relax/landing_ex2/drive2.sh",
+   "sha256": "e3918498ff553b4c678f0cd23f41a2801e5124fcf6b786aa9206ed6483a99615",
+   "bytes": 511,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/relax/landing_ex2/fault_tests.sh",
+   "sha256": "cf628997a9a4c1ef4bf09f854eeabf6c7e03b821c63506f147978a7a6d5c1dda",
+   "bytes": 4249,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/relax/landing_ex2/folds_ex2.py",
+   "sha256": "585d25d66567d835f10c957b09589673749f6a9739ba9b5d317e35812a145c97",
+   "bytes": 3100,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/relax/landing_ex2/frame_src.py",
+   "sha256": "8c8931695577f3666d6bb2b74af9b8301a313680f8837c99120ef1b6685eb557",
+   "bytes": 3167,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/relax/landing_ex2/localexit.py",
+   "sha256": "402a325b9d0f2e4eaa09457dd1d2a69152bb06518185bcbe8ea933066bd3ff9d",
+   "bytes": 7711,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/relax/landing_ex2/run_landing.sh",
+   "sha256": "495aaa825fe891a9540bb5902954753ef6d28a1d7f7ce88167b42ca1f49ea6fc",
+   "bytes": 1072,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/relax/landing_ex2/tube.py",
+   "sha256": "2fe5fc67863b909dd63c851ddfe8ee0e7dc59974bc213182d0c9a941b1ccc1bc",
+   "bytes": 22202,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/relax/landing_ex2/tube_t.py",
+   "sha256": "b61db2eaa4c041beb5399d0389aeec95519e27aa6d0bd8d7ee28628279da3d39",
+   "bytes": 9536,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/relax/landing_ex2/study/arbtools.py",
+   "sha256": "52c90b2a94aeda72b4668e34f164c4a359eda50c5209ab0c01e91b517525ae0c",
+   "bytes": 1977,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/relax/landing_ex2/study/cert_folds.json",
+   "sha256": "7c9cdda42c0c2f836a6fe33c413acd62c6fb5a8138d634840b4c24ccc1ec7a5c",
+   "bytes": 720,
+   "statement": "fold enclosures and exact critical-set data of Example 3.6 (inputs of the transport)",
+   "verifier": "checks/relax_landing.py ex2",
+   "paper": "I Example 3.6 (G6)",
+   "storage": "git"
+  },
+  {
+   "path": "checks/relax/landing_ex2/study/fastsys.py",
+   "sha256": "e0cf0d91d2316804862f0716da64660ffcbdf55b2ee9579aa31ee1d992e75188",
+   "bytes": 2652,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/relax/landing_ex2/study/reduce_check.json",
+   "sha256": "9f47a51cafa2a7363c8e34e59b28c4d00151a00e18517dfc6a1fbdfcc6385237",
+   "bytes": 2122,
+   "statement": "fold enclosures and exact critical-set data of Example 3.6 (inputs of the transport)",
+   "verifier": "checks/relax_landing.py ex2",
+   "paper": "I Example 3.6 (G6)",
+   "storage": "git"
+  },
+  {
+   "path": "checks/scarce/certify.py",
+   "sha256": "a06063a20ff8b3715e71639f5b764281f0ad129863c79bfd9c1f842243838381",
+   "bytes": 14699,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/scarce/fastcert.py",
+   "sha256": "6117f3e0ffd00509f0d7d9bc3c0713183c78781b9d24f86bc5854b8491e69790",
+   "bytes": 11649,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/scarce/fastcert2.py",
+   "sha256": "38898f0e00181c1704e042f45bb2901f83ec135a6fdd94f16dd32acda832cbc3",
+   "bytes": 12169,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/scarce/formula.py",
+   "sha256": "b3e85b1ceabbef05721181502e790fc60be00deb535d22c65617ce9c596a74c2",
+   "bytes": 3149,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/scarce/indep_controls.py",
+   "sha256": "00570a34a3b4c62471988c2a1f4c6a0f3442f5afd341868bd320c246491a647f",
+   "bytes": 1518,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/scarce/indep_eps0.py",
+   "sha256": "a25bb94de0c1c9078f9c40a110fba175bfe11cbe0a4d00dbee085aa38e4568f6",
+   "bytes": 1239,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/scarce/indep_mu.py",
+   "sha256": "f579f7ed8b907a87a83663ce1f021677fe05d269980f9cbb5d8bd06f17bf9f51",
+   "bytes": 7197,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/scarce/indep_tubes.py",
+   "sha256": "898015122136c795b86e6efe869f7a0c7595eec92ccbfc653bb0ff3563b06535",
+   "bytes": 1422,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/scarce/ival.py",
+   "sha256": "60176e5515d3dd4a69f02251b0808fec5f45b9d0dee0e2d660518d0919852a34",
+   "bytes": 4430,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/scarce/lift.py",
+   "sha256": "3198dd96a2f93f2214d89f57df7ad737a3acdc498859cb13f90716360e46f36a",
+   "bytes": 3353,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/scarce/model.py",
+   "sha256": "e4fa539352995122d8ca513ddd36723d85288bd9aaf65885ef95a68ef97c4ecf",
+   "bytes": 9453,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/scarce/model2.py",
+   "sha256": "0eda61c2d2dc771aa864afa80c071634c283f0e4ccb3facf870d2e89cdd110e7",
+   "bytes": 7501,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/scarce/taylor.py",
+   "sha256": "299568366fe448e7f23a60b4e7e4a19168f44c5d6d31351623ab8d6a6f9523b6",
+   "bytes": 3348,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/slowflow/independent/absorb.py",
+   "sha256": "65f719a1751255f593cfd7165b2ab3d21cd8223050ab7d72109d62048887dac0",
+   "bytes": 1341,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/slowflow/independent/elim.py",
+   "sha256": "41474545e6fd10714129ffd8f9113a15a53820f521c41ab6b7f2d53f011cd00f",
+   "bytes": 1900,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/slowflow/independent/elim2.py",
+   "sha256": "8c1acf3fd607d0e25918e6083c7d6ad007e94a1ccddd565af20bdb67cb7bcd4c",
+   "bytes": 1129,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/slowflow/independent/jac.py",
+   "sha256": "8c25893499bf8522ec1ce884bd68587a48a77c9fd140db2f3c99400632b92612",
+   "bytes": 3436,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/slowflow/independent/ss_family.py",
+   "sha256": "202153f1876b2d6830a1531cd7a13abebd081c7afff41897587b189e61f68429",
+   "bytes": 11672,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/slowflow/independent/tools.py",
+   "sha256": "d1981436e6ca5f871bd3cbc6700b0a77c1335cef9f0826061fce4423ce1eb5bd",
+   "bytes": 1492,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/slowflow/primary/alg_tools.py",
+   "sha256": "b20f104a3e95f41c92c2b2ed6b7b784ef71be15cc155c3d299e03c50fb6a6e07",
+   "bytes": 3104,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/slowflow/primary/controls.py",
+   "sha256": "c44e69c75005529aef1f4a5e98de8a0764d875c22d3c9a0f4b43c2f053e9fe4a",
+   "bytes": 2222,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/slowflow/primary/model.py",
+   "sha256": "92f16570cafa71ad1fb710717a18c023b9a6e65ea353ede37ab1e388d389ca94",
+   "bytes": 2745,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/slowflow/primary/model_mppf.py",
+   "sha256": "725fb53a0a71a8d93f1d3f20d5a0de745f8afecbb3a994a965096351f609afa9",
+   "bytes": 2273,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/slowflow/primary/model_r.py",
+   "sha256": "2183d68d66f227160aa3ca9dd1e990d552b96dc5c87cbff33257de1c0fb0932b",
+   "bytes": 794,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/slowflow/primary/model_r_mppf.py",
+   "sha256": "3e93ce925c97c0e911e1602b8deeb4f7ef23b1e9c1b62cce1216ad8b1379cd09",
+   "bytes": 799,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/slowflow/primary/ss_alg_r2.py",
+   "sha256": "3500ca1f1adef21e2a6594bf8a2ee2d3d391640c62e34d9fbce04a5de206d6fe",
+   "bytes": 2028,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/slowflow/primary/ss_alg_r2_mppf.py",
+   "sha256": "2f3a59a53ea57b6f394e14c824f3af2bdde9a52706610dadb3e32413ef6b3445",
+   "bytes": 2134,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/slowflow/primary/ss_cert_r.py",
+   "sha256": "8c05dc37788c38e64dd9c185d1ba89dc91c25f9c2858f09bc81c1a49aee7b3a6",
+   "bytes": 8113,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/slowflow/primary/ss_cert_r_mppf.py",
+   "sha256": "1443503fd168720da4214570c85cd1a7e0a5e4a6ef6df67618f74fb2f310c140",
+   "bytes": 6025,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/slowflow/primary/ss_us.py",
+   "sha256": "f4d70be89077c2c3eea9233498cbaaaf7f83362a0f1f719ace49c0f872206dd9",
+   "bytes": 4789,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "checks/stable/checklib.py",
+   "sha256": "f6c7d4ee8a0643fec9239fe23e261ed0d122a7606f6e20687b393e83532d4776",
+   "bytes": 7202,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "data/layer/census/seg_rand_near_s1_000.json",
+   "sha256": "ad889d1ad6895adfefa4dc539806f9a9387e873070d645f1accc376f59daa688",
+   "bytes": 1399862,
+   "statement": "layer Lyapunov certificate for a class with perturbed rate constants (rates from the file)",
+   "verifier": "checks/layer_certificates.py --set full",
+   "paper": "II Thm 4.3 (census)",
+   "storage": "zenodo"
+  },
+  {
+   "path": "data/layer/census/seg_rand_near_s1_001.json",
+   "sha256": "5a956fcd8bf503fc49b3c6d5cc7446cfa7ae1297e3c4927526c5fbaa9c6f15ec",
+   "bytes": 1994174,
+   "statement": "layer Lyapunov certificate for a class with perturbed rate constants (rates from the file)",
+   "verifier": "checks/layer_certificates.py --set full",
+   "paper": "II Thm 4.3 (census)",
+   "storage": "zenodo"
+  },
+  {
+   "path": "data/layer/census/seg_rand_near_s1_002.json",
+   "sha256": "54b402c2ca221b5f488a76e691d4a71da286d766795b86e7d28dce5589f3e1c9",
+   "bytes": 1710763,
+   "statement": "layer Lyapunov certificate for a class with perturbed rate constants (rates from the file)",
+   "verifier": "checks/layer_certificates.py --set full",
+   "paper": "II Thm 4.3 (census)",
+   "storage": "zenodo"
+  },
+  {
+   "path": "data/layer/census/seg_rand_near_s1_003.json",
+   "sha256": "26b37ccf41d10491ef03c573f52c75311baeb2a16a9305808642d5ae16012d7c",
+   "bytes": 1872639,
+   "statement": "layer Lyapunov certificate for a class with perturbed rate constants (rates from the file)",
+   "verifier": "checks/layer_certificates.py --set full",
+   "paper": "II Thm 4.3 (census)",
+   "storage": "zenodo"
+  },
+  {
+   "path": "data/layer/census/seg_rand_near_s1_004.json",
+   "sha256": "f4b7176092cd76be173e14ba9f69a26c264426167034ed464a3667eec9504030",
+   "bytes": 1979568,
+   "statement": "layer Lyapunov certificate for a class with perturbed rate constants (rates from the file)",
+   "verifier": "checks/layer_certificates.py --set full",
+   "paper": "II Thm 4.3 (census)",
+   "storage": "zenodo"
+  },
+  {
+   "path": "data/layer/census/seg_rand_near_s1_005.json",
+   "sha256": "4fe1f2b2bd6a07d6aa9f573f60235472f01300b6fedbf6b95dbce516b5570e34",
+   "bytes": 2143565,
+   "statement": "layer Lyapunov certificate for a class with perturbed rate constants (rates from the file)",
+   "verifier": "checks/layer_certificates.py --set full",
+   "paper": "II Thm 4.3 (census)",
+   "storage": "zenodo"
+  },
+  {
+   "path": "data/layer/census/seg_rand_near_s1_006.json",
+   "sha256": "d71ad6bde8a0a755ad22d47daecfa627a8123735561a6e75d4cc82b85f569d9a",
+   "bytes": 1553677,
+   "statement": "layer Lyapunov certificate for a class with perturbed rate constants (rates from the file)",
+   "verifier": "checks/layer_certificates.py --set full",
+   "paper": "II Thm 4.3 (census)",
+   "storage": "zenodo"
+  },
+  {
+   "path": "data/layer/census/seg_rand_near_s1_007.json",
+   "sha256": "8fe88c4389a530ce60874d90b74541a37a540516df45bde2dfa364e572bed39b",
+   "bytes": 2027574,
+   "statement": "layer Lyapunov certificate for a class with perturbed rate constants (rates from the file)",
+   "verifier": "checks/layer_certificates.py --set full",
+   "paper": "II Thm 4.3 (census)",
+   "storage": "zenodo"
+  },
+  {
+   "path": "data/layer/classes/cert_bistable_u8.json",
+   "sha256": "2c016f379c05438627ab772890d3b69cbddee920d83418636eeddeb60a1b2652",
+   "bytes": 568723,
+   "statement": "layer Lyapunov certificate for a single class",
+   "verifier": "checks/layer_certificates.py --set full",
+   "paper": "II Thm 4.3",
+   "storage": "zenodo"
+  },
+  {
+   "path": "data/layer/classes/cert_layer_u0.json",
+   "sha256": "53b46b13fed245750e1ababecb5dd028388c6817d200238bad228ca725b91a3f",
+   "bytes": 558898,
+   "statement": "layer Lyapunov certificate for a single class",
+   "verifier": "checks/layer_certificates.py --set full",
+   "paper": "II Thm 4.3",
+   "storage": "zenodo"
+  },
+  {
+   "path": "data/layer/classes/cert_layer_u10.json",
+   "sha256": "ffc1e63d59d3b77d49ec2ffcc9c4570826ee2c62df44d23040149f6d60ecf6ca",
+   "bytes": 516347,
+   "statement": "layer Lyapunov certificate for a single class",
+   "verifier": "checks/layer_certificates.py --set full",
+   "paper": "II Thm 4.3",
+   "storage": "zenodo"
+  },
+  {
+   "path": "data/layer/classes/cert_layer_u12.json",
+   "sha256": "42193337100860a845340440c142a3b767b90b3d7fca7e7cd1982e941e2124d6",
+   "bytes": 502086,
+   "statement": "layer Lyapunov certificate for a single class",
+   "verifier": "checks/layer_certificates.py --set full",
+   "paper": "II Thm 4.3",
+   "storage": "zenodo"
+  },
+  {
+   "path": "data/layer/classes/cert_layer_u14.json",
+   "sha256": "cce7d4170ac5dea27f09b6702736367ce29107615d8942e9b470d8a7e316989c",
+   "bytes": 517906,
+   "statement": "layer Lyapunov certificate for a single class",
+   "verifier": "checks/layer_certificates.py --set full",
+   "paper": "II Thm 4.3",
+   "storage": "zenodo"
+  },
+  {
+   "path": "data/layer/classes/cert_layer_u15over2.json",
+   "sha256": "25fd7242128f1ca2c46e26c0dca2b0980ebf1d8c949737fefa8c1f445e2d21e4",
+   "bytes": 541623,
+   "statement": "layer Lyapunov certificate for a single class",
+   "verifier": "checks/layer_certificates.py --set full",
+   "paper": "II Thm 4.3",
+   "storage": "zenodo"
+  },
+  {
+   "path": "data/layer/classes/cert_layer_u17over2.json",
+   "sha256": "9a03db9e157978960e88f25e712826753805d637d2a69e4175c33fa8b244e138",
+   "bytes": 525791,
+   "statement": "layer Lyapunov certificate for a single class",
+   "verifier": "checks/layer_certificates.py --set full",
+   "paper": "II Thm 4.3",
+   "storage": "zenodo"
+  },
+  {
+   "path": "data/layer/classes/cert_layer_u2.json",
+   "sha256": "81d917538c0fbbde41395c89883a448a22512c95d78f9c9d689e7d4cb2b1f3ef",
+   "bytes": 549458,
+   "statement": "layer Lyapunov certificate for a single class",
+   "verifier": "checks/layer_certificates.py --set full",
+   "paper": "II Thm 4.3",
+   "storage": "zenodo"
+  },
+  {
+   "path": "data/layer/classes/cert_layer_u4.json",
+   "sha256": "5819e7a7ec44980992deeb72dfecebe42df257a80e14dcf3fc6f3ff9842269df",
+   "bytes": 520021,
+   "statement": "layer Lyapunov certificate for a single class",
+   "verifier": "checks/layer_certificates.py --set full",
+   "paper": "II Thm 4.3",
+   "storage": "zenodo"
+  },
+  {
+   "path": "data/layer/classes/cert_layer_u43over5.json",
+   "sha256": "1cccd6201a70ad810d6bc92720c7c3c05e52e94690259957c7df0e05bbbc5871",
+   "bytes": 631159,
+   "statement": "layer Lyapunov certificate for a single class",
+   "verifier": "checks/layer_certificates.py --set full",
+   "paper": "II Thm 4.3",
+   "storage": "zenodo"
+  },
+  {
+   "path": "data/layer/classes/cert_layer_u6.json",
+   "sha256": "43f95b4ae9d5f3c2fc7aaad0bc02e4250dd607bf27a729fc90dae4fa9983eab1",
+   "bytes": 531512,
+   "statement": "layer Lyapunov certificate for a single class",
+   "verifier": "checks/layer_certificates.py --set full",
+   "paper": "II Thm 4.3",
+   "storage": "zenodo"
+  },
+  {
+   "path": "data/layer/classes/cert_layer_u7.json",
+   "sha256": "b2ed9d1667418beef128833ef88f72625fc6ca6693761e8ad7beb9cc772ab7b9",
+   "bytes": 537980,
+   "statement": "layer Lyapunov certificate for a single class",
+   "verifier": "checks/layer_certificates.py --set full",
+   "paper": "II Thm 4.3",
+   "storage": "zenodo"
+  },
+  {
+   "path": "data/layer/classes/cert_layer_u8.json",
+   "sha256": "00dc7acffffeb3d057839a114dfb849bcc9dfdc80cb15cdf95f5623e06cae145",
+   "bytes": 528404,
+   "statement": "layer Lyapunov certificate for a single class",
+   "verifier": "checks/layer_certificates.py --set full",
+   "paper": "II Thm 4.3",
+   "storage": "zenodo"
+  },
+  {
+   "path": "data/layer/classes/cert_layer_u87over10.json",
+   "sha256": "bd016ae7d540ee47ca5309933d23bc9ca8c2cbfb672fe9dc8341b80c6b566fd0",
+   "bytes": 656761,
+   "statement": "layer Lyapunov certificate for a single class",
+   "verifier": "checks/layer_certificates.py --set full",
+   "paper": "II Thm 4.3",
+   "storage": "zenodo"
+  },
+  {
+   "path": "data/layer/classes/cert_layer_u9.json",
+   "sha256": "147a5cc66a41fd8d53079d2ac598c60e6b39a911407846e78c8d373fa0826c6c",
+   "bytes": 561439,
+   "statement": "layer Lyapunov certificate for a single class",
+   "verifier": "checks/layer_certificates.py --set full",
+   "paper": "II Thm 4.3",
+   "storage": "zenodo"
+  },
+  {
+   "path": "data/layer/classes/seg_eps1over20.json",
+   "sha256": "7453d47ca577bd653b6c58f8f5dd03bdbf042aaa00f5dbc0cbedc3ee546d5c01",
+   "bytes": 660668,
+   "statement": "layer Lyapunov certificate for a single class",
+   "verifier": "checks/layer_certificates.py --set full",
+   "paper": "II Thm 4.3",
+   "storage": "zenodo"
+  },
+  {
+   "path": "data/layer/classes/seg_eps1over50.json",
+   "sha256": "2240ef510dc0f5cd9f26f790155b0901b37f94efb117d7c12d4543f0265fcca2",
+   "bytes": 726349,
+   "statement": "layer Lyapunov certificate for a single class",
+   "verifier": "checks/layer_certificates.py --set full",
+   "paper": "II Thm 4.3",
+   "storage": "zenodo"
+  },
+  {
+   "path": "data/layer/classes/seg_test_u8.json",
+   "sha256": "045ed91082a6b17c67718579b098f447646f2e1843ef9544fb144f3b2e18d37c",
+   "bytes": 489264,
+   "statement": "layer Lyapunov certificate for a single class",
+   "verifier": "checks/layer_certificates.py --set full",
+   "paper": "II Thm 4.3",
+   "storage": "zenodo"
+  },
+  {
+   "path": "data/layer/not_certified/cert_decoy_ME_epsd1.json",
+   "sha256": "5ce101b5f175553c2e3bb726bf68fcce36f92127a7b8fe2b20b2e3a661e99770",
+   "bytes": 1926703,
+   "statement": "failed or unverified attempts kept for the record (controls); NOT certificates",
+   "verifier": "-",
+   "paper": "controls",
+   "storage": "zenodo"
+  },
+  {
+   "path": "data/layer/not_certified/cert_decoy_MpE_epsd1over100.json",
+   "sha256": "f85cf4747703abbce5d4b5b82378d5460973b7f0af745bc90717d559218d0f54",
+   "bytes": 2328357,
+   "statement": "failed or unverified attempts kept for the record (controls); NOT certificates",
+   "verifier": "-",
+   "paper": "controls",
+   "storage": "zenodo"
+  },
+  {
+   "path": "data/layer/not_certified/cert_paper_eps1over20.json",
+   "sha256": "e459b167c6188dc7af973aaf065cd7db3c39c480b0d1b55c1957725deb8dc88f",
+   "bytes": 47246,
+   "statement": "failed or unverified attempts kept for the record (controls); NOT certificates",
+   "verifier": "-",
+   "paper": "controls",
+   "storage": "zenodo"
+  },
+  {
+   "path": "data/layer/segments/seg_epsfam_85over4_17over16_51over128_to_85over4_17over8_51over64.json",
+   "sha256": "cc0d05be6779cecad1a843918592c17084bca3d77e697a29dee38d6f572c6a1d",
+   "bytes": 4557867,
+   "statement": "layer Lyapunov certificate for a one-parameter segment of totals",
+   "verifier": "checks/layer_certificates.py",
+   "paper": "II Thm 4.3",
+   "storage": "zenodo"
+  },
+  {
+   "path": "data/layer/segments/seg_epsfam_85over4_17over40_51over320_to_85over4_17over16_51over128.json",
+   "sha256": "9aad8317ad04e0137cf2913752daafafed82e2824ce7223e6a13f1b5a7e45521",
+   "bytes": 4780550,
+   "statement": "layer Lyapunov certificate for a one-parameter segment of totals",
+   "verifier": "checks/layer_certificates.py",
+   "paper": "II Thm 4.3",
+   "storage": "zenodo"
+  },
+  {
+   "path": "data/layer/segments/seg_epsfam_85over4_17over80_51over640_to_85over4_17over40_51over320.json",
+   "sha256": "68b88a428de6d4d9b3b7ee59320a29f7298cf8ec7c34a0dff6fde59a057868d0",
+   "bytes": 4804325,
+   "statement": "layer Lyapunov certificate for a one-parameter segment of totals",
+   "verifier": "checks/layer_certificates.py",
+   "paper": "II Thm 4.3",
+   "storage": "zenodo"
+  },
+  {
+   "path": "data/layer/segments/seg_epsfam_85over4_17over8_51over64_to_85over4_85over16_255over128.json",
+   "sha256": "40f1da0c855bdc8b65cc3826862759186b84799ac0cc6307fb3432724225dcf8",
+   "bytes": 4082202,
+   "statement": "layer Lyapunov certificate for a one-parameter segment of totals",
+   "verifier": "checks/layer_certificates.py",
+   "paper": "II Thm 4.3",
+   "storage": "zenodo"
+  },
+  {
+   "path": "data/layer/segments/seg_epsfam_85over4_85over16_255over128_to_85over4_85over8_255over64.json",
+   "sha256": "f2ac3aced7ced21127e9943096ce48a2926f8fdc68b619585630e676815bc84b",
+   "bytes": 3978112,
+   "statement": "layer Lyapunov certificate for a one-parameter segment of totals",
+   "verifier": "checks/layer_certificates.py",
+   "paper": "II Thm 4.3",
+   "storage": "zenodo"
+  },
+  {
+   "path": "data/layer/segments/seg_epsfam_85over4_85over8_255over64_to_85over4_16_6.json",
+   "sha256": "dc61058c1b570a6990bd7544bef78f1e418d824951c4701a5ec69c32375752cb",
+   "bytes": 3715828,
+   "statement": "layer Lyapunov certificate for a one-parameter segment of totals",
+   "verifier": "checks/layer_certificates.py",
+   "paper": "II Thm 4.3",
+   "storage": "zenodo"
+  },
+  {
+   "path": "data/layer/segments/seg_layer_MppF_u0_to_1.json",
+   "sha256": "b956ff4c0c23ce7630b7dfe05cd4752d57f4f9bccae00850c6fd21d8ef6a15f8",
+   "bytes": 3325482,
+   "statement": "layer Lyapunov certificate for a one-parameter segment of totals",
+   "verifier": "checks/layer_certificates.py",
+   "paper": "II Thm 4.3",
+   "storage": "zenodo"
+  },
+  {
+   "path": "data/layer/segments/seg_layer_MppF_u1_to_2.json",
+   "sha256": "3302ee5c2aa6456d493e33aa108158ec61440891e56b9ba1f355215428c806e9",
+   "bytes": 3375564,
+   "statement": "layer Lyapunov certificate for a one-parameter segment of totals",
+   "verifier": "checks/layer_certificates.py",
+   "paper": "II Thm 4.3",
+   "storage": "zenodo"
+  },
+  {
+   "path": "data/layer/segments/seg_layer_MppF_u2_to_3.json",
+   "sha256": "4f3dc2121dbbee147e3fe86e70efd37b8c9c87b767630af04ed3b702f3900162",
+   "bytes": 3484808,
+   "statement": "layer Lyapunov certificate for a one-parameter segment of totals",
+   "verifier": "checks/layer_certificates.py",
+   "paper": "II Thm 4.3",
+   "storage": "zenodo"
+  },
+  {
+   "path": "data/layer/segments/seg_layer_MppF_u3_to_4.json",
+   "sha256": "6d3a5e6525c214fc82bbef8ae76fd6bc35138767cd25e9ea347f26ff9d5d25e3",
+   "bytes": 3607979,
+   "statement": "layer Lyapunov certificate for a one-parameter segment of totals",
+   "verifier": "checks/layer_certificates.py",
+   "paper": "II Thm 4.3",
+   "storage": "zenodo"
+  },
+  {
+   "path": "data/layer/segments/seg_layer_MppF_u4_to_5.json",
+   "sha256": "b4b45ffdcbc0291cc807b40f64775df1db273909a38a3a18b086618e95b86910",
+   "bytes": 3677154,
+   "statement": "layer Lyapunov certificate for a one-parameter segment of totals",
+   "verifier": "checks/layer_certificates.py",
+   "paper": "II Thm 4.3",
+   "storage": "zenodo"
+  },
+  {
+   "path": "data/layer/segments/seg_layer_MppF_u5_to_51over10.json",
+   "sha256": "4f3748614e81c72887a5186ddff8c35cce09f571a4534d6e819167a2458c0aa1",
+   "bytes": 3691643,
+   "statement": "layer Lyapunov certificate for a one-parameter segment of totals",
+   "verifier": "checks/layer_certificates.py",
+   "paper": "II Thm 4.3",
+   "storage": "zenodo"
+  },
+  {
+   "path": "data/layer/segments/seg_layer_u0_to_2.json",
+   "sha256": "2ababb4ad97b4dda282100e494cd842689d85f53ccc7a7b64f79a6d99ab0b9ec",
+   "bytes": 3209365,
+   "statement": "layer Lyapunov certificate for a one-parameter segment of totals",
+   "verifier": "checks/layer_certificates.py",
+   "paper": "II Thm 4.3",
+   "storage": "zenodo"
+  },
+  {
+   "path": "data/layer/segments/seg_layer_u10_to_12.json",
+   "sha256": "cce607bb516f9a633795e137bb5b70696ca88ab6321ebb95f0d305a9a1ef2491",
+   "bytes": 2941401,
+   "statement": "layer Lyapunov certificate for a one-parameter segment of totals",
+   "verifier": "checks/layer_certificates.py",
+   "paper": "II Thm 4.3",
+   "storage": "zenodo"
+  },
+  {
+   "path": "data/layer/segments/seg_layer_u12_to_14.json",
+   "sha256": "9503e1884c23f5a21f67839ae628017536afe0ac058cdf447600486ca789eaad",
+   "bytes": 2890679,
+   "statement": "layer Lyapunov certificate for a one-parameter segment of totals",
+   "verifier": "checks/layer_certificates.py",
+   "paper": "II Thm 4.3",
+   "storage": "zenodo"
+  },
+  {
+   "path": "data/layer/segments/seg_layer_u14_to_15.json",
+   "sha256": "008c367df6fbcb2e4786c56845b6713aa4de1214d613cfece7582947eff75520",
+   "bytes": 3074066,
+   "statement": "layer Lyapunov certificate for a one-parameter segment of totals",
+   "verifier": "checks/layer_certificates.py",
+   "paper": "II Thm 4.3",
+   "storage": "zenodo"
+  },
+  {
+   "path": "data/layer/segments/seg_layer_u15_to_31over2.json",
+   "sha256": "f0d20c76794df83ca36b758ab85a0ea977487ab3c4cf4f50e4256292325aa63f",
+   "bytes": 3292708,
+   "statement": "layer Lyapunov certificate for a one-parameter segment of totals",
+   "verifier": "checks/layer_certificates.py",
+   "paper": "II Thm 4.3",
+   "storage": "zenodo"
+  },
+  {
+   "path": "data/layer/segments/seg_layer_u17over2_to_9.json",
+   "sha256": "8d2f0327a2f26794ca88de17da9e27866d42ff9b4daabf4c9da94aaf77b1f411",
+   "bytes": 3180894,
+   "statement": "layer Lyapunov certificate for a one-parameter segment of totals",
+   "verifier": "checks/layer_certificates.py",
+   "paper": "II Thm 4.3",
+   "storage": "zenodo"
+  },
+  {
+   "path": "data/layer/segments/seg_layer_u2_to_4.json",
+   "sha256": "f118d57db0b1f1a71bbe0692d38e996643590894fabb21397993312b0ecd8b52",
+   "bytes": 3111359,
+   "statement": "layer Lyapunov certificate for a one-parameter segment of totals",
+   "verifier": "checks/layer_certificates.py",
+   "paper": "II Thm 4.3",
+   "storage": "zenodo"
+  },
+  {
+   "path": "data/layer/segments/seg_layer_u4_to_6.json",
+   "sha256": "316371111ee187a6e179a9460adca68560d140cade6e902ca6858c173f138c24",
+   "bytes": 3039865,
+   "statement": "layer Lyapunov certificate for a one-parameter segment of totals",
+   "verifier": "checks/layer_certificates.py",
+   "paper": "II Thm 4.3",
+   "storage": "zenodo"
+  },
+  {
+   "path": "data/layer/segments/seg_layer_u6_to_7.json",
+   "sha256": "4ee510655109dc8c5afa97c0af14080f48d6e93b287bb2259a1e006d8bb0384a",
+   "bytes": 3090661,
+   "statement": "layer Lyapunov certificate for a one-parameter segment of totals",
+   "verifier": "checks/layer_certificates.py",
+   "paper": "II Thm 4.3",
+   "storage": "zenodo"
+  },
+  {
+   "path": "data/layer/segments/seg_layer_u7_to_8.json",
+   "sha256": "7c21ccdf5261b1e662b3fb696219c5373344e63976adfff1d588784b477a6b8e",
+   "bytes": 3120652,
+   "statement": "layer Lyapunov certificate for a one-parameter segment of totals",
+   "verifier": "checks/layer_certificates.py",
+   "paper": "II Thm 4.3",
+   "storage": "zenodo"
+  },
+  {
+   "path": "data/layer/segments/seg_layer_u8_to_17over2.json",
+   "sha256": "0dd21b61bad27c3cb7544935c81d15be8bcf1a41b8b232b195ff7f9858fe4123",
+   "bytes": 3106529,
+   "statement": "layer Lyapunov certificate for a one-parameter segment of totals",
+   "verifier": "checks/layer_certificates.py",
+   "paper": "II Thm 4.3",
+   "storage": "zenodo"
+  },
+  {
+   "path": "data/layer/segments/seg_layer_u9_to_10.json",
+   "sha256": "acd5047e7a12b9089de09c0766f27054b922c7add4e60b7aa625d6da668a2c29",
+   "bytes": 3182578,
+   "statement": "layer Lyapunov certificate for a one-parameter segment of totals",
+   "verifier": "checks/layer_certificates.py",
+   "paper": "II Thm 4.3",
+   "storage": "zenodo"
+  },
+  {
+   "path": "expected/chart_images.json",
+   "sha256": "2fca7fb9e10e7d3a2c6551fa4ff1ce6d091db28319f955312779a9f1f837a43e",
+   "bytes": 352,
+   "statement": "SHA-256 and term counts of the regenerated chart images",
+   "verifier": "checks/chart_images.py",
+   "paper": "I Thm B.5",
+   "storage": "git"
+  },
+  {
+   "path": "expected/design_hopf.json",
+   "sha256": "c2c3098f23b0eb8c6d406a842f04ff2bdc48d4ede9ee325fb512e179dbfee823",
+   "bytes": 1129,
+   "statement": "recorded Liu brackets of the four Prop. 3.8 Hopf points and the digits printed in the paper",
+   "verifier": "checks/design_hopf.py, checks/design_lyapunov.py",
+   "paper": "I Prop. 3.8",
+   "storage": "git"
+  },
+  {
+   "path": "expected/dfcr_chart_records.json",
+   "sha256": "e8ac4ba9bfcc459ca80badd892996d92127e43e1690bece70ebfbc3966fcfe6c",
+   "bytes": 10132,
+   "statement": "recorded per-slice-case records of the DFC_R charts",
+   "verifier": "checks/dfcr_charts.py",
+   "paper": "I Thm B.11",
+   "storage": "git"
+  },
+  {
+   "path": "expected/dfcr_r6_records.json",
+   "sha256": "66082477f109eb945691104e0d11432ebc95e4db54e29bc3382dbda89e37f827",
+   "bytes": 1581,
+   "statement": "per-slice records of the Delta5(r) chart for DFC_R",
+   "verifier": "checks/dfcr_r6.py",
+   "paper": "I Thm B.11",
+   "storage": "git"
+  },
+  {
+   "path": "expected/fb_charts.json",
+   "sha256": "994c2b08d3c83463d2da2dc1bb873380d808450af18242f4851a2e8e7e496bbf",
+   "bytes": 5351,
+   "statement": "recorded per-slice image term counts of the DFC low-frequency charts",
+   "verifier": "checks/fb_charts.py",
+   "paper": "I Prop. B.1, Lemma B.2",
+   "storage": "git"
+  },
+  {
+   "path": "expected/pencil_dfcr_slices.json",
+   "sha256": "44bfda9f287c9eab5c858272bd30e418e8224d336bc31b9af08ad7f528aca2bf",
+   "bytes": 109054,
+   "statement": "per-slice term counts and SHA-256 of the 876 DFC_R pencil slices (second implementation)",
+   "verifier": "checks/pencil_sliced.py DFC_R --second",
+   "paper": "I Thm 4.4 (DFC_R)",
+   "storage": "git"
+  },
+  {
+   "path": "expected/d6pos/mq.log",
+   "sha256": "6c2f3d8fff069da353114bf1f19839521356b5fad9f7d510bb6110e4408ee58e",
+   "bytes": 80,
+   "statement": "recorded logs of the D6 > 0 charts (first and second implementation)",
+   "verifier": "checks/d6pos.py",
+   "paper": "I Prop. 4.5",
+   "storage": "git"
+  },
+  {
+   "path": "expected/d6pos/myP1a.log",
+   "sha256": "e2b408e5b5f973f5beaa7c5702a095b32d87f3614c2960170b255c551dda21f4",
+   "bytes": 754,
+   "statement": "recorded logs of the D6 > 0 charts (first and second implementation)",
+   "verifier": "checks/d6pos.py",
+   "paper": "I Prop. 4.5",
+   "storage": "git"
+  },
+  {
+   "path": "expected/d6pos/myP1b.log",
+   "sha256": "c69a1c94616d9dd0c36ff50b195f2b03f3cafa929fb3b135569a2fb728e92294",
+   "bytes": 5416,
+   "statement": "recorded logs of the D6 > 0 charts (first and second implementation)",
+   "verifier": "checks/d6pos.py",
+   "paper": "I Prop. 4.5",
+   "storage": "git"
+  },
+  {
+   "path": "expected/d6pos/myP2.log",
+   "sha256": "6d3ca359b1b15e8d1ca5f0d3d891d478fcc9fa7c3b97a5c83d050692c02dea6e",
+   "bytes": 611,
+   "statement": "recorded logs of the D6 > 0 charts (first and second implementation)",
+   "verifier": "checks/d6pos.py",
+   "paper": "I Prop. 4.5",
+   "storage": "git"
+  },
+  {
+   "path": "expected/d6pos/p1a.log",
+   "sha256": "c40531af4ff3dfea72b4889cc72d5be2cd52bc747dc718ae0e00cecba7dc47e5",
+   "bytes": 1013,
+   "statement": "recorded logs of the D6 > 0 charts (first and second implementation)",
+   "verifier": "checks/d6pos.py",
+   "paper": "I Prop. 4.5",
+   "storage": "git"
+  },
+  {
+   "path": "expected/d6pos/p1b.log",
+   "sha256": "1416f8b44570613b1b26b1066094937eec016de24a8a7d64e2e1979ed55f3b36",
+   "bytes": 6275,
+   "statement": "recorded logs of the D6 > 0 charts (first and second implementation)",
+   "verifier": "checks/d6pos.py",
+   "paper": "I Prop. 4.5",
+   "storage": "git"
+  },
+  {
+   "path": "expected/d6pos/p2.log",
+   "sha256": "dba71ca4aeab45236eda98993fe9618855f12a45fafe956539f909a8dca70d64",
+   "bytes": 736,
+   "statement": "recorded logs of the D6 > 0 charts (first and second implementation)",
+   "verifier": "checks/d6pos.py",
+   "paper": "I Prop. 4.5",
+   "storage": "git"
+  },
+  {
+   "path": "expected/lean/nohopf_dfc_axioms.txt",
+   "sha256": "e71a0c52799d46bc1c14de78300aefbf49218d3abcffe6e8ea26d56583b34df9",
+   "bytes": 1911,
+   "statement": "axiom audits of the Lean projects as recorded",
+   "verifier": "checks/lean_build.py",
+   "paper": "I Thm 2.1, Lemma 2.2, Prop. 4.3, Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "expected/lean/nohopf_dfcr_partial_axioms.txt",
+   "sha256": "0fbb4573f9c2331a56de84baea2b5f177bdaa7516671f30643c9b27c89463df1",
+   "bytes": 1236,
+   "statement": "axiom audits of the Lean projects as recorded",
+   "verifier": "checks/lean_build.py",
+   "paper": "I Thm 2.1, Lemma 2.2, Prop. 4.3, Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "expected/lean/sign_lemmas_audit.txt",
+   "sha256": "ec3a2c42dcd5450e59676242157ec9067616c221f6264dec4028946884a35f16",
+   "bytes": 892,
+   "statement": "axiom audits of the Lean projects as recorded",
+   "verifier": "checks/lean_build.py",
+   "paper": "I Thm 2.1, Lemma 2.2, Prop. 4.3, Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "expected/lean/sign_lemmas_chain_audit.txt",
+   "sha256": "798b99e2b1a20f348ae5b2e26319acfee4d10463392d3d972ab483426fdf964d",
+   "bytes": 4030,
+   "statement": "axiom audits of the Lean projects as recorded",
+   "verifier": "checks/lean_build.py",
+   "paper": "I Thm 2.1, Lemma 2.2, Prop. 4.3, Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "expected/slowflow/absorb.json",
+   "sha256": "7842109431b0430ed5f5288735f5097bdcf9f992e01527752bb297b36610dfbd",
+   "bytes": 468,
+   "statement": "recorded output of the (C2)/(C3) derivation; a rerun must reproduce it",
+   "verifier": "checks/slow_flow.py",
+   "paper": "II Sec. 5 (C2), (C3), Prop. 4.4",
+   "storage": "git"
+  },
+  {
+   "path": "expected/slowflow/controls.json",
+   "sha256": "aaaa2525f9dea6cd0f76b6df53fb830449f34e7cd5e991d85031760e90abcbaa",
+   "bytes": 227,
+   "statement": "recorded output of the (C2)/(C3) derivation; a rerun must reproduce it",
+   "verifier": "checks/slow_flow.py",
+   "paper": "II Sec. 5 (C2), (C3), Prop. 4.4",
+   "storage": "git"
+  },
+  {
+   "path": "expected/slowflow/detJ_ME.json",
+   "sha256": "7c7a8e0075709e3beffcab69e591ff59e0bf0ba724d3f16a1c84aca23cb498a6",
+   "bytes": 203,
+   "statement": "recorded output of the (C2)/(C3) derivation; a rerun must reproduce it",
+   "verifier": "checks/slow_flow.py",
+   "paper": "II Sec. 5 (C2), (C3), Prop. 4.4",
+   "storage": "git"
+  },
+  {
+   "path": "expected/slowflow/detJ_MppF.json",
+   "sha256": "1d0a52d01871a34d89c4bf7d2f8d81fe61ac99d60992bebd3020b959b38c83ec",
+   "bytes": 131,
+   "statement": "recorded output of the (C2)/(C3) derivation; a rerun must reproduce it",
+   "verifier": "checks/slow_flow.py",
+   "paper": "II Sec. 5 (C2), (C3), Prop. 4.4",
+   "storage": "git"
+  },
+  {
+   "path": "expected/slowflow/ss_ME.json",
+   "sha256": "22c6ad9700506bcea8976e9b44d98e7f3117179a5ac98a4f9395d788d7200a80",
+   "bytes": 5211,
+   "statement": "recorded output of the (C2)/(C3) derivation; a rerun must reproduce it",
+   "verifier": "checks/slow_flow.py",
+   "paper": "II Sec. 5 (C2), (C3), Prop. 4.4",
+   "storage": "git"
+  },
+  {
+   "path": "expected/slowflow/ss_MppF.json",
+   "sha256": "ec609af5031df4f4eddc55f8897e8ffb415a79c14320205b85993cbbf3aba00c",
+   "bytes": 1341,
+   "statement": "recorded output of the (C2)/(C3) derivation; a rerun must reproduce it",
+   "verifier": "checks/slow_flow.py",
+   "paper": "II Sec. 5 (C2), (C3), Prop. 4.4",
+   "storage": "git"
+  },
+  {
+   "path": "expected/slowflow/ss_alg_r.json",
+   "sha256": "2e5a8aa41e27bd3f988eba3d5db77b1bda7448e43be62697007913e77cf57fd8",
+   "bytes": 3184,
+   "statement": "recorded output of the (C2)/(C3) derivation; a rerun must reproduce it",
+   "verifier": "checks/slow_flow.py",
+   "paper": "II Sec. 5 (C2), (C3), Prop. 4.4",
+   "storage": "git"
+  },
+  {
+   "path": "expected/slowflow/ss_alg_r_mppf.json",
+   "sha256": "84073125d3bae738008e5dd4b724b584df938507210c3142d1f4596e4c3366ac",
+   "bytes": 2627,
+   "statement": "recorded output of the (C2)/(C3) derivation; a rerun must reproduce it",
+   "verifier": "checks/slow_flow.py",
+   "paper": "II Sec. 5 (C2), (C3), Prop. 4.4",
+   "storage": "git"
+  },
+  {
+   "path": "expected/slowflow/ss_cert_r.json",
+   "sha256": "0d2667475ff8a037f87fe9272d1e938e0185597d343988880d9087279c617090",
+   "bytes": 12337,
+   "statement": "recorded output of the (C2)/(C3) derivation; a rerun must reproduce it",
+   "verifier": "checks/slow_flow.py",
+   "paper": "II Sec. 5 (C2), (C3), Prop. 4.4",
+   "storage": "git"
+  },
+  {
+   "path": "expected/slowflow/ss_cert_r_mppf.json",
+   "sha256": "d69eda3de300ef8d8f050921381adf5292bfeb809c82c80ea1102c34d1fde887",
+   "bytes": 1922,
+   "statement": "recorded output of the (C2)/(C3) derivation; a rerun must reproduce it",
+   "verifier": "checks/slow_flow.py",
+   "paper": "II Sec. 5 (C2), (C3), Prop. 4.4",
+   "storage": "git"
+  },
+  {
+   "path": "expected/slowflow/ss_us.json",
+   "sha256": "f1b6d1552b495395ccb7c5641ab8a84c20be32c3961a361d6113aaf093b6fc5b",
+   "bytes": 2475,
+   "statement": "recorded output of the (C2)/(C3) derivation; a rerun must reproduce it",
+   "verifier": "checks/slow_flow.py",
+   "paper": "II Sec. 5 (C2), (C3), Prop. 4.4",
+   "storage": "git"
+  },
+  {
+   "path": "lean/README.md",
+   "sha256": "87611727da73b9975f4e612f76d3aa0d81b1b39e850ee1f48cf02b64950e9803",
+   "bytes": 2883,
+   "statement": "documentation",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "lean/build_lean.sh",
+   "sha256": "f1e2cf3b35a2b949c97f2f1b83ab5e19c39c2669bb3a535f481d70e4d676fb6a",
+   "bytes": 4941,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "lean/run_timed.py",
+   "sha256": "a6a40811ff23d090fd59461a7931b348c9aa3e6a7eab7326ff47bf3c6d2a9e13",
+   "bytes": 293,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "lean/nohopf_dfc/Audit.lean",
+   "sha256": "13c277adb9ab116f21bab5200195139bb2573aeec9b67bd2fa6ffa0b188cec24",
+   "bytes": 542,
+   "statement": "Lean 4 source (kernel-checked by the full item lean)",
+   "verifier": "checks/lean_build.py",
+   "paper": "I Thm 2.1, Lemma 2.2, Prop. 4.3, Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "lean/nohopf_dfc/Forge.lean",
+   "sha256": "aafbdc1feea3c51badd8848a2c98952133d30572fde538973a51dad8b3f932ec",
+   "bytes": 2016,
+   "statement": "Lean 4 source (kernel-checked by the full item lean)",
+   "verifier": "checks/lean_build.py",
+   "paper": "I Thm 2.1, Lemma 2.2, Prop. 4.3, Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "lean/nohopf_dfc/NineCert.lean",
+   "sha256": "840b6e0eddea9afb7f839a95b8ef9f02a2206dc62aa349ddb659aaf1b7f841f0",
+   "bytes": 180,
+   "statement": "Lean 4 source (kernel-checked by the full item lean)",
+   "verifier": "checks/lean_build.py",
+   "paper": "I Thm 2.1, Lemma 2.2, Prop. 4.3, Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "lean/nohopf_dfc/lake-manifest.json",
+   "sha256": "2cbbb991a646b1fa7190be962a1f7ba81393ebae846b8fbfaf7ec226e1c9958a",
+   "bytes": 114,
+   "statement": "Lean 4 source (kernel-checked by the full item lean)",
+   "verifier": "checks/lean_build.py",
+   "paper": "I Thm 2.1, Lemma 2.2, Prop. 4.3, Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "lean/nohopf_dfc/lakefile.toml",
+   "sha256": "371dc5e88c84455356ce6fabfee9962aca3db5ee2fa2aeb9705bac91e0fba70a",
+   "bytes": 80,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "lean/nohopf_dfc/lean-toolchain",
+   "sha256": "42779d67b81608af8a12aa4328d2ab47ca201925b3b2bd68369587b5340bb434",
+   "bytes": 25,
+   "statement": "Lean 4 source (kernel-checked by the full item lean)",
+   "verifier": "checks/lean_build.py",
+   "paper": "I Thm 2.1, Lemma 2.2, Prop. 4.3, Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "lean/nohopf_dfc/NineCert/Algebra.lean",
+   "sha256": "0d9293b0c0422044582c6c803fccad2612d486c0416dc754c79a4f462a7ca76e",
+   "bytes": 4803,
+   "statement": "Lean 4 source (kernel-checked by the full item lean)",
+   "verifier": "checks/lean_build.py",
+   "paper": "I Thm 2.1, Lemma 2.2, Prop. 4.3, Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "lean/nohopf_dfc/NineCert/Cert.lean",
+   "sha256": "c71bfa877dc7a9c1c7594e4d00d040f6d8507d6be1babab94f8ef015251a8a79",
+   "bytes": 6434,
+   "statement": "Lean 4 source (kernel-checked by the full item lean)",
+   "verifier": "checks/lean_build.py",
+   "paper": "I Thm 2.1, Lemma 2.2, Prop. 4.3, Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "lean/nohopf_dfc/NineCert/CharPoly.lean",
+   "sha256": "5dc1347a7ee18e64cefdbc246931672c7e5c2ea6c13a4a1bfe8d1470ee6a22c3",
+   "bytes": 4126,
+   "statement": "Lean 4 source (kernel-checked by the full item lean)",
+   "verifier": "checks/lean_build.py",
+   "paper": "I Thm 2.1, Lemma 2.2, Prop. 4.3, Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "lean/nohopf_dfc/NineCert/Data.lean",
+   "sha256": "450faa17f91b5d4c6a44ed039a477f60f7d0d6bad96441aa4467955fd0cfb4ef",
+   "bytes": 12602,
+   "statement": "Lean 4 source (kernel-checked by the full item lean)",
+   "verifier": "checks/lean_build.py",
+   "paper": "I Thm 2.1, Lemma 2.2, Prop. 4.3, Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "lean/nohopf_dfc/NineCert/Delta1.lean",
+   "sha256": "96276fcf11e9ccd65c24583eef04c2b6f37073aa0ceb46e0fc7ae055efc10de8",
+   "bytes": 205,
+   "statement": "Lean 4 source (kernel-checked by the full item lean)",
+   "verifier": "checks/lean_build.py",
+   "paper": "I Thm 2.1, Lemma 2.2, Prop. 4.3, Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "lean/nohopf_dfc/NineCert/Hashes.lean",
+   "sha256": "60cbccf5cfb24d8c4c1c264cc74af30a63fbe754ded88d627a284df91b8e8ab9",
+   "bytes": 873,
+   "statement": "Lean 4 source (kernel-checked by the full item lean)",
+   "verifier": "checks/lean_build.py",
+   "paper": "I Thm 2.1, Lemma 2.2, Prop. 4.3, Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "lean/nohopf_dfc/NineCert/Kron.lean",
+   "sha256": "fe3d69201241d6a7f8a466cc3c045eb50f1a904c44f559327bceb5fa15bfc333",
+   "bytes": 6824,
+   "statement": "Lean 4 source (kernel-checked by the full item lean)",
+   "verifier": "checks/lean_build.py",
+   "paper": "I Thm 2.1, Lemma 2.2, Prop. 4.3, Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "lean/nohopf_dfc/NineCert/SPoly.lean",
+   "sha256": "849f9e438d2b0f4d8a6207cc757ee2c890049f89766f2e6219268a2b54ff2065",
+   "bytes": 3184,
+   "statement": "Lean 4 source (kernel-checked by the full item lean)",
+   "verifier": "checks/lean_build.py",
+   "paper": "I Thm 2.1, Lemma 2.2, Prop. 4.3, Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "lean/nohopf_dfc/forge_flips/Flip1.lean",
+   "sha256": "86da231b946759275d2dc8ce5f942ec489a8ab9112949586060d24049d7f4453",
+   "bytes": 96,
+   "statement": "Lean 4 source (kernel-checked by the full item lean)",
+   "verifier": "checks/lean_build.py",
+   "paper": "I Thm 2.1, Lemma 2.2, Prop. 4.3, Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "lean/nohopf_dfc/forge_flips/Flip2.lean",
+   "sha256": "23fbc21415862d5c604a22f3306824d5672793db00da0f920bd5be53b8fe0efd",
+   "bytes": 352,
+   "statement": "Lean 4 source (kernel-checked by the full item lean)",
+   "verifier": "checks/lean_build.py",
+   "paper": "I Thm 2.1, Lemma 2.2, Prop. 4.3, Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "lean/nohopf_dfc/forge_flips/run_flips.sh",
+   "sha256": "71114c2d9f115884b36d9aae15ceb8a91db83235688408138ca72d486122b087",
+   "bytes": 633,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "lean/nohopf_dfcr_partial/Audit.lean",
+   "sha256": "8f007b2a23753955a79c14fdb59cfb9674c9438d2a8bf8f717cc065c05450491",
+   "bytes": 544,
+   "statement": "Lean 4 source (kernel-checked by the full item lean)",
+   "verifier": "checks/lean_build.py",
+   "paper": "I Thm 2.1, Lemma 2.2, Prop. 4.3, Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "lean/nohopf_dfcr_partial/Forge.lean",
+   "sha256": "5b4079eaa01d49994d41079a2826b3351259dd3a3c8a46178a0634995d3349c7",
+   "bytes": 2420,
+   "statement": "Lean 4 source (kernel-checked by the full item lean)",
+   "verifier": "checks/lean_build.py",
+   "paper": "I Thm 2.1, Lemma 2.2, Prop. 4.3, Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "lean/nohopf_dfcr_partial/NineRCert.lean",
+   "sha256": "d895ae027bf52fefe0fc409bb4d283dd56085a63949b56d0ef184c4467b169ef",
+   "bytes": 290,
+   "statement": "Lean 4 source (kernel-checked by the full item lean)",
+   "verifier": "checks/lean_build.py",
+   "paper": "I Thm 2.1, Lemma 2.2, Prop. 4.3, Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "lean/nohopf_dfcr_partial/build_seq.sh",
+   "sha256": "ec19ace336290defc5ceb5137a84eb9f48cb5d43ec1be26c0328c5d894137304",
+   "bytes": 657,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "lean/nohopf_dfcr_partial/lake-manifest.json",
+   "sha256": "4b03fe9196a98e72480ba6d52b903f0a1b34ba0917637794dfb59a9fedc15b95",
+   "bytes": 115,
+   "statement": "Lean 4 source (kernel-checked by the full item lean)",
+   "verifier": "checks/lean_build.py",
+   "paper": "I Thm 2.1, Lemma 2.2, Prop. 4.3, Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "lean/nohopf_dfcr_partial/lakefile.toml",
+   "sha256": "f5a6925764fdd4c141e7f5721e3d758834f25798f72e507eac930fbe85cfdd73",
+   "bytes": 83,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "lean/nohopf_dfcr_partial/lean-toolchain",
+   "sha256": "42779d67b81608af8a12aa4328d2ab47ca201925b3b2bd68369587b5340bb434",
+   "bytes": 25,
+   "statement": "Lean 4 source (kernel-checked by the full item lean)",
+   "verifier": "checks/lean_build.py",
+   "paper": "I Thm 2.1, Lemma 2.2, Prop. 4.3, Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "lean/nohopf_dfcr_partial/NineRCert/CharPoly.lean",
+   "sha256": "0058f1142a6003514949e913a6ad4e12fa955caa4b74b9c7cb048420cd603137",
+   "bytes": 4562,
+   "statement": "Lean 4 source (kernel-checked by the full item lean)",
+   "verifier": "checks/lean_build.py",
+   "paper": "I Thm 2.1, Lemma 2.2, Prop. 4.3, Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "lean/nohopf_dfcr_partial/NineRCert/CharPoly1.lean",
+   "sha256": "7ccf85813ec5df61993c55ed44cf664e228c40ab8822c485a844de2f50d65501",
+   "bytes": 261,
+   "statement": "Lean 4 source (kernel-checked by the full item lean)",
+   "verifier": "checks/lean_build.py",
+   "paper": "I Thm 2.1, Lemma 2.2, Prop. 4.3, Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "lean/nohopf_dfcr_partial/NineRCert/CharPoly2.lean",
+   "sha256": "7da8b7844bacf2ce6fc4b03c4e9c92391ef94cc5aeb78600b6e3a0d3ab64c7d7",
+   "bytes": 261,
+   "statement": "Lean 4 source (kernel-checked by the full item lean)",
+   "verifier": "checks/lean_build.py",
+   "paper": "I Thm 2.1, Lemma 2.2, Prop. 4.3, Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "lean/nohopf_dfcr_partial/NineRCert/CharPoly3.lean",
+   "sha256": "5230a6613194fac66caa9b95c52afdaa2d5b36b434fd1170c601076a72690ccf",
+   "bytes": 261,
+   "statement": "Lean 4 source (kernel-checked by the full item lean)",
+   "verifier": "checks/lean_build.py",
+   "paper": "I Thm 2.1, Lemma 2.2, Prop. 4.3, Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "lean/nohopf_dfcr_partial/NineRCert/CharPoly4.lean",
+   "sha256": "3d796c6570b715733195a6dd0bdc72d80500cac423e9e39a71039f78b5d27331",
+   "bytes": 261,
+   "statement": "Lean 4 source (kernel-checked by the full item lean)",
+   "verifier": "checks/lean_build.py",
+   "paper": "I Thm 2.1, Lemma 2.2, Prop. 4.3, Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "lean/nohopf_dfcr_partial/NineRCert/CharPoly5.lean",
+   "sha256": "704dcd8cb3b0e37b8df32450af7adb62464c4ed446a4e6d3e44bbf1706c55625",
+   "bytes": 261,
+   "statement": "Lean 4 source (kernel-checked by the full item lean)",
+   "verifier": "checks/lean_build.py",
+   "paper": "I Thm 2.1, Lemma 2.2, Prop. 4.3, Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "lean/nohopf_dfcr_partial/NineRCert/CharPoly6.lean",
+   "sha256": "a7ef71828e6eb02e004ab193536a95e024004708ba71cdd99169944d558862c0",
+   "bytes": 261,
+   "statement": "Lean 4 source (kernel-checked by the full item lean)",
+   "verifier": "checks/lean_build.py",
+   "paper": "I Thm 2.1, Lemma 2.2, Prop. 4.3, Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "lean/nohopf_dfcr_partial/NineRCert/CharPoly7.lean",
+   "sha256": "b9db274ff4f85590df98f646570ee67c29985163c9d90085d933f623d2a5d6d1",
+   "bytes": 1735,
+   "statement": "Lean 4 source (kernel-checked by the full item lean)",
+   "verifier": "checks/lean_build.py",
+   "paper": "I Thm 2.1, Lemma 2.2, Prop. 4.3, Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "lean/nohopf_dfcr_partial/NineRCert/CharPoly7_0.lean",
+   "sha256": "97e465dacfbb9a5065c374857c25a896bf6bdee5f3f00178071da414f78d0c2d",
+   "bytes": 348,
+   "statement": "Lean 4 source (kernel-checked by the full item lean)",
+   "verifier": "checks/lean_build.py",
+   "paper": "I Thm 2.1, Lemma 2.2, Prop. 4.3, Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "lean/nohopf_dfcr_partial/NineRCert/CharPoly7_1.lean",
+   "sha256": "d5445bfc05bc4cb20a375386159a531da13b459991a0b81ce1dc57d638b1e37f",
+   "bytes": 349,
+   "statement": "Lean 4 source (kernel-checked by the full item lean)",
+   "verifier": "checks/lean_build.py",
+   "paper": "I Thm 2.1, Lemma 2.2, Prop. 4.3, Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "lean/nohopf_dfcr_partial/NineRCert/CharPoly7_2.lean",
+   "sha256": "b84027a5183f323945e7a68f266f5b1dd032d9965ccfa066d450d3a96958c2c0",
+   "bytes": 351,
+   "statement": "Lean 4 source (kernel-checked by the full item lean)",
+   "verifier": "checks/lean_build.py",
+   "paper": "I Thm 2.1, Lemma 2.2, Prop. 4.3, Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "lean/nohopf_dfcr_partial/NineRCert/CharPoly7_3.lean",
+   "sha256": "875b159f296cc2c564ce4a39c0a043dd758396d5df8534ff157a21905258cc01",
+   "bytes": 351,
+   "statement": "Lean 4 source (kernel-checked by the full item lean)",
+   "verifier": "checks/lean_build.py",
+   "paper": "I Thm 2.1, Lemma 2.2, Prop. 4.3, Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "lean/nohopf_dfcr_partial/NineRCert/CharPoly7_4.lean",
+   "sha256": "d51d49931a5b41fffed98aa33252aba3d41d8371717932f9df05957770bd1d94",
+   "bytes": 351,
+   "statement": "Lean 4 source (kernel-checked by the full item lean)",
+   "verifier": "checks/lean_build.py",
+   "paper": "I Thm 2.1, Lemma 2.2, Prop. 4.3, Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "lean/nohopf_dfcr_partial/NineRCert/CharPoly7_5.lean",
+   "sha256": "2d77cb4ca9bdddd61450335de0dcd608205f27d5c2307a46e7691bd7ea88ee91",
+   "bytes": 351,
+   "statement": "Lean 4 source (kernel-checked by the full item lean)",
+   "verifier": "checks/lean_build.py",
+   "paper": "I Thm 2.1, Lemma 2.2, Prop. 4.3, Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "lean/nohopf_dfcr_partial/NineRCert/CharPoly8.lean",
+   "sha256": "ae17a5c3134f452ef0e107391330b71b8000c44269ae40f453fbca3f10461a5a",
+   "bytes": 1460,
+   "statement": "Lean 4 source (kernel-checked by the full item lean)",
+   "verifier": "checks/lean_build.py",
+   "paper": "I Thm 2.1, Lemma 2.2, Prop. 4.3, Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "lean/nohopf_dfcr_partial/NineRCert/CharPoly8_0.lean",
+   "sha256": "37d6f3bf2cc8619380224f4762845ebcb2c9baf13ed85fd9d3d9ed4e8d87f89b",
+   "bytes": 348,
+   "statement": "Lean 4 source (kernel-checked by the full item lean)",
+   "verifier": "checks/lean_build.py",
+   "paper": "I Thm 2.1, Lemma 2.2, Prop. 4.3, Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "lean/nohopf_dfcr_partial/NineRCert/CharPoly8_1.lean",
+   "sha256": "8ccbf06f91ba2141eaa71537763ebebc489ba370e411d1df5c046d0f0baa3fee",
+   "bytes": 348,
+   "statement": "Lean 4 source (kernel-checked by the full item lean)",
+   "verifier": "checks/lean_build.py",
+   "paper": "I Thm 2.1, Lemma 2.2, Prop. 4.3, Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "lean/nohopf_dfcr_partial/NineRCert/CharPoly8_2.lean",
+   "sha256": "83635632c32fe3014a0ea8371b48bba0887bd19def07d5587994d0135ac29e65",
+   "bytes": 348,
+   "statement": "Lean 4 source (kernel-checked by the full item lean)",
+   "verifier": "checks/lean_build.py",
+   "paper": "I Thm 2.1, Lemma 2.2, Prop. 4.3, Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "lean/nohopf_dfcr_partial/NineRCert/CharPoly9.lean",
+   "sha256": "f8b85dae4cf8b38bbdf945723aa7639e3b9699b1f39dcc0b2d10813435b9202c",
+   "bytes": 271,
+   "statement": "Lean 4 source (kernel-checked by the full item lean)",
+   "verifier": "checks/lean_build.py",
+   "paper": "I Thm 2.1, Lemma 2.2, Prop. 4.3, Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "lean/nohopf_dfcr_partial/NineRCert/Data.lean",
+   "sha256": "b25929c66e0a0e7e0cd51a0a67d627d6ada49478781ad2dc3667d14b7571f267",
+   "bytes": 56278,
+   "statement": "Lean 4 source (kernel-checked by the full item lean)",
+   "verifier": "checks/lean_build.py",
+   "paper": "I Thm 2.1, Lemma 2.2, Prop. 4.3, Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "lean/nohopf_dfcr_partial/NineRCert/Delta3.lean",
+   "sha256": "a61bd79171d527cac2a1bf512c9b3fc906536b63171028e8ce2b56ac7e5e6962",
+   "bytes": 2458,
+   "statement": "Lean 4 source (kernel-checked by the full item lean)",
+   "verifier": "checks/lean_build.py",
+   "paper": "I Thm 2.1, Lemma 2.2, Prop. 4.3, Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "lean/nohopf_dfcr_partial/NineRCert/HashD3.lean",
+   "sha256": "7f6307c2cc6d782a12b0a9d1f93021b79e6ac20a17b824dd9526e2abecda67f2",
+   "bytes": 22580,
+   "statement": "Lean 4 source (kernel-checked by the full item lean)",
+   "verifier": "checks/lean_build.py",
+   "paper": "I Thm 2.1, Lemma 2.2, Prop. 4.3, Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "lean/nohopf_dfcr_partial/NineRCert/Kron.lean",
+   "sha256": "be857ecbd4cb9b7ae4a4b1f04e97293b9e9bf877b968bbd4ab7a9eaabdb62e00",
+   "bytes": 5391,
+   "statement": "Lean 4 source (kernel-checked by the full item lean)",
+   "verifier": "checks/lean_build.py",
+   "paper": "I Thm 2.1, Lemma 2.2, Prop. 4.3, Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "lean/nohopf_dfcr_partial/NineRCert/SPoly.lean",
+   "sha256": "42b3c608b4b97c04be3e27d6c79cf5fcabd54e5b693e9b6e62e0e78a34c338db",
+   "bytes": 3191,
+   "statement": "Lean 4 source (kernel-checked by the full item lean)",
+   "verifier": "checks/lean_build.py",
+   "paper": "I Thm 2.1, Lemma 2.2, Prop. 4.3, Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "lean/nohopf_dfcr_partial/NineRCert/Small.lean",
+   "sha256": "ff310d02593d216a566c9b30bcd8edcd68f48a185dcba5ed781b59276988d343",
+   "bytes": 2130,
+   "statement": "Lean 4 source (kernel-checked by the full item lean)",
+   "verifier": "checks/lean_build.py",
+   "paper": "I Thm 2.1, Lemma 2.2, Prop. 4.3, Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "lean/nohopf_dfcr_partial/forge_flips/Flip1.lean",
+   "sha256": "83c0cb6c69f0e66ee9e18e7f95c3d21a299101deb11942c5ab9eb21370af6a08",
+   "bytes": 224,
+   "statement": "Lean 4 source (kernel-checked by the full item lean)",
+   "verifier": "checks/lean_build.py",
+   "paper": "I Thm 2.1, Lemma 2.2, Prop. 4.3, Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "lean/sign_lemmas/Audit.lean",
+   "sha256": "fd3212ba884901d5f55b20bc133963fac1719cd37138d4f9ab0db7c30f9f6d3d",
+   "bytes": 529,
+   "statement": "Lean 4 source (kernel-checked by the full item lean)",
+   "verifier": "checks/lean_build.py",
+   "paper": "I Thm 2.1, Lemma 2.2, Prop. 4.3, Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "lean/sign_lemmas/Flip.lean",
+   "sha256": "21fa65325de241af63c5839ab7e1f20fae4d1c79f305b2220e7a206784b02469",
+   "bytes": 88,
+   "statement": "Lean 4 source (kernel-checked by the full item lean)",
+   "verifier": "checks/lean_build.py",
+   "paper": "I Thm 2.1, Lemma 2.2, Prop. 4.3, Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "lean/sign_lemmas/Forge.lean",
+   "sha256": "e4ce8e73653d31c0d442b3c84dda1805fcce57c97dd28d9ba6663dadf814523e",
+   "bytes": 2729,
+   "statement": "Lean 4 source (kernel-checked by the full item lean)",
+   "verifier": "checks/lean_build.py",
+   "paper": "I Thm 2.1, Lemma 2.2, Prop. 4.3, Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "lean/sign_lemmas/Nets.lean",
+   "sha256": "b653eb8be7b7fb2b18d69cd5616fac81b59b22c8b1cbba6983b78baa2139daa2",
+   "bytes": 1005,
+   "statement": "Lean 4 source (kernel-checked by the full item lean)",
+   "verifier": "checks/lean_build.py",
+   "paper": "I Thm 2.1, Lemma 2.2, Prop. 4.3, Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "lean/sign_lemmas/NineA5.lean",
+   "sha256": "7813d3fe940c30b0d39b230735da044deaf7b61c82b8fe3c41574b54041a8175",
+   "bytes": 277,
+   "statement": "Lean 4 source (kernel-checked by the full item lean)",
+   "verifier": "checks/lean_build.py",
+   "paper": "I Thm 2.1, Lemma 2.2, Prop. 4.3, Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "lean/sign_lemmas/NineA6.lean",
+   "sha256": "3ac4af2e94c1a0270116101a4394895cab78815e2809221eee7ba90905656671",
+   "bytes": 277,
+   "statement": "Lean 4 source (kernel-checked by the full item lean)",
+   "verifier": "checks/lean_build.py",
+   "paper": "I Thm 2.1, Lemma 2.2, Prop. 4.3, Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "lean/sign_lemmas/NineCerts.lean",
+   "sha256": "8a29cc1f83ef0d72cf84c20fc8d36b3a645e3b92bcde99e8658c2b4166cc0d0c",
+   "bytes": 68379,
+   "statement": "Lean 4 source (kernel-checked by the full item lean)",
+   "verifier": "checks/lean_build.py",
+   "paper": "I Thm 2.1, Lemma 2.2, Prop. 4.3, Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "lean/sign_lemmas/NineLits.lean",
+   "sha256": "7f4e1b9b0b4e3984f2c62517c4a581f1a6de5f064a244ae39bcec9cd04f4d21a",
+   "bytes": 25178,
+   "statement": "Lean 4 source (kernel-checked by the full item lean)",
+   "verifier": "checks/lean_build.py",
+   "paper": "I Thm 2.1, Lemma 2.2, Prop. 4.3, Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "lean/sign_lemmas/NineRSigns.lean",
+   "sha256": "ef24a2188460bbe8eb83de07816257a115e8db4f67a3fca892e9eead2e3b9bd7",
+   "bytes": 95,
+   "statement": "Lean 4 source (kernel-checked by the full item lean)",
+   "verifier": "checks/lean_build.py",
+   "paper": "I Thm 2.1, Lemma 2.2, Prop. 4.3, Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "lean/sign_lemmas/NineRSigns0.lean",
+   "sha256": "8d0b1c5c41ac6dca2b64b0ba31d1003712cef6cb3d21ea34f471ce51fdc9d064",
+   "bytes": 476,
+   "statement": "Lean 4 source (kernel-checked by the full item lean)",
+   "verifier": "checks/lean_build.py",
+   "paper": "I Thm 2.1, Lemma 2.2, Prop. 4.3, Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "lean/sign_lemmas/NineRSigns1.lean",
+   "sha256": "8662ec8624c41d32c305ee3b7570a3f9031315433280a22c205aca861b359b4c",
+   "bytes": 476,
+   "statement": "Lean 4 source (kernel-checked by the full item lean)",
+   "verifier": "checks/lean_build.py",
+   "paper": "I Thm 2.1, Lemma 2.2, Prop. 4.3, Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "lean/sign_lemmas/NineRSigns2.lean",
+   "sha256": "faa9d7033354a48fb1e134190c71e7ec6d5a70b01beffedd517e1647482d8a34",
+   "bytes": 802,
+   "statement": "Lean 4 source (kernel-checked by the full item lean)",
+   "verifier": "checks/lean_build.py",
+   "paper": "I Thm 2.1, Lemma 2.2, Prop. 4.3, Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "lean/sign_lemmas/NineRSigns3.lean",
+   "sha256": "4974d91089ff3e823515d13155a09f3722c4123f1cade2c5d47cab9bf43d421b",
+   "bytes": 818,
+   "statement": "Lean 4 source (kernel-checked by the full item lean)",
+   "verifier": "checks/lean_build.py",
+   "paper": "I Thm 2.1, Lemma 2.2, Prop. 4.3, Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "lean/sign_lemmas/NineRSigns4.lean",
+   "sha256": "598ab262878e356d88f16efcdeee04ccc384d92b669c5082a3bce90eb3ceafcc",
+   "bytes": 559,
+   "statement": "Lean 4 source (kernel-checked by the full item lean)",
+   "verifier": "checks/lean_build.py",
+   "paper": "I Thm 2.1, Lemma 2.2, Prop. 4.3, Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "lean/sign_lemmas/NineSigns.lean",
+   "sha256": "2b17a72b67d4b206cfca2de74bc67b9e80fba5ec7e4064ecbc6968e57dc91ca0",
+   "bytes": 2603,
+   "statement": "Lean 4 source (kernel-checked by the full item lean)",
+   "verifier": "checks/lean_build.py",
+   "paper": "I Thm 2.1, Lemma 2.2, Prop. 4.3, Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "lean/sign_lemmas/SignLib.lean",
+   "sha256": "fdb88d8c80be924c2e24eb659264d6e1d39913daafaabf44152eb38f247fcadf",
+   "bytes": 9176,
+   "statement": "Lean 4 source (kernel-checked by the full item lean)",
+   "verifier": "checks/lean_build.py",
+   "paper": "I Thm 2.1, Lemma 2.2, Prop. 4.3, Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "lean/sign_lemmas/build_seq.sh",
+   "sha256": "5e7dd2fe47cb61d31859c253b413c8c99e389f4a0625c473de28a90fa288474f",
+   "bytes": 698,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "lean/sign_lemmas/gen_signs.py",
+   "sha256": "37e31a8940db47164a66a0195c687f2fc4d4aa692b5391c4451829b37182e90f",
+   "bytes": 7249,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "lean/sign_lemmas/memrun.sh",
+   "sha256": "7aae32ba6f17e35013f9798dc1f3e80e7a4e6259aea8be1183030c6db456be4c",
+   "bytes": 384,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "lean/sign_lemmas_chain/CheckAudit.lean",
+   "sha256": "386af18fafd1371a6ef9dd818b026d0fe9bced650e9f75c1e77f618f18458164",
+   "bytes": 496,
+   "statement": "Lean 4 source (kernel-checked by the full item lean)",
+   "verifier": "checks/lean_build.py",
+   "paper": "I Thm 2.1, Lemma 2.2, Prop. 4.3, Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "lean/sign_lemmas_chain/CheckTie.lean",
+   "sha256": "9c09d47025afeaa6c94b2186cbacb975090b64b5627a9ab1064d2b4d22e06613",
+   "bytes": 3854,
+   "statement": "Lean 4 source (kernel-checked by the full item lean)",
+   "verifier": "checks/lean_build.py",
+   "paper": "I Thm 2.1, Lemma 2.2, Prop. 4.3, Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "lean/sign_lemmas_chain/RChain00.lean",
+   "sha256": "559452cfcc8e7c31d47b9efa6068542f3c15bdeda73e941f1968d9b94e3dc307",
+   "bytes": 192,
+   "statement": "Lean 4 source (kernel-checked by the full item lean)",
+   "verifier": "checks/lean_build.py",
+   "paper": "I Thm 2.1, Lemma 2.2, Prop. 4.3, Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "lean/sign_lemmas_chain/RChain01.lean",
+   "sha256": "0cb33c53590b8af198adf8f61d0880ddec54a5dba4cf275446b1c5ae194f80e6",
+   "bytes": 193,
+   "statement": "Lean 4 source (kernel-checked by the full item lean)",
+   "verifier": "checks/lean_build.py",
+   "paper": "I Thm 2.1, Lemma 2.2, Prop. 4.3, Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "lean/sign_lemmas_chain/RChain02.lean",
+   "sha256": "5a0e27328352b65d3fbad850b76f822bb52d568670ce688c265338c67138771a",
+   "bytes": 193,
+   "statement": "Lean 4 source (kernel-checked by the full item lean)",
+   "verifier": "checks/lean_build.py",
+   "paper": "I Thm 2.1, Lemma 2.2, Prop. 4.3, Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "lean/sign_lemmas_chain/RChain03.lean",
+   "sha256": "beeb56b2545f740d3189e1db365cd5c115315d704d468c58828d86cb4e73cbce",
+   "bytes": 193,
+   "statement": "Lean 4 source (kernel-checked by the full item lean)",
+   "verifier": "checks/lean_build.py",
+   "paper": "I Thm 2.1, Lemma 2.2, Prop. 4.3, Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "lean/sign_lemmas_chain/RChain04.lean",
+   "sha256": "eab7985375df396cbdeddaba446679de8ebeeb7cc645a37316b44d31e3b948a2",
+   "bytes": 193,
+   "statement": "Lean 4 source (kernel-checked by the full item lean)",
+   "verifier": "checks/lean_build.py",
+   "paper": "I Thm 2.1, Lemma 2.2, Prop. 4.3, Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "lean/sign_lemmas_chain/RChain05.lean",
+   "sha256": "260a2daebea43b209b2b1ff019f09e8515cef30476388a3706a14fcd281dd0e8",
+   "bytes": 193,
+   "statement": "Lean 4 source (kernel-checked by the full item lean)",
+   "verifier": "checks/lean_build.py",
+   "paper": "I Thm 2.1, Lemma 2.2, Prop. 4.3, Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "lean/sign_lemmas_chain/RChain06.lean",
+   "sha256": "f7d6b1934d5f26910444127dc0fba443b022a92c4723f2c48cbba19eca5bdedc",
+   "bytes": 193,
+   "statement": "Lean 4 source (kernel-checked by the full item lean)",
+   "verifier": "checks/lean_build.py",
+   "paper": "I Thm 2.1, Lemma 2.2, Prop. 4.3, Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "lean/sign_lemmas_chain/RChain07.lean",
+   "sha256": "ece5925fe241e7cbc40d6fee94f368dfc6987b7c7f7dce5de0e2c9b72acad129",
+   "bytes": 193,
+   "statement": "Lean 4 source (kernel-checked by the full item lean)",
+   "verifier": "checks/lean_build.py",
+   "paper": "I Thm 2.1, Lemma 2.2, Prop. 4.3, Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "lean/sign_lemmas_chain/RChain08.lean",
+   "sha256": "b66f2be7a1f9652fc86c8e4406e137c7f2d500d8dd1ab314400b00a278e254c0",
+   "bytes": 193,
+   "statement": "Lean 4 source (kernel-checked by the full item lean)",
+   "verifier": "checks/lean_build.py",
+   "paper": "I Thm 2.1, Lemma 2.2, Prop. 4.3, Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "lean/sign_lemmas_chain/RChain09.lean",
+   "sha256": "1fe41e173d5e88ea5b1651691ff8625a8fcbb3419b1ff8f8cb9fd94e95f627f4",
+   "bytes": 193,
+   "statement": "Lean 4 source (kernel-checked by the full item lean)",
+   "verifier": "checks/lean_build.py",
+   "paper": "I Thm 2.1, Lemma 2.2, Prop. 4.3, Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "lean/sign_lemmas_chain/RChain10.lean",
+   "sha256": "9a7756ee7afdda719bdbfb7d189846b8613da5a545d20b54465952cd7b464951",
+   "bytes": 196,
+   "statement": "Lean 4 source (kernel-checked by the full item lean)",
+   "verifier": "checks/lean_build.py",
+   "paper": "I Thm 2.1, Lemma 2.2, Prop. 4.3, Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "lean/sign_lemmas_chain/RChain11.lean",
+   "sha256": "444dddb5845283c65fa135fbc8443c5abda42e3909fcab0917bcb2b2bbf70067",
+   "bytes": 197,
+   "statement": "Lean 4 source (kernel-checked by the full item lean)",
+   "verifier": "checks/lean_build.py",
+   "paper": "I Thm 2.1, Lemma 2.2, Prop. 4.3, Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "lean/sign_lemmas_chain/RChain12.lean",
+   "sha256": "c9b4cc2efad4f91721df13223ab2e0bb1a496f891704ba840e5664eaf94956aa",
+   "bytes": 197,
+   "statement": "Lean 4 source (kernel-checked by the full item lean)",
+   "verifier": "checks/lean_build.py",
+   "paper": "I Thm 2.1, Lemma 2.2, Prop. 4.3, Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "lean/sign_lemmas_chain/RChain13.lean",
+   "sha256": "1b2730935880003cad01dafb81972cdf0801cbe2ac7b97c4b475a6838024300e",
+   "bytes": 197,
+   "statement": "Lean 4 source (kernel-checked by the full item lean)",
+   "verifier": "checks/lean_build.py",
+   "paper": "I Thm 2.1, Lemma 2.2, Prop. 4.3, Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "lean/sign_lemmas_chain/RChain14.lean",
+   "sha256": "d2847d615225450b9849fec39d6850b963082a7aa10fea1b1735dcd959e5af1d",
+   "bytes": 197,
+   "statement": "Lean 4 source (kernel-checked by the full item lean)",
+   "verifier": "checks/lean_build.py",
+   "paper": "I Thm 2.1, Lemma 2.2, Prop. 4.3, Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "lean/sign_lemmas_chain/RChain15.lean",
+   "sha256": "6155ad880370eb795cfe1d044a3250e46337b94cbc7f0fdcb5bce6c1e9905321",
+   "bytes": 197,
+   "statement": "Lean 4 source (kernel-checked by the full item lean)",
+   "verifier": "checks/lean_build.py",
+   "paper": "I Thm 2.1, Lemma 2.2, Prop. 4.3, Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "lean/sign_lemmas_chain/RChain16.lean",
+   "sha256": "f2b65249b4533f39b6ed9e5b90ff4874f5b52f2dd094e2d7760ca983ce4c5dd2",
+   "bytes": 197,
+   "statement": "Lean 4 source (kernel-checked by the full item lean)",
+   "verifier": "checks/lean_build.py",
+   "paper": "I Thm 2.1, Lemma 2.2, Prop. 4.3, Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "lean/sign_lemmas_chain/RChain17.lean",
+   "sha256": "445405ec56e151f7923a8bb6994634de8677ea175c9e67217d51f8857a6d965a",
+   "bytes": 197,
+   "statement": "Lean 4 source (kernel-checked by the full item lean)",
+   "verifier": "checks/lean_build.py",
+   "paper": "I Thm 2.1, Lemma 2.2, Prop. 4.3, Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "lean/sign_lemmas_chain/RChain18.lean",
+   "sha256": "d551dc7268a6b7ae627abb973b283d0033281c79eefbe3cac750f313350bb0c7",
+   "bytes": 197,
+   "statement": "Lean 4 source (kernel-checked by the full item lean)",
+   "verifier": "checks/lean_build.py",
+   "paper": "I Thm 2.1, Lemma 2.2, Prop. 4.3, Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "lean/sign_lemmas_chain/RChain19.lean",
+   "sha256": "686eeb4043123a3ec754a61c13011cbc980ff6428fd382585debcd3ef516d925",
+   "bytes": 197,
+   "statement": "Lean 4 source (kernel-checked by the full item lean)",
+   "verifier": "checks/lean_build.py",
+   "paper": "I Thm 2.1, Lemma 2.2, Prop. 4.3, Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "lean/sign_lemmas_chain/RChain20.lean",
+   "sha256": "a5014a1a4ac1f4d0f5e5af5c3cd715eee132b80fad9110123ef39b39f0203b41",
+   "bytes": 197,
+   "statement": "Lean 4 source (kernel-checked by the full item lean)",
+   "verifier": "checks/lean_build.py",
+   "paper": "I Thm 2.1, Lemma 2.2, Prop. 4.3, Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "lean/sign_lemmas_chain/RChain21.lean",
+   "sha256": "8d1925e62e94c9dccdd5f41d5009d531912861e31962416ebf88517ecef797a6",
+   "bytes": 197,
+   "statement": "Lean 4 source (kernel-checked by the full item lean)",
+   "verifier": "checks/lean_build.py",
+   "paper": "I Thm 2.1, Lemma 2.2, Prop. 4.3, Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "lean/sign_lemmas_chain/RChain22.lean",
+   "sha256": "58ae2f5cc26858b9377e7f3a7dc451f3ebd8ed730a94bc28cd1665aaba1b5ddb",
+   "bytes": 197,
+   "statement": "Lean 4 source (kernel-checked by the full item lean)",
+   "verifier": "checks/lean_build.py",
+   "paper": "I Thm 2.1, Lemma 2.2, Prop. 4.3, Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "lean/sign_lemmas_chain/RChain23.lean",
+   "sha256": "9efdb67e53435e220dca052a6da8862e27375670e4e146bd43691dafbbf766f8",
+   "bytes": 197,
+   "statement": "Lean 4 source (kernel-checked by the full item lean)",
+   "verifier": "checks/lean_build.py",
+   "paper": "I Thm 2.1, Lemma 2.2, Prop. 4.3, Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "lean/sign_lemmas_chain/RChain24.lean",
+   "sha256": "ee05c31698ca1700fb6b0537a98dc8333df26075087ba737cf14c0729f3c2848",
+   "bytes": 197,
+   "statement": "Lean 4 source (kernel-checked by the full item lean)",
+   "verifier": "checks/lean_build.py",
+   "paper": "I Thm 2.1, Lemma 2.2, Prop. 4.3, Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "lean/sign_lemmas_chain/RChain25.lean",
+   "sha256": "55648121a5c1c49aa24d26c57a1a29d0f638eafca55ca2d78551559d22519482",
+   "bytes": 197,
+   "statement": "Lean 4 source (kernel-checked by the full item lean)",
+   "verifier": "checks/lean_build.py",
+   "paper": "I Thm 2.1, Lemma 2.2, Prop. 4.3, Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "lean/sign_lemmas_chain/RChain26.lean",
+   "sha256": "e9d09f4a88deaa47cebb3309014c88287542fb012d3928e58ca1d6b45cc0a2a6",
+   "bytes": 197,
+   "statement": "Lean 4 source (kernel-checked by the full item lean)",
+   "verifier": "checks/lean_build.py",
+   "paper": "I Thm 2.1, Lemma 2.2, Prop. 4.3, Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "lean/sign_lemmas_chain/RChain27.lean",
+   "sha256": "1527f253b23ee71c077f30bed0d322e6ed4fb81e2a39b57ad879bba4491966e2",
+   "bytes": 197,
+   "statement": "Lean 4 source (kernel-checked by the full item lean)",
+   "verifier": "checks/lean_build.py",
+   "paper": "I Thm 2.1, Lemma 2.2, Prop. 4.3, Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "lean/sign_lemmas_chain/RChain28.lean",
+   "sha256": "4549e69efcf59223295ddb22f8eaafacfb35407b033835edfee5534d16a9d8d2",
+   "bytes": 197,
+   "statement": "Lean 4 source (kernel-checked by the full item lean)",
+   "verifier": "checks/lean_build.py",
+   "paper": "I Thm 2.1, Lemma 2.2, Prop. 4.3, Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "lean/sign_lemmas_chain/RChain29.lean",
+   "sha256": "10cf1bb0c9524f8550e2d800d8c01c99bc887d3db4cd87d87d343254ebf305f6",
+   "bytes": 197,
+   "statement": "Lean 4 source (kernel-checked by the full item lean)",
+   "verifier": "checks/lean_build.py",
+   "paper": "I Thm 2.1, Lemma 2.2, Prop. 4.3, Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "lean/sign_lemmas_chain/RChain30.lean",
+   "sha256": "c254b139e58f4466d97913de3dbe237d509ae327fa414a05ad2b3d011ba8a4fa",
+   "bytes": 197,
+   "statement": "Lean 4 source (kernel-checked by the full item lean)",
+   "verifier": "checks/lean_build.py",
+   "paper": "I Thm 2.1, Lemma 2.2, Prop. 4.3, Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "lean/sign_lemmas_chain/RChain31.lean",
+   "sha256": "60742a06871a7a9fba195994951833b500901484c6e2b0e43b52cfb73c3c4a1b",
+   "bytes": 197,
+   "statement": "Lean 4 source (kernel-checked by the full item lean)",
+   "verifier": "checks/lean_build.py",
+   "paper": "I Thm 2.1, Lemma 2.2, Prop. 4.3, Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "lean/sign_lemmas_chain/RChain32.lean",
+   "sha256": "622500fa97077316fbebf7fd2f23aa9f5c62533041d74ba9145219983e3ca668",
+   "bytes": 197,
+   "statement": "Lean 4 source (kernel-checked by the full item lean)",
+   "verifier": "checks/lean_build.py",
+   "paper": "I Thm 2.1, Lemma 2.2, Prop. 4.3, Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "lean/sign_lemmas_chain/RChain33.lean",
+   "sha256": "1a64daecd6166cb52d0e64768622de91496f784c2e8ec93a8f6b846d9ecf2dd6",
+   "bytes": 197,
+   "statement": "Lean 4 source (kernel-checked by the full item lean)",
+   "verifier": "checks/lean_build.py",
+   "paper": "I Thm 2.1, Lemma 2.2, Prop. 4.3, Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "lean/sign_lemmas_chain/RChain34.lean",
+   "sha256": "8c745b8d27fd8a9550cd1894dc906d4f82890807af41a1d1c738854b52f52e8f",
+   "bytes": 197,
+   "statement": "Lean 4 source (kernel-checked by the full item lean)",
+   "verifier": "checks/lean_build.py",
+   "paper": "I Thm 2.1, Lemma 2.2, Prop. 4.3, Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "lean/sign_lemmas_chain/RChain35.lean",
+   "sha256": "460c7ceed39fd716d41fd800b5316e2b1386c12894d8b0135c678e8ef26e0459",
+   "bytes": 197,
+   "statement": "Lean 4 source (kernel-checked by the full item lean)",
+   "verifier": "checks/lean_build.py",
+   "paper": "I Thm 2.1, Lemma 2.2, Prop. 4.3, Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "lean/sign_lemmas_chain/RChain36.lean",
+   "sha256": "64a52ded1f86b267c1615e57ffc05741f2243414ea0ed1b9173df5c08d2b57a1",
+   "bytes": 197,
+   "statement": "Lean 4 source (kernel-checked by the full item lean)",
+   "verifier": "checks/lean_build.py",
+   "paper": "I Thm 2.1, Lemma 2.2, Prop. 4.3, Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "lean/sign_lemmas_chain/RChain37.lean",
+   "sha256": "1ec2fbaf1a8bba2df30406554c89f2d4b804662e36e3f519262ecf8e4f8e5f54",
+   "bytes": 197,
+   "statement": "Lean 4 source (kernel-checked by the full item lean)",
+   "verifier": "checks/lean_build.py",
+   "paper": "I Thm 2.1, Lemma 2.2, Prop. 4.3, Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "lean/sign_lemmas_chain/RChain38.lean",
+   "sha256": "c70b9cfd04ceac9fc689aa9f47f2be2518aad2318752755f015d499b101879f2",
+   "bytes": 197,
+   "statement": "Lean 4 source (kernel-checked by the full item lean)",
+   "verifier": "checks/lean_build.py",
+   "paper": "I Thm 2.1, Lemma 2.2, Prop. 4.3, Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "lean/sign_lemmas_chain/RChain39.lean",
+   "sha256": "bd232e99a6bffe0e2e52ce03421b71667838e1202667e3e1616df665f855564f",
+   "bytes": 197,
+   "statement": "Lean 4 source (kernel-checked by the full item lean)",
+   "verifier": "checks/lean_build.py",
+   "paper": "I Thm 2.1, Lemma 2.2, Prop. 4.3, Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "lean/sign_lemmas_chain/RChain40.lean",
+   "sha256": "aea9c1e5cc2a94f30640ef8232ee7d0098aab7afd574982bcaebc1930a477cc1",
+   "bytes": 197,
+   "statement": "Lean 4 source (kernel-checked by the full item lean)",
+   "verifier": "checks/lean_build.py",
+   "paper": "I Thm 2.1, Lemma 2.2, Prop. 4.3, Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "lean/sign_lemmas_chain/RChain41.lean",
+   "sha256": "fb382af3243ed74dfea5a5ab5241ab67b2ab4920905150778d57148639581f94",
+   "bytes": 197,
+   "statement": "Lean 4 source (kernel-checked by the full item lean)",
+   "verifier": "checks/lean_build.py",
+   "paper": "I Thm 2.1, Lemma 2.2, Prop. 4.3, Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "lean/sign_lemmas_chain/RChainBase.lean",
+   "sha256": "8ef7b08cd55ccd90ae8ba4d5e52f1c777c0094991032cc17a365797608ce1c50",
+   "bytes": 456686,
+   "statement": "Lean 4 source (kernel-checked by the full item lean)",
+   "verifier": "checks/lean_build.py",
+   "paper": "I Thm 2.1, Lemma 2.2, Prop. 4.3, Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "lean/sign_lemmas_chain/RChainMain.lean",
+   "sha256": "a7e7b4dfdcd203e658bd6d4c04a405d82cdc61e649627d75dd44eca28e6640f7",
+   "bytes": 7883,
+   "statement": "Lean 4 source (kernel-checked by the full item lean)",
+   "verifier": "checks/lean_build.py",
+   "paper": "I Thm 2.1, Lemma 2.2, Prop. 4.3, Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "lean/sign_lemmas_chain/build_chain.sh",
+   "sha256": "0d184e6e5a427f42895244a3b3d59bb313d444645263db7a9839fce505aa2ce2",
+   "bytes": 818,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "lean/sign_lemmas_chain/check_poly.py",
+   "sha256": "08df34274a87cf3d8642245da895519852a4e70e10758c2421c3344fe6ef4835",
+   "bytes": 4005,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "lean/sign_lemmas_chain/gen_ninerchain.py",
+   "sha256": "8f416de34993c8e1785a4b77061ab05abe7bb7903f0a441c3fd1ae5289d81e05",
+   "bytes": 4587,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "lean/sign_lemmas_chain/memrun.sh",
+   "sha256": "7aae32ba6f17e35013f9798dc1f3e80e7a4e6259aea8be1183030c6db456be4c",
+   "bytes": 384,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "lean/stable_witnesses/CexWitness.lean",
+   "sha256": "6a067943e5adce901fbaa010a8b0f303e8b308345cebbcbddbf9ec3d710648d4",
+   "bytes": 101681,
+   "statement": "Lean 4 source (kernel-checked by the full item lean)",
+   "verifier": "checks/lean_build.py",
+   "paper": "I Thm 2.1, Lemma 2.2, Prop. 4.3, Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "lean/stable_witnesses/CheckCheck.lean",
+   "sha256": "23c0802e7cb177a435a589994821bbfaf8fc2e909f5a900f34c9964be87c2991",
+   "bytes": 38662,
+   "statement": "Lean 4 source (kernel-checked by the full item lean)",
+   "verifier": "checks/lean_build.py",
+   "paper": "I Thm 2.1, Lemma 2.2, Prop. 4.3, Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "lean/stable_witnesses/StableCoreWitnessCheck.lean",
+   "sha256": "c982253eb25102e20121958c5a0b90aaaf5449380b3bb541c4e1e6ed4fc0a00a",
+   "bytes": 48706,
+   "statement": "Lean 4 source (kernel-checked by the full item lean)",
+   "verifier": "checks/lean_build.py",
+   "paper": "I Thm 2.1, Lemma 2.2, Prop. 4.3, Prop. 3.3",
+   "storage": "git"
+  },
+  {
+   "path": "lean/stable_witnesses/gen_lean_cex.py",
+   "sha256": "029c454954de4a25a868993c762c28b3cd321dcb17187037ac942bd92ba382b5",
+   "bytes": 6820,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "lib/__init__.py",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "bytes": 0,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "lib/builder.py",
+   "sha256": "fdb72c652a3f3dda4af3e57e95e2bed7560a46dcddacd0149756be7c41fe9657",
+   "bytes": 3247,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "lib/builder2_modp.py",
+   "sha256": "6b83f94d429e9ab0cbbdffbd71140d52c7d500690d86d347c95cfcbf598d2675",
+   "bytes": 3869,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "lib/chart2.py",
+   "sha256": "4b5a388e94c902f7986347ec20063ae2dad6029e6dfb9cb38a6f14125356b71f",
+   "bytes": 5451,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "lib/chartpt.py",
+   "sha256": "42c52f0afdfa60d8bcc659791f3a0f22a1e31c460e5e903bfd07b9980780d14e",
+   "bytes": 1849,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "lib/conditions.py",
+   "sha256": "e23e5a1355f2ba6574bf943c3c066574036a73b6bc474fe39bf6f2081457dd1a",
+   "bytes": 2063,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "lib/dfc_face.py",
+   "sha256": "d5e844437bf7bfb4a2003bdd4cbf393ccb398b3f88ff366bac15eee8fab07d2e",
+   "bytes": 3780,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "lib/dfc_face_modp.py",
+   "sha256": "ddbde3a39ec78cea550549be5d6b8a191ffc0f6e6f8e9b7cefb811e2c2ec18df",
+   "bytes": 2106,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "lib/dfcr.py",
+   "sha256": "98857ac473d527d94f1f9966024f14ed6f4de46a87938d00efcbaac754bbae8d",
+   "bytes": 934,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "lib/jstore.py",
+   "sha256": "f9bafae11878f87913011b2d8810e2c464ffd57eae2889cbd2db9f64150c5fde",
+   "bytes": 1158,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "lib/network.py",
+   "sha256": "481b92927b662692e77d804b1c778be9079cdf953af98efb22ef3c5b0c49c3d9",
+   "bytes": 1665,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "lib/polyeval.py",
+   "sha256": "4a3a47134e308fa5ce19a7ba3c349d74b6f5cddce2b489ae58370ba6212d0c4f",
+   "bytes": 2203,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "lib/regchart.py",
+   "sha256": "6adec1d4317477567b6f5413ef098b26f68f92d52f226f1d5c045e8b908bf115",
+   "bytes": 2776,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "lib/runinfo.py",
+   "sha256": "ecb51eed41a530801c61eb82d6a92fe83e8ff7778b8501c1a156cf740afdbc77",
+   "bytes": 805,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "lib/streamchart.py",
+   "sha256": "066241f8d9f940932c5e53d1c5255a8470fa208b5093036a061c5c231b30734f",
+   "bytes": 5934,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "lib/zero_trust_check.py",
+   "sha256": "a54d6e2af37f59d721ebe3c71f0bb2d8bb74c78b0f2189df464d51c434981c0c",
+   "bytes": 7996,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "recipes/d6pos/build.py",
+   "sha256": "6fdb1423d486f06f344d5eeb843778540ff0a1e9be5ce9076ca49b1dc97ae02b",
+   "bytes": 1878,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "recipes/d6pos/chart_check.py",
+   "sha256": "f852bab2bf68284359d4dc4ffdc2a0c73941a1f502300f311a3452d3e537632b",
+   "bytes": 4750,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "recipes/d6pos/chart_signs.py",
+   "sha256": "6579b0799aaa9474e8eff22b5db84c4b10c7db661e242cd3ad2b0991b3e7e75a",
+   "bytes": 1889,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "recipes/d6pos/charts.py",
+   "sha256": "bbca507f571720f011c10d68e4cd9ad0a7be5346e758ac735af6618071c6a3f9",
+   "bytes": 1241,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "recipes/d6pos/ci_s1.sh",
+   "sha256": "45b06b9621cbd641a9e81c4d0a997d12efbf17ff19dfa462c80151d6c97d20a3",
+   "bytes": 1264,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "recipes/d6pos/delta5_check.py",
+   "sha256": "20151dd30f5751e63f4c56c4981e6d8cde7ae23830540015db5e3c748bb10a01",
+   "bytes": 3063,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "recipes/d6pos/lemma_q.py",
+   "sha256": "bdda3e6d6c388f4e7285db546a4a94ff21295e8b81f00bcc44a9edfdbfc42535",
+   "bytes": 726,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "recipes/d6pos/independent/README.md",
+   "sha256": "2f6e7d4472e1a7d9c0bd37d8518714d220d79c9baa63ec11887d6df3c3f91146",
+   "bytes": 1854,
+   "statement": "documentation",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "recipes/d6pos/independent/compare.py",
+   "sha256": "817d26aac7c4f07d2beb41798bdb5dc99a92e4425ae26fac8ac18ccfcfc611ce",
+   "bytes": 474,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "recipes/d6pos/independent/exact_survey.py",
+   "sha256": "ff55ab38e3f555c36a00127860917fc1353390bfc159a8fe3515ee5a68d3f202",
+   "bytes": 5432,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "recipes/d6pos/independent/lemq_charts.py",
+   "sha256": "0fbef0ff451ad7c558d9682e1f95912da02465d459896eea1b6d131af41d75de",
+   "bytes": 2730,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "recipes/d6pos/independent/mine_DFC_M.json",
+   "sha256": "b1259251e93c4270dacf8b71c1e210397443f687fbd44ad08c624e334b6d4709",
+   "bytes": 21762,
+   "statement": "polynomials p, r, D (X = M, DFC) written by the second implementation (regenerated by mybuild.py)",
+   "verifier": "checks/d6pos.py --independent",
+   "paper": "I Prop. 4.5",
+   "storage": "git"
+  },
+  {
+   "path": "recipes/d6pos/independent/mirror.py",
+   "sha256": "c90607e5f699def19e8d4a90fb30ecc259a6f75d14e2fc930a23b240510e32d0",
+   "bytes": 476,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "recipes/d6pos/independent/mq.py",
+   "sha256": "caf50c13c30ff3898dae4d946dedab978b337a8f35149b5309e29cbe41d4b07a",
+   "bytes": 1205,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "recipes/d6pos/independent/mq_polys.json",
+   "sha256": "8a5a1232eea1af6928eed81c26a20d66056355a3d1bf0ccf5ce76c934503033d",
+   "bytes": 181542,
+   "statement": "low-frequency expansion polynomials (information)",
+   "verifier": "-",
+   "paper": "I Prop. 4.5",
+   "storage": "git"
+  },
+  {
+   "path": "recipes/d6pos/independent/mybuild.py",
+   "sha256": "5fdd60a7de4bcf8661dbd4b64b32f05ba728bc2349789f4d77698cf93bd3e141",
+   "bytes": 1808,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "recipes/d6pos/independent/mychart.py",
+   "sha256": "44cbdeb5f28abd05910e9055d9fbb0f934fc95a877ea31327e8b9979b5622459",
+   "bytes": 4793,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "recipes/d6pos/independent/mydelta.py",
+   "sha256": "2b562937082d9b2343379519a4d11e2aa8d2aeb06bd82785ea50f72159bb5a2e",
+   "bytes": 3195,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "recipes/d6pos/independent/s2prime.py",
+   "sha256": "4f05ccedb3e339c09d0a5323e491e1849ccb0fb01bc65c98d4bc1f422e1ecdc4",
+   "bytes": 2032,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "recipes/d6pos/independent/ubnd.py",
+   "sha256": "baffec1991c0d0b45686ab0211a8f8a633b17559538691d66591a0c124737104",
+   "bytes": 1127,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "recipes/dfcr_charts/build_R.py",
+   "sha256": "658b6872262a44ed3d1bb7d831f46ad015147f92108d4d928764935fb336f94d",
+   "bytes": 5520,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "recipes/dfcr_charts/chartR.py",
+   "sha256": "19eed6a8e66a6ba304e64ddb802628479f5765a4a6e8405abe2f2f17f297feb0",
+   "bytes": 6357,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "recipes/dfcr_charts/combine_R.py",
+   "sha256": "7ee1f401c30197dc1d9d11c8e14b72d4b13a6ac629e8a8b39a52ae5d93f92d57",
+   "bytes": 4178,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "recipes/dfcr_charts/runR.py",
+   "sha256": "d3fc65ed330abbe04c53122214c83c939b4b622983a8a67c381a754759858638",
+   "bytes": 5034,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "recipes/dfcr_r6/baseB.py",
+   "sha256": "ebdadfefae2e8a8b00ba7a7f7fe2509ace398c045691266b21bf8e3fa8e1d64b",
+   "bytes": 2734,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "recipes/dfcr_r6/bcert.py",
+   "sha256": "0d617e31f5e6227bf87ddc91b969967d2ecc369b21495ae44f5f7e546d5beb37",
+   "bytes": 5438,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "recipes/dfcr_r6/dominate.py",
+   "sha256": "7cac3db9adc27cd7dc2122252c58b4f8a9428e85f517928b47f0dea609305455",
+   "bytes": 1111,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "recipes/dfcr_r6/run_r6.py",
+   "sha256": "90446e0eac3b1ed3dac4081d400d56684094dba3d095a67ffff1a0d1b275f8e4",
+   "bytes": 2208,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "recipes/pencil_d34/delta34.py",
+   "sha256": "59d17d2e783bfcfbb9ceafaf9942bac1bcd621f3d9935bbbb873b57f17cfecb6",
+   "bytes": 4071,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "recipes/pencil_dfcr/README.md",
+   "sha256": "669cfe85139d2ea53609da1c9072f05049077ea56fcbc5af8fcfc82851e614e5",
+   "bytes": 1653,
+   "statement": "documentation",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "recipes/pencil_dfcr/build.py",
+   "sha256": "6fdb1423d486f06f344d5eeb843778540ff0a1e9be5ce9076ca49b1dc97ae02b",
+   "bytes": 1878,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "recipes/pencil_dfcr/combine_slices.py",
+   "sha256": "26fc9fb056bce86fab56b07d3f2660a17fc26d4ffef6648df10ea483cead9b59",
+   "bytes": 2490,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "recipes/pencil_dfcr/pencil_sliced.py",
+   "sha256": "065788fc6d70e85fd1b9c7b148d4ff85640c637a6e55dd5d8c5bbe9b7be5c168",
+   "bytes": 13344,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "recipes/pencil_dfcr/planted_controls.py",
+   "sha256": "35f7979f9a1a47f7d383b7769efa4331e6165b27ddcac02d3682dfc868124218",
+   "bytes": 3075,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "recipes/pencil_dfcr/run_dfcr_sliced.sh",
+   "sha256": "ce1833f8d55446003bcf14dfdad94d9abda2a5abaecc97b44741b037328b9db5",
+   "bytes": 1642,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "recipes/pencil_dfcr/second/README.md",
+   "sha256": "049c270d0bca120a35ba54364caf69286466cdce70719423eca810871da122b6",
+   "bytes": 2220,
+   "statement": "documentation",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "recipes/pencil_dfcr/second/compare_second.py",
+   "sha256": "508c58f4f48fe2bc0bce5bb2317a897514621f3617277d7f0ddcdd0b660ca33a",
+   "bytes": 2293,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "recipes/pencil_dfcr/second/modp_direct.py",
+   "sha256": "a5140432c3acfb90066668cce7eee4d76e2789bbc2d2fcd43bddb87d910a583c",
+   "bytes": 3296,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "recipes/pencil_dfcr/second/mybuild.py",
+   "sha256": "b3d74bc74468dbde9b03d89d01dae65fe8e035598bdd33d9fc0bf43f41fc4d95",
+   "bytes": 3259,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "recipes/pencil_dfcr/second/myslice.py",
+   "sha256": "d679aa87fed31ffa7289171b47b17989acf74f6924a811eea5c6f662b72d0136",
+   "bytes": 4740,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "recipes/pencil_dfcr/second/run_second.sh",
+   "sha256": "e1755414f76b488a5a94e7ca82f277b1a59688bae313eb2da07a6738a424b05b",
+   "bytes": 508,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "recipes/pencil_dfcr/second/second_slice.py",
+   "sha256": "6ee9671c6c657b38b43f6b7b890b96378b18d06dd6857f6cc6bc3338faaaa702",
+   "bytes": 3980,
+   "statement": "code",
+   "verifier": "-",
+   "paper": "-",
+   "storage": "git"
+  },
+  {
+   "path": "generated: out/tmp/delta5_r_chart_image.txt",
+   "sha256": "af7a070356eb145d9e71f7a982520f267d13a7f50100e311e1ac239a4f9f0174",
+   "bytes": 34460118,
+   "statement": "chart image of Delta5(r), 1,373,219 terms",
+   "verifier": "checks/chart_images.py",
+   "paper": "I Thm B.5",
+   "storage": "regenerated (not stored)"
+  },
+  {
+   "path": "generated: out/tmp/y_fold_chart_A_image.txt",
+   "sha256": "b775454aa6697a738c246b65d77908eba2ae0326259650f9a6d26d92e5839a9d",
+   "bytes": 19099622,
+   "statement": "chart image of N2 = E*Y, case A, 537,756 terms",
+   "verifier": "checks/chart_images.py",
+   "paper": "I Thm B.5",
+   "storage": "regenerated (not stored)"
+  },
+  {
+   "path": "generated: out/tmp/y_fold_chart_B_image.txt",
+   "sha256": "bd9b80690c91c6974439b6afc6cbf9dc890e5e8e5ab11f533d5592aa3271a342",
+   "bytes": 16899008,
+   "statement": "chart image of N2 = E*Y, case B, 478,119 terms",
+   "verifier": "checks/chart_images.py",
+   "paper": "I Thm B.5",
+   "storage": "regenerated (not stored)"
+  }
+ ]
+}

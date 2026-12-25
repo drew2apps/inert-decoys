@@ -1,0 +1,4 @@
+Flip.lean:3:45: error: Tactic `decide` proved that the proposition
+  allPos (at0 6 a6NINE) = true
+is false
+flip exit 1

@@ -1,0 +1,19 @@
+SignLib 1 s peak_kB=10096 exit=0
+Nets 1 s peak_kB=4228 exit=0
+NineLits 23 s peak_kB=447660 exit=0
+NineCerts 13 s peak_kB=654644 exit=0
+NineA6 19 s peak_kB=2599372 exit=0
+NineA5 30 s peak_kB=3728420 exit=0
+NineSigns 7 s peak_kB=1056764 exit=0
+NineRSigns0 1 s peak_kB=12088 exit=0
+NineRSigns1 1 s peak_kB=20924 exit=0
+NineRSigns2 12 s peak_kB=1965000 exit=0
+NineRSigns3 13 s peak_kB=2007380 exit=0
+NineRSigns4 1 s peak_kB=18052 exit=0
+NineRSigns 1 s peak_kB=20540 exit=0
+forgeries refused
+flip rejected (good)
+
+real	2m24.310s
+user	2m13.125s
+sys	0m4.515s

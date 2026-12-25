@@ -1,0 +1,3 @@
+forge_flips/Flip1.lean exit=1
+forge_flips/Flip2.lean exit=1
+FLIPS OK (both rejected with exit 1)

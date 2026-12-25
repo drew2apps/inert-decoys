@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use these results or this software, please cite it as below."
+title: "Inert decoys and the dual futile cycle: papers, certificates and verifiers"
+type: dataset
+authors:
+  - family-names: Carlson
+    given-names: Drew
+    orcid: "https://orcid.org/0009-0002-2198-2181"
+version: 1.0.0
+license: [Apache-2.0, CC-BY-4.0]
+repository-code: "https://github.com/drew2apps/inert-decoys"
+keywords: [chemical reaction network theory, Hopf bifurcation, relaxation oscillation, dual futile cycle, multisite phosphorylation, computer-assisted proof, Lean 4]

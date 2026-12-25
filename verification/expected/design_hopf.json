@@ -1,0 +1,39 @@
+{
+ "printed": {
+  "onset": "9109.912548353785",
+  "upper": "9603.419832847023",
+  "b_onset": "6604.165915971151",
+  "b_restab": "7653.562071533945"
+ },
+ "liu_bracket": {
+  "onset": [
+   "[9109.912548353785576056629 +/- 3.03e-22]",
+   "[9109.912548353785576056636 +/- 2.42e-22]"
+  ],
+  "upper": [
+   "[9603.419832847023755282287 +/- 9.49e-23]",
+   "[9603.419832847023755282294 +/- 1.56e-22]"
+  ],
+  "b_onset": [
+   "[6604.165915971151061243709 +/- 1.88e-22]",
+   "[6604.165915971151061243716 +/- 2.49e-22]"
+  ],
+  "b_restab": [
+   "[7653.562071533945570250460 +/- 4.78e-22]",
+   "[7653.562071533945570250466 +/- 4.62e-22]"
+  ]
+ },
+ "crossing": {
+  "onset": "destabilising",
+  "upper": "restabilising",
+  "b_onset": "destabilising",
+  "b_restab": "restabilising"
+ },
+ "l1_sign": {
+  "onset": "-",
+  "upper": "-",
+  "b_onset": "+",
+  "b_restab": "-"
+ },
+ "note": "liu_bracket: the certified brackets [D_lo, D_hi] of D_T (design item, decimal constants, run of 2026-12-24); a rerun must give a bracket that overlaps it. printed: the digits of Prop. 3.8 before the ellipsis; every enclosure must lie in [printed, printed + 10^-12)."
+}

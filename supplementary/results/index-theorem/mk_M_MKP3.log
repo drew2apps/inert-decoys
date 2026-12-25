@@ -1,0 +1,9 @@
+M_MKP3 clamped charpoly 0.03320050239562988 s; zero roots 2 reduced degree 8 coef terms [1, 6, 17, 30, 39, 39, 36, 27, 15] neg [0, 0, 0, 0, 0, 0, 0, 0, 0]
+H1 terms 6 neg 0 (0.0s)
+H2 terms 39 neg 0 (0.0s)
+H3 terms 175 neg 0 (0.0s)
+H4 terms 557 neg 0 (0.0s)
+H5 terms 1257 neg 0 (0.0s)
+H6 terms 2356 neg 0 (0.4s)
+H7 terms 3759 neg 0 (1.9s)
+{"X": "M_MKP3", "zero_roots": 2, "degree": 8, "coef_neg": [0, 0, 0, 0, 0, 0, 0, 0, 0], "H": [{"k": 1, "terms": 6, "neg": 0}, {"k": 2, "terms": 39, "neg": 0}, {"k": 3, "terms": 175, "neg": 0}, {"k": 4, "terms": 557, "neg": 0}, {"k": 5, "terms": 1257, "neg": 0}, {"k": 6, "terms": 2356, "neg": 0}, {"k": 7, "terms": 3759, "neg": 0}], "all_positive": true}

@@ -1,0 +1,11 @@
+{
+ "title": "Inert decoys and the dual futile cycle: papers, certificates and verifiers",
+ "upload_type": "dataset",
+ "version": "1.0.0",
+ "creators": [{"name": "Carlson, Drew", "orcid": "0009-0002-2198-2181"}],
+ "description": "<p>Four preprints on when one slow, inert binding partner makes a bistable reaction network oscillate, with a species-by-species answer for the dual futile cycle, a non-oscillation paper, and a proof that three sites are the threshold for a Hopf bifurcation in sequential distributive phosphorylation. Includes the certificates, verifiers and Lean files. Not peer reviewed. For reversible binding, one statement of the classification paper is conditional on four polynomial inequalities that are not yet certified. Developed with the assistance of Claude (Anthropic) under the author's direction.</p>",
+ "access_right": "open",
+ "license": "cc-by-4.0",
+ "notes": "Code is licensed under Apache-2.0; papers, certificates and data under CC BY 4.0.",
+ "keywords": ["chemical reaction network theory", "Hopf bifurcation", "relaxation oscillation", "dual futile cycle", "multisite phosphorylation", "computer-assisted proof"]
+}

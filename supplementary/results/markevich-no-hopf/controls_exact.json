@@ -1,0 +1,152 @@
+{
+ "A:none": {
+  "float_osc_nonstiff": 59,
+  "float_osc_stiff": 3083,
+  "checked": 89,
+  "exact_osc": 59,
+  "exact_nrhp": [
+   0,
+   1,
+   2
+  ]
+ },
+ "A:h_6": {
+  "float_osc_nonstiff": 0,
+  "float_osc_stiff": 1734,
+  "checked": 30,
+  "exact_osc": 0,
+  "exact_nrhp": [
+   0,
+   1
+  ]
+ },
+ "A:k_1": {
+  "float_osc_nonstiff": 3,
+  "float_osc_stiff": 4189,
+  "checked": 33,
+  "exact_osc": 3,
+  "exact_nrhp": [
+   0,
+   1,
+   2
+  ]
+ },
+ "A:k_3": {
+  "float_osc_nonstiff": 66,
+  "float_osc_stiff": 3121,
+  "checked": 90,
+  "exact_osc": 60,
+  "exact_nrhp": [
+   0,
+   1,
+   2
+  ]
+ },
+ "A:h_1": {
+  "float_osc_nonstiff": 57,
+  "float_osc_stiff": 3077,
+  "checked": 87,
+  "exact_osc": 57,
+  "exact_nrhp": [
+   0,
+   1,
+   2
+  ]
+ },
+ "A:h_3": {
+  "float_osc_nonstiff": 97,
+  "float_osc_stiff": 2940,
+  "checked": 90,
+  "exact_osc": 60,
+  "exact_nrhp": [
+   0,
+   1,
+   2
+  ]
+ },
+ "A:h_4": {
+  "float_osc_nonstiff": 24,
+  "float_osc_stiff": 2906,
+  "checked": 54,
+  "exact_osc": 24,
+  "exact_nrhp": [
+   0,
+   1,
+   2
+  ]
+ },
+ "B:none": {
+  "float_osc_nonstiff": 197,
+  "float_osc_stiff": 3721,
+  "checked": 90,
+  "exact_osc": 55,
+  "exact_nrhp": [
+   0,
+   1,
+   2
+  ]
+ },
+ "B:h_6": {
+  "float_osc_nonstiff": 0,
+  "float_osc_stiff": 886,
+  "checked": 30,
+  "exact_osc": 0,
+  "exact_nrhp": [
+   0,
+   1
+  ]
+ },
+ "B:k_1": {
+  "float_osc_nonstiff": 9,
+  "float_osc_stiff": 4909,
+  "checked": 39,
+  "exact_osc": 0,
+  "exact_nrhp": [
+   0,
+   1
+  ]
+ },
+ "B:k_3": {
+  "float_osc_nonstiff": 201,
+  "float_osc_stiff": 3660,
+  "checked": 90,
+  "exact_osc": 53,
+  "exact_nrhp": [
+   0,
+   1,
+   2
+  ]
+ },
+ "B:h_1": {
+  "float_osc_nonstiff": 213,
+  "float_osc_stiff": 3476,
+  "checked": 90,
+  "exact_osc": 60,
+  "exact_nrhp": [
+   0,
+   1,
+   2
+  ]
+ },
+ "B:h_3": {
+  "float_osc_nonstiff": 367,
+  "float_osc_stiff": 3360,
+  "checked": 90,
+  "exact_osc": 56,
+  "exact_nrhp": [
+   0,
+   1,
+   2
+  ]
+ },
+ "B:h_4": {
+  "float_osc_nonstiff": 76,
+  "float_osc_stiff": 3190,
+  "checked": 90,
+  "exact_osc": 0,
+  "exact_nrhp": [
+   0,
+   1
+  ]
+ }
+}

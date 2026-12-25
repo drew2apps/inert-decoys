@@ -1,0 +1,12 @@
+(a) symbolic block identity: True
+convert M2 True g(0)= 0 c_full= 4 mult0(q)= 1
+convert E True g(0)= 0 c_full= 4 mult0(q)= 1
+convert M1E True g(0)= 0 c_full= 4 mult0(q)= 1
+chain M2 True g(0)= 0 c_full= 4 mult0(q)= 1
+chain E True g(0)= 0 c_full= 4 mult0(q)= 1
+chain M1E True g(0)= 0 c_full= 4 mult0(q)= 1
+dimer M2 True g(0)= 0 c_full= 3 mult0(q)= 0
+dimer E True g(0)= 0 c_full= 3 mult0(q)= 0
+dimer M1E True g(0)= 0 c_full= 3 mult0(q)= 0
+(b) identity exact in 9 of 9 new-partner cases
+(c) open partner (in/out of M2): identity True  g(0) = 675/272  zero roots of chi: 2

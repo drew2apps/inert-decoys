@@ -1,0 +1,9 @@
+fluxes balance: True
+q_eps(l) = lambda**2*(c**3*epsilon**2 + 2*c**3*epsilon*x_G + c**3*x_C*x_G + c**3*x_G*x_N0 + c**2*epsilon**2*lambda*x_C + c**2*epsilon**2*lambda*x_G + c**2*epsilon**2*lambda*x_N0 + c**2*epsilon**2*u + 2*c**2*epsilon*lambda*x_C*x_G + 2*c**2*epsilon*lambda*x_G*x_N0 + 2*c**2*epsilon*u*x_G + c**2*lambda*x_C*x_G*x_N0 + c**2*u*x_C*x_G + c**2*u*x_G*x_N0 + c*epsilon**2*lambda**2*x_C*x_G + c*epsilon**2*lambda**2*x_C*x_N0 + c*epsilon**2*lambda**2*x_G*x_N0 + c*epsilon**2*lambda*u*x_C + c*epsilon**2*lambda*u*x_G + c*epsilon**2*lambda*u*x_N0 + 2*c*epsilon*lambda**2*x_C*x_G*x_N0 + 2*c*epsilon*lambda*u*x_C*x_G + 2*c*epsilon*lambda*u*x_G*x_N0 + epsilon**2*lambda**3*x_C*x_G*x_N0 + epsilon**2*lambda**2*u*x_C*x_G + epsilon**2*lambda**2*u*x_G*x_N0)/(epsilon**2*x_C*x_G*x_N0)
+lim g = lambda*x_C*x_N0*(c + u)/(x_X*(c*x_C + c*x_N0 + lambda*x_C*x_N0 + u*x_C + u*x_N0))   equals alpha l/(l+beta): True
+g(0) at eps>0: 0
+d g/d eps at eps=0: -2*lambda*x_C*x_N0*(c + u)**2/(x_X*(c*x_C + c*x_N0 + lambda*x_C*x_N0 + u*x_C + u*x_N0)**2)
+q zero-multiplicity: 2
+reduced q degree 3
+eps^2 * reduced q coeffs ->  [0, 0, 0, 0]  ratio of last two = beta? False
+numeric reduced-q roots at eps=1e-3: [-103.213, -96.8869, -0.125050]  beta = 0.125000

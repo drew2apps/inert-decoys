@@ -1,0 +1,2117 @@
+\documentclass[11pt]{article}
+\input{macros}
+
+\title{Which inert decoys make the dual futile cycle oscillate?\\
+A Hopf classification for irreversible and reversible enzyme binding}
+\author{Drew Carlson\thanks{ORCID 0009-0002-2198-2181. Code, certificates and verifiers:
+\url{https://github.com/drew2apps/inert-decoys}.}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+An inert decoy is a conserved species that binds one species $X$ of a reaction network and does nothing else. We ask,
+for the sequential distributive dual futile cycle, on which species $X$ an inert decoy can create oscillations, for
+irreversible enzyme binding ($\DFC$) and for reversible binding ($\DFCR$). For each target species we decide, for all
+rate constants, where a decoy can and cannot give a purely imaginary eigenvalue pair: at every saddle, at some saddles,
+at some stable core states, or nowhere. \ifRcomplete The answer is the same for both networks.\else This is done for
+$\DFC$; for $\DFCR$ the answer is the same, except that the statement about decoys on $\spc M$ and $\Mpp$ at stable
+states is proved here only under four explicit polynomial sign conditions that are not yet certified.\fi{} The
+positive answers other than ``at every saddle'' are existence statements: they say that such states exist, not which
+ones, and at stable core states the direction of the Hopf bifurcation is left open. At every saddle some decoy on $\MpE$ or $\MpF$ gives a double zero
+eigenvalue and purely imaginary pairs, and decoys on these targets give Hopf bifurcations at some stable core states;
+decoys on $\Mp$, $E$ or $F$ give Hopf bifurcations at some stable core states; decoys on $\spc M$ or $\Mpp$ give purely
+imaginary pairs at some saddles but never at a stable core state; and no decoy on $\ME$ or $\MppF$ gives a purely
+imaginary pair at any positive steady state. The difference between the targets is visible in the slow flow of a slow
+decoy on the S-shaped critical set: for a decoy on $\MpE$ the drift runs into both folds, for a decoy on $\ME$ away from
+them. Where oscillation is possible we construct it: a slow decoy on $\MpE$ produces an exponentially attracting
+relaxation cycle for a whole region of decoy parameters; at binding rate $1/100$ a validated contraction of the return
+map encloses the cycle, with period in $[9146.186,9146.782]$; and in the ERK2/MEK1/MKP3 model a slow binder opens a
+window of doses bounded by two certified supercritical Hopf points. The stable-state statement for $\spc M$ and $\Mpp$
+reduces to the order of the roots of five low-degree polynomials, which we prove for $\DFC$ by exact positivity
+certificates on explicit charts; for the reversible network one root order needs an exact resultant criterion and the
+window inequality a reduction to a face and to a transverse inequality. The transverse inequality is
+certified\ifRcomplete, and so are the others\else; the resultant criterion and the face inequality, with two further
+inequalities, are the open conditions\fi. All computer-assisted steps are exact or rigorous interval computations.
+\end{abstract}
+
+\section{Introduction}
+
+A bistable switch that is pushed back slowly across its middle branch oscillates. In biochemistry a natural source of
+such a push is a sequestering partner, and the smallest example is an inert decoy: a species $Z$ added to a mass-action
+network (the \emph{core}) through the single reversible reaction $X+Z\rightleftharpoons XZ$. At a core steady state
+the decoy is described by two binder parameters $(\alpha,\beta)\in\R^2_{>0}$, every pair is realised without changing
+the core, and a frequency-domain criterion decides whether some decoy gives a purely imaginary eigenvalue pair; we then
+say that $X$ \emph{fires} \cite{CarlsonDecoy}. That paper develops the general theory (a rank-one update of the
+characteristic polynomial, an index theorem, regular switches and their relaxation cycles). The present paper is about
+one network, the sequential distributive dual futile cycle, with irreversible ($\DFC$) or reversible ($\DFCR$) enzyme
+binding, and asks for the global picture, target by target. Table~\ref{tab:summary} is the answer.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.12\textwidth}>{\raggedright\arraybackslash}p{0.42\textwidth}>{\raggedright\arraybackslash}p{0.38\textwidth}}
+\toprule
+decoy target & $\DFC$ (irreversible binding) & $\DFCR$ (reversible binding)\\
+\midrule
+no decoy & Hopf impossible (Thm.~\ref{thm:nohopf}) & Hopf impossible (Thm.~\ref{thm:nohopf}, \cite{Vassena2026})\\
+$\MpE$, $\MpF$ & at every saddle, imaginary pairs for some decoy (Cor.~\ref{cor:dfc}); Hopf at some stable core states (Prop.~\ref{prop:stable}); attracting relaxation cycles (Thms.~\ref{thm:relax}, \ref{thm:orbit}) & at every saddle, imaginary pairs for some decoy (Cor.~\ref{cor:dfc}); Hopf at some stable core states (Prop.~\ref{prop:stable})\\
+$\Mp$, $E$, $F$ & imaginary pairs at some saddles (Thm.~\ref{thm:nsite}); Hopf at some stable core states (Prop.~\ref{prop:stable}) & imaginary pairs at some saddles (Thm.~\ref{thm:nsite}); Hopf at some stable core states (Prop.~\ref{prop:stable})\\
+$\spc M$, $\Mpp$ & imaginary pairs at some saddles (Thm.~\ref{thm:nsite}); none at any stable core state (Thm.~\ref{thm:33b}) & imaginary pairs at some saddles (Thm.~\ref{thm:nsite}); \ifRcomplete none at any stable core state (Thm.~\ref{thm:33b})\else none at any stable core state \emph{if} the open conditions (OC1)--(OC4) of Section~\ref{sec:MMpp} hold (Thm.~\ref{thm:33b}); not proved otherwise\fi\\
+$\ME$, $\MppF$ & none at any positive steady state (Thm.~\ref{thm:33a}) & none at any positive steady state (Thm.~\ref{thm:33a})\\
+\bottomrule
+\end{tabular}
+\caption{What an inert decoy on one species can do, for all rate constants. A \emph{saddle} is a positive steady state
+with $p_0<0$ (one unstable eigenvalue; the middle branch of the switch); a \emph{stable core state} is a Hurwitz-stable
+positive steady state of the decoy-free cycle. ``Hopf impossible'', ``none'': no purely
+imaginary eigenvalue pair of the system (with the decoy) at any positive steady state in the stated set, for any
+decoy. ``Imaginary pairs'': some decoy gives a purely imaginary eigenvalue pair of the extended system. ``Hopf at some stable core
+states'': exact points with a simple purely imaginary pair, all other eigenvalues stable and a transversal crossing,
+hence a Hopf bifurcation with a family of periodic orbits (its direction is not determined). The entries ``at some saddles''
+and ``at some stable core states'' are existence statements; they do not say which states. At saddles with $r_0<0$ no
+decoy removes the unstable real eigenvalue (F5), but a purely imaginary pair can still occur beside it (an exact
+example in $\DFC$ for $X=E$ is in \cite[Sec.~5.4]{CarlsonDecoy}); the table does not record such pairs. Periodic orbits that are not born at
+a steady state are the subject of the companion paper \cite{CarlsonNonosc}: there are none for scarce enzymes, for the
+decoy-free cycle on families of classes at the example's rate constants, and for slow decoys on $\ME$ and $\MppF$ at
+those rate constants.}\label{tab:summary}
+\end{table}
+
+\paragraph{The mechanism in one picture.} Figure~\ref{fig:mechanism} shows the two sides of the table at one set of
+rate constants. A slow decoy on an intermediate turns the bound amount $u$ into a slow variable. For fixed $u$ the core
+relaxes to a steady state of a class whose totals are lowered by $u$, and these steady states form an S-shaped curve
+with two folds. Along the curve $u$ drifts at the rate of decoy binding. If the drift on each attracting branch runs
+\emph{into} the fold at its end, the state falls off the branch, jumps to the other one and drifts back: a relaxation
+cycle. This happens for a decoy on $\MpE$ (Theorem~\ref{thm:relax}). For a decoy on $\ME$ the same curve carries a drift
+that runs \emph{away} from both folds, so each attracting branch holds a stable equilibrium, and for a decoy on $\MppF$
+the curve has no fold on the range of bound amounts $u\in[0,51/10]$, which contains every periodic orbit
+\cite[Lemma~5.2]{CarlsonNonosc}. The signs of the drift at the two folds are certified; for $\MpE$ they give the relaxation
+cycle below, and for $\ME$ and $\MppF$ they are the decisive input of the proof in \cite{CarlsonNonosc} that a slow decoy
+on these targets has no periodic orbit at all.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig_mechanism.pdf}
+\caption{Slow flow of the bound decoy $u$ on the critical set, at the rate constants and totals of
+Example~\ref{ex:main} with $Z_{\tot}=16$ and $(\kon,\koff)\propto(1/148,1/74)$. Curves: steady states of the
+decoy-free core with totals lowered by $u$ (solid: attracting; dashed: one unstable eigenvalue), computed in double
+precision. Arrows: direction of $u'=\varepsilon w$ on the attracting arcs. Red diamonds: the two folds; their positions
+$u_1=6.8357\ldots$, $u_2=8.6857\ldots$ and the signs of $w$ there are certified (Theorem~\ref{thm:relax} and
+\cite[Prop.~4.4 and Sec.~5]{CarlsonNonosc}). Dots: equilibria of the full system
+(filled: on attracting arcs). (a) Decoy on $\MpE$: the drift runs into both folds, and the singular relaxation cycle
+(shaded, with dotted fast jumps) exists; the open circle at $u=8$ is the Bogdanov--Takens point of
+Example~\ref{ex:main}. (b) Decoy on $\ME$, same critical set: the drift runs away from both folds, into one stable
+equilibrium on each attracting arc. (c) Decoy on $\MppF$: the layer has other totals, a single attracting branch on the
+relevant range and one stable equilibrium.}\label{fig:mechanism}
+\end{figure}
+
+\paragraph{Main results.} Let $p$ be the reduced characteristic polynomial of the core at a positive steady state and
+$r$ that of the core with $X$ clamped (Section~\ref{sec:setting}).
+
+\begin{theoremA}[Hopf classification; Theorem~\ref{thm:class}]
+Let the core be $\DFC$ or $\DFCR$, with any positive rate constants.
+\begin{enumerate}
+\item[(i)] At every saddle, some decoy on $\MpE$, and some decoy on $\MpF$, gives a double zero eigenvalue and purely
+imaginary pairs; for each of these targets there are stable core states at which some decoy gives a Hopf bifurcation.
+\item[(ii)] For $X=\Mp$, $E$ or $F$ there are saddles at which some decoy on $X$ gives purely imaginary pairs, and
+stable core states at which some decoy on $X$ gives a Hopf bifurcation.
+\item[(iii)] For $X=\spc M$ or $\Mpp$ there are saddles at which some decoy on $X$ gives purely imaginary pairs, and
+\ifRcomplete at no Hurwitz-stable core state does any decoy on $X$ give one. \else for $\DFC$ at no Hurwitz-stable core
+state does any decoy on $X$ give one; for $\DFCR$ the same holds if the open conditions (OC1)--(OC4) of
+Section~\ref{sec:MMpp} hold.\fi
+\item[(iv)] For $X=\ME$ or $\MppF$ no decoy on $X$ gives a purely imaginary pair at any positive steady state.
+\end{enumerate}
+\end{theoremA}
+
+\begin{theoremB}[Oscillation where it is possible; Section~\ref{sec:exist}]
+(i) At the rate constants of Example~\ref{ex:main}, a slow decoy on $\MpE$ produces, for every decoy in an explicit
+open wedge of $(Z_{\tot},K_d)$ and all sufficiently small binding rates, a locally unique, exponentially attracting periodic
+orbit near the singular relaxation cycle (Theorem~\ref{thm:relax}); a slow decoy on $\MpF$ does the same at other
+totals (Example~\ref{ex:second}). (ii) At binding rate $\varepsilon=1/100$ an exponentially attracting periodic orbit is
+enclosed by a validated contraction of the return map (Theorem~\ref{thm:orbit}). (iii) In the ERK2/MEK1/MKP3 model a
+slow binder of the MEK1$\cdot$ERK2-P complex opens a window of binder doses bounded by two certified supercritical Hopf
+points (Proposition~\ref{prop:design}).
+\end{theoremB}
+
+\paragraph{How the proof goes.} Parts (i) and (ii) of Theorem~A combine the regularity of both networks
+(Corollary~\ref{cor:regular}), which makes every saddle a candidate for the low-frequency route of \cite{CarlsonDecoy},
+with exact points. Part (iv) is a pencil argument: no member of the ray $r+t\lambda\cD$, $t\ge0$, has a root on the
+imaginary axis, which comes down to the positivity of one Hurwitz determinant on the region where the constant term is
+positive; in a polynomial chart of that region it is coefficientwise positive ($13.6$ million terms for $\DFC$, $8.1$
+billion for $\DFCR$). Part (iii) is the hard one. On the stable states with $D_6<0<r_6$ we pass to the fold state at
+the end of the ray of stable states and reduce the claim to the order of the roots of five polynomials of degree at
+most three in $\omega^2$ (Proposition~\ref{prop:R}); each root order is then replaced by polynomial inequalities in
+the convex coordinates, which are certified on explicit charts (Appendix~\ref{app:R0}). $\DFC$ is a face of $\DFCR$, but
+the certificates do not simply extend: for $\DFCR$ the polynomials are much larger (for one inequality of the low-frequency branch, $37$ million terms
+against $2.7$ million), and some
+sufficient conditions that hold on $\DFC$ fail on $\DFCR$ at exact points (Appendix~\ref{app:fail}). For one root order
+we therefore use an exact resultant criterion, and the window inequality is reduced, by affinity in one binding flux, to
+the face where that flux vanishes and to a transverse inequality, which holds on a half-line (Proposition~\ref{prop:transR}). \ifRcomplete\else For $\DFCR$ four polynomial
+inequalities of this programme, (OC1)--(OC4) in Section~\ref{sec:MMpp}, are not yet certified; every statement that
+depends on them is marked as conditional.\fi
+
+\paragraph{Relation to other work.} \emph{Hopf bifurcations in phosphorylation cycles.} No positive steady state of any
+binding variant of the decoy-free dual futile cycle has a nonzero purely imaginary eigenvalue; for $\DFCR$ this is a
+theorem of Vassena \cite{Vassena2026}, and Theorem~\ref{thm:nohopf} gives a certificate covering all sixteen binding
+variants. Earlier, Conradi, Feliu and Mincheva excluded Hopf bifurcations in four simplified mass-action models of the
+sequential distributive cycle \cite{ConradiFeliuMincheva2020}, and Feliu and Kaihnsa excluded them in the reduced
+networks with three of the four intermediates \cite{FeliuKaihnsa2024}; both work with Hurwitz determinants, the first
+in convex parameters, as we do. Other mechanisms do oscillate: the mixed mechanism with processive phosphorylation
+\cite{ConradiMinchevaShiu2019}, simplified ERK networks \cite{Obatake2019}, and cyclic distributive double
+phosphorylation when its catalytic constants satisfy an inequality \cite{ConradiMincheva2024}; and multisite modules
+embedded in pathways show behaviour they do not show in isolation \cite{SuwanmajoKrishnan2018}. For three or more sites
+the decoy-free cycle has supercritical Hopf bifurcations for every binding pattern \cite{CarlsonNsite};
+Section~\ref{sec:nsite} records which decoy targets fire for every number of sites. For background on the dual futile
+cycle itself we use that it has at most three steady states per class \cite{WangSontag2008}, is bistable for some
+parameters \cite{HellRendall2015bist}, and has explicitly described multistationarity regions \cite{CFMW2017}.
+
+\emph{Adding species and reactions.} An inert decoy adds two new species and one reversible reaction. Inheritance
+theorems say that such enlargements preserve oscillation, nondegenerate behaviours and local bifurcations that the
+smaller network already has \cite{Banaji2018,Banaji2020,BBH2025}. Here the core has no Hopf bifurcation at all
+(Theorem~\ref{thm:nohopf}), so the question is the opposite one: which single reversible binding reaction \emph{creates}
+a purely imaginary pair, for every choice of rate constants.
+
+\emph{Sequestration, titration and retroactivity.} That binding partners change the dynamics of a module is well known:
+retroactivity of downstream loads \cite{DelVecchio2008}, a hidden negative feedback created by sequestration in
+signalling cascades \cite{Ventura2008}, oscillations from substrate competition in ERK signalling \cite{Liu2011} and
+from competitive inhibition in multisite phosphorylation \cite{ChickarmaneKholodenkoSauro2007}, DNA binding sites that
+switch genetic clocks on and off and tune their period \cite{JayanthiDelVecchio2012}, stoichiometric balance in
+circadian clocks \cite{KimForger2012}, ultrasensitivity by molecular titration \cite{BuchlerLouis2008}, and
+oscillations of a bistable double phosphorylation module nested in a negative feedback loop \cite{Marrone2023}. A slow
+decoy on a bistable switch is the scenario of slow negative feedback on a bistable system, whose design principles are
+discussed in \cite{NovakTyson2008,Tsai2008} and whose oscillations are proved for monotone systems in
+\cite{GedeonSontag2007}. These works treat particular models, mostly numerically. What is new here is a classification,
+for all rate constants of one network and every target species, of whether a single inert binder can create an
+imaginary pair, together with proofs of existence where it can.
+
+\emph{Methods.} Convex coordinates go back to Clarke's stoichiometric network analysis \cite{Clarke1980} and were used
+for Hopf bifurcations in \cite{GatermannEiswirthSensse2005,Errami2015}. The existence side rests on the
+relaxation-oscillation theorem of Krupa and Szmolyan \cite{KrupaSzmolyan2001,KrupaSzmolyan2001fold}; for several fast
+variables see \cite{Wechselberger2020,Kuehn2015} (the case of two slow variables is \cite{SzmolyanWechselberger2004}).
+The validated computations use interval Newton tests \cite{Krawczyk1969}, Wa\.zewski's principle
+\cite{Wazewski1947} and Lohner-type tube enclosures \cite{Zgliczynski2002}, in our own implementation in Arb
+\cite{Johansson2017}; comparable tools are the CAPD library \cite{CAPD2021} and rigorous enclosures of slow manifolds
+\cite{GJM2012}. The companion paper \cite{CarlsonNonosc} excludes periodic orbits where Table~\ref{tab:summary}
+excludes Hopf bifurcations, in three regimes. The general results that we import from \cite{CarlsonDecoy} are stated in
+Section~\ref{sec:setting} and Appendix~\ref{app:imported}, each with the place of its proof there.
+
+\paragraph{Organisation.} Section~\ref{sec:setting} fixes notation, imports the general results of
+\cite{CarlsonDecoy} and proves the facts about the decoy-free cycle that everything else uses.
+Section~\ref{sec:exist} constructs oscillations, Section~\ref{sec:hopf} proves the Hopf classification for both
+networks and Section~\ref{sec:nsite} treats multisite cycles. The certificate machinery is in the appendices: the
+Hurwitz step for the decoy-free cycle (Appendix~\ref{app:nohopf}), the polynomial inequalities behind the
+classification of $\spc M$ and $\Mpp$ (Appendix~\ref{app:R0}), the charts of the regions used there
+(Appendix~\ref{app:charts}), the sufficient conditions that fail (Appendix~\ref{app:fail}), the multisite witnesses
+(Appendix~\ref{app:nsite}) and the computer verifications, with a table that links each computer-assisted statement to
+its check (Appendix~\ref{app:cert}). Appendix~\ref{app:imported} states the results imported from \cite{CarlsonDecoy},
+with references to their proofs, and Appendix~\ref{app:notation} lists the notation.
+
+\section{Setting}\label{sec:setting}
+
+\paragraph{Networks.} The dual futile cycle has substrate forms $\spc M,\Mp,\Mpp$, kinase $E$, phosphatase $F$ and
+intermediates $\ME,\MpE,\MppF,\MpF$, with
+\begin{gather*}
+\spc M+E\rightleftharpoons\ME\to\Mp+E,\qquad \Mp+E\rightleftharpoons\MpE\to\Mpp+E,\\
+\Mpp+F\rightleftharpoons\MppF\to\Mp+F,\qquad \Mp+F\rightleftharpoons\MpF\to\spc M+F,
+\end{gather*}
+binding rate constants $a_1,\dots,a_4$, unbinding rate constants $b_1,\dots,b_4\ge0$ and catalytic rate constants
+$k_1,k_2,l_2,l_1$ (in the order of the reactions). $\DFC$ is the variant with $b_i=0$ for all $i$, $\DFCR$ the one
+with $b_i>0$ for all $i$; the other fourteen \emph{binding variants} have some $b_i=0$. There are three conservation
+laws (substrate, kinase, phosphatase total), with totals $S_T,E_T,F_T$, and the stoichiometric rank is $s=6$. The
+relabelling $\spc M\leftrightarrow\Mpp$, $E\leftrightarrow F$, $\ME\leftrightarrow\MppF$, $\MpE\leftrightarrow\MpF$
+maps each variant to itself (for $\DFCR$ combined with the corresponding permutation of the unbinding constants), so
+every statement about one species holds for its mirror image.
+
+\paragraph{Convex coordinates.} At a positive steady state write $h=1/x$ componentwise. The steady-state fluxes form a
+cone; in $\DFC$ it is spanned by two cycle fluxes $c_0$ (through $\ME$ and $\MpF$) and $c_1$ (through $\MpE$ and
+$\MppF$), and in $\DFCR$ by these and four futile pairs with unbinding fluxes $c_2,c_3,c_4,c_5$ (of $\ME$, $\MpE$,
+$\MppF$, $\MpF$). Every positive pair (flux, $h$) is a positive steady state for suitable rate constants, and the
+Jacobian is $J=N\operatorname{diag}(v)Y^\top\operatorname{diag}(h)$ \cite{Errami2015,CarlsonDecoy}. So every coefficient
+of the reduced characteristic polynomial $p(\lambda)=\lambda^6+a_1\lambda^5+\dots+a_6$ is a polynomial with integer
+coefficients in $(c,h)$, and $\DFC$ is the face $c_2=\dots=c_5=0$ of the coordinates of $\DFCR$. Every coefficient is
+affine in each $h_X$; we write
+\[
+p=r+h_X\,\cD,\qquad \cD(\lambda)=\sum_{k=1}^6D_k\lambda^{6-k},
+\]
+where $r=p|_{h_X=0}$ is the reduced characteristic polynomial of the network with $X$ clamped
+\cite[Prop.~1]{CarlsonDecoy}, with coefficients $r_k$. We write $p_0=a_6$, $p_1=a_5$ and $r_0=r_6$, $r_1=r_5$ for the
+two lowest coefficients, $\nR(q)$ for the number of roots of $q$ with positive real part, and $\Delta_k(q)$ for the
+Hurwitz determinants of $q$. A positive steady state is a \emph{saddle} if $p_0<0$.
+
+\paragraph{The decoy.} Add $Z$ and $XZ$ with $X+Z\rightleftharpoons XZ$, rate constants $\kon,\koff$. At a core steady
+state put $\alpha=\kon z$ and $\beta=\kon x_X+\koff$, and $\Phi=p/r$. Every $(\alpha,\beta)\in\R^2_{>0}$ is realised
+without changing the core, and for $\omega>0$ with $r(i\omega)\ne0$ some decoy gives the eigenvalues $\pm i\omega$ of
+the extended system if and only if $\Phi(i\omega)$ lies in the open second quadrant $Q_2$; then $(\alpha,\beta)$ is
+unique and explicit \cite[Props.~1 and~2]{CarlsonDecoy}. We say that $X$ \emph{fires} at the state if this happens for
+some $\omega>0$.
+
+\paragraph{General results used.} The following are proved in \cite{CarlsonDecoy} for any mass-action network and any
+species $X$ in a conservation law; Appendix~\ref{app:imported} restates them in full, with the places of their proofs.
+\begin{enumerate}
+\item[(F1)] \emph{Double zero} \cite[Lemma~7]{CarlsonDecoy}. If $p_0r_0<0$ and $W=p_1r_0-p_0r_1>0$, then
+$(\alpha_0,\beta_0)=(p_0^2/W,-p_0r_0/W)$ gives a double zero eigenvalue of the extended system on its class, and for all
+small $\omega>0$ some decoy near it gives $\pm i\omega$.
+\item[(F2)] \emph{Fold identity} \cite[Prop.~8]{CarlsonDecoy}. If $p_0r_0<0$, scaling $x_X$ by $(r_0-p_0)/r_0$ at fixed
+fluxes gives a positive steady state with $p_0=0$ (the \emph{fold state}), and $W=(r_0-p_0)p_1^*$, where $p_1^*$ is
+its coefficient $p_1$. Injecting $X$ moves the free level by $dx_X/d\epsilon=r_0/p_0$.
+\item[(F3)] \emph{Hopf curve} \cite[Prop.~9]{CarlsonDecoy}. Under three nondegeneracy conditions (H1)--(H3) at the
+double zero (the other roots off the axis, geometric multiplicity one, nonzero quadratic normal-form coefficients
+$a,b$), a curve of nondegenerate Hopf bifurcations emanates from $(\alpha_0,\beta_0)$; it is supercritical, with
+orbitally asymptotically stable cycles, if the other roots are stable and $ab<0$.
+\item[(F4)] \emph{Regular networks} \cite[Def.~10, Lemma~11, Thm.~12]{CarlsonDecoy}. A network is \emph{regular} if
+for all rate constants no positive steady state has a nonzero purely imaginary eigenvalue, $p_0=0$ implies $p_1>0$,
+and some positive steady state is stable. In a regular network $\nR(p)=[p_0<0]$ at every positive steady state, and at
+every saddle a species with $r_0>0$ fires through the double zero of (F1).
+\item[(F5)] \emph{Saddles with $r_0<0$} \cite[Prop.~18]{CarlsonDecoy}. If $p_0<0$ and $r_0<0$, every decoy leaves a
+positive real eigenvalue.
+\item[(F6)] \emph{Relaxation cycles from regularity} \cite[Lemma~23, Thm.~24]{CarlsonDecoy}, built on the
+relaxation-oscillation theorem of Krupa and Szmolyan and its several-fast-variable form
+\cite{KrupaSzmolyan2001,KrupaSzmolyan2001fold,Wechselberger2020} \cite[Prop.~22]{CarlsonDecoy}; stated as
+Theorem~\ref{thm:genrelax} below.
+\end{enumerate}
+
+\subsection{The decoy-free cycle}\label{sec:core}
+
+\begin{theorem}\label{thm:nohopf}
+In each of the sixteen binding variants, for all positive rate constants and totals, no positive steady state has a
+nonzero purely imaginary eigenvalue.
+\end{theorem}
+
+\noindent For $\DFCR$ this is a theorem of Vassena \cite{Vassena2026}. A statement that no imaginary pair exists does
+not pass to limits, so the fifteen variants with some irreversible binding step need their own proof. We follow the
+Routh--Hurwitz skeleton of \cite[Lemma~4.4]{Vassena2026} with an independent certificate in a polynomial chart in which
+the four reverse-binding fluxes are nonnegative variables, so that one computation covers all faces; the proof is in
+Appendix~\ref{app:nohopf}.
+
+\begin{lemma}[Fold lemma]\label{lem:A5}
+At a positive steady state of any binding variant, $a_6=0$ implies $a_5>0$.
+\end{lemma}
+
+\begin{proof}
+In the flux chart of Appendix~\ref{app:nohopf}, with $C_1=(1+\rho_1)(h_{\spc M}+h_E+h_{\ME})$ and
+$C_3=(f+\rho_3)(h_{\Mpp}+h_F+h_{\MppF})$, the polynomial $C_1C_3a_5-a_6(C_1+C_3)$ has $15{,}504$ terms, none negative,
+and a positive term free of the unbinding fluxes $\rho$ (at $\rho=0$ it is a $474$-term certificate for $\DFC$, all
+positive). If $a_6=0$ then $C_1C_3a_5>0$.
+\end{proof}
+
+\begin{lemma}[Stability]\label{lem:S}
+In every binding variant, a positive steady state is Hurwitz-stable on its stoichiometric class if and only if
+$a_6>0$.
+\end{lemma}
+
+\begin{proof}
+The converse direction is $a_6=\prod(-\lambda_i)$. If $a_6>0$: the Hurwitz determinants $\Delta_1,\dots,\Delta_4$ of
+$p$ are positive at every positive steady state of every variant, and identity \eqref{eq:H5} of
+Appendix~\ref{app:nohopf}, whose terms other than $a_6$ are positive on the whole chart, gives $\Delta_5>0$ when
+$a_6>0$; then $\Delta_6=a_6\Delta_5>0$ and the Routh--Hurwitz criterion applies.
+\end{proof}
+
+\begin{corollary}\label{cor:regular}
+Every binding variant is regular, and at every positive steady state $\nR(p)=1$ if $a_6<0$ and $\nR(p)=0$ if $a_6>0$.
+\end{corollary}
+
+\begin{proof}
+By Theorem~\ref{thm:nohopf}, Lemma~\ref{lem:A5} and (F4) it remains to exhibit a stable positive steady state in
+every variant. At the exact stable states of $\DFC$ in Proposition~\ref{prop:stable}, $a_6>0$; in the flux chart of
+Appendix~\ref{app:nohopf} the variants are the faces $\{\rho_i=0\}$, and $a_6$ is continuous in the unbinding fluxes
+$\rho_i\ge0$, so every variant has positive steady states with $a_6>0$ nearby, which are stable by Lemma~\ref{lem:S}.
+\end{proof}
+
+\paragraph{Slow decoys.} Multiply $\kon,\koff$ by $\varepsilon>0$ at fixed $Z_{\tot}$, so that
+$(\kon,\koff)=\varepsilon(\kon^0,\koff^0)$ and $K_d=\koff^0/\kon^0$. With $u=x_{XZ}$ and core coordinates $y$ on a
+class,
+\begin{equation}\label{eq:slowfast}
+y'=f(y,u)-\varepsilon\,w(y,u)\,e_X,\qquad u'=\varepsilon\,w(y,u),\qquad w=\kon^0x_X(Z_{\tot}-u)-\koff^0u,
+\end{equation}
+where $f(\cdot,u)$ is the decoy-free core on the class whose totals are lowered by $u$ times the conservation
+coefficients of $X$ (the \emph{layer problem}). The \emph{critical set} $\mathcal S$ is the set of positive layer
+steady states, $(y,u)$ with $f(y,u)=0$.
+
+\begin{example}[The example]\label{ex:main}
+In $\DFC$ take the rate constants
+\[
+(a_1,k_1,a_2,k_2,a_3,l_2,a_4,l_1)=(2,1,1,\tfrac14,\tfrac12,\tfrac18,16,4)
+\]
+and the steady state $(\spc M,\Mp,\Mpp,E,F,\ME,\MpE,\MppF,\MpF)=(1,\tfrac14,1,2,1,4,2,4,1)$. It is a saddle with
+$p_0=-19$. For $X=\MpE$, $r_0=19/2>0$ and $W=13357/2$, so (F1) gives the double zero $(\alpha_0,\beta_0)=(2/37,1/37)$,
+realised by $Z_{\tot}=16$, $x_{XZ}=8$ and $(\kon,\koff)=(1/148,1/74)$, so $K_d=2$. The extended characteristic
+polynomial has the root $0$ with multiplicity six (four conservation laws and the double zero) and its five other roots
+in the open left half-plane (exact Hurwitz minors). With the bound complex counted, the totals are $S_T=85/4$, $E_T=16$,
+$F_T=6$. For a decoy that binds a kinase complex ($\ME$ or $\MpE$) the layer problem is the decoy-free $\DFC$ with
+totals $(85/4-u,\,16-u,\,6)$; for a decoy on $\MppF$ it has totals $(85/4-u,\,16,\,6-u)$. All slow systems below use
+these totals, $Z_{\tot}=16$ and $(\kon,\koff)=\varepsilon(1/148,1/74)$. For $X=\ME$ at the same state, $r_0<0$ (Proposition~\ref{prop:never}), so by
+(F5) no decoy on $\ME$ can produce a Hopf bifurcation with an otherwise stable spectrum there; Theorem~\ref{thm:33a}
+shows that no decoy on $\ME$ gives a purely imaginary pair at any state.
+\end{example}
+
+Example~\ref{ex:main} is the worked example of this paper: Section~\ref{sec:fire} computes its Bogdanov--Takens
+point, Section~\ref{sec:relaxsec} its relaxation cycle and Section~\ref{sec:orbit} the orbit at $\varepsilon=1/100$.
+The decoy on $\ME$, at the same totals and rates, has no periodic orbit for small binding rates
+\cite[Thm.~5.1]{CarlsonNonosc}.
+\section{Oscillation where it is possible}\label{sec:exist}
+
+\subsection{Targets that fire}\label{sec:fire}
+
+\begin{corollary}\label{cor:dfc}
+In every binding variant, at every saddle and for all rate constants, a decoy on $\MpE$ or on $\MpF$ gives the double
+zero $(\alpha_0,\beta_0)$ of (F1) and purely imaginary pairs at all sufficiently small frequencies. Where (H1)--(H3) of
+(F3) hold, these pairs lie on a curve of Hopf bifurcations.
+\end{corollary}
+
+\begin{proof}
+For $X=\MpE$, $r_0=a_6|_{h_X=0}$ has eight terms in $\DFC$, all positive; in $\DFCR$ every negative monomial of $a_6$
+contains both $h_{\MpE}$ and $h_{\MpF}$, so $r_0>0$ in every variant. Corollary~\ref{cor:regular} and (F4) give the
+double zero and the pairs, and (F3) the Hopf curve. $\MpF$ is the mirror image.
+\end{proof}
+
+\begin{proposition}[A Bogdanov--Takens point]\label{prop:BT}
+At Example~\ref{ex:main} with the decoy on $\MpE$, hypotheses (H1)--(H3) of (F3) hold: the five other roots are stable,
+the kernel on the seven-dimensional class is one-dimensional, and the normal-form coefficients satisfy
+$a/b=-38747308/1829692085$ exactly, with $ab<0$ for every admissible $\kon\in(0,\beta_0/x_X)$. So a curve of
+supercritical Hopf bifurcations of the extended system emanates from the double zero.
+\end{proposition}
+
+\noindent The coefficients $a,b$ are affine in $\kon$ at fixed $(\alpha,\beta)$, so the criticality is a property of
+the realisation of the decoy and not of $(\alpha,\beta)$ alone (at random exact double-zero points of $\DFC$ and $\DFCR$
+the sign of $ab$ can change inside the admissible interval of $\kon$); at the example the sign of $ab$ is the same for
+every admissible $\kon$. An independent implementation (Jacobian and Hessian on the stoichiometric
+subspace, Jordan chain, Kuznetsov's formulas \cite{Kuznetsov}) reproduces $a/b$ exactly.
+
+A decoy produces imaginary pairs not only at saddles.
+
+\begin{proposition}\label{prop:stable}
+There are 29 exact rational points, in $\DFC$ and in $\DFCR$, with decoys on $\Mp$, $E$, $F$, $\MpE$ or $\MpF$ (each of
+the ten combinations occurs), at which the core steady state is Hurwitz-stable and the extended system has a simple
+purely imaginary pair, all other roots in the open left half-plane, and a transversal crossing as the free decoy
+amount varies.
+\end{proposition}
+
+\noindent Each point is rebuilt from the reaction list with the binder added; the extended characteristic polynomial
+has exactly four zero coefficients, $\lambda^2+\omega^2$ divides the reduced polynomial with a Routh-stable quotient,
+the core polynomial is Routh-stable, and $\operatorname{Re}d\lambda/dz\ne0$ is evaluated exactly. A simple purely
+imaginary pair, all other eigenvalues off the imaginary axis and a transversal crossing are the hypotheses of the Hopf
+bifurcation theorem, so a family of periodic orbits bifurcates at each point; its direction (sub- or supercritical) is
+not determined at these points. At these points
+the decoy holds between $92.5\%$ and $99.9998\%$ of its target, so they show that such states exist, not that they are
+typical. The rate constants, concentrations and binders of all 29 points are in \texttt{certs/stable\_points} of the
+verification package (item \texttt{stable}); most have numerators and denominators too long to print. One that is short:
+in $\DFCR$ take the steady state
+\[
+(\spc M,\Mp,\Mpp,E,F,\ME,\MpE,\MppF,\MpF)=(32,\,8,\,4,\,\tfrac1{16},\,\tfrac18,\,32,\,64,\,\tfrac12,\,\tfrac1{32})
+\]
+with binding constants $(48,\tfrac92,12,128)$, catalytic constants $(2,\tfrac1{32},4,2048)$ and unbinding constants
+$(1,\tfrac1{256},8,2048)$ for $(\ME,\MpE,\MppF,\MpF)$. The core is Hurwitz-stable there, and the decoy on $\MpF$ with
+$\alpha=10.449712\ldots$ and $\beta=0.01035729\ldots$ (the exact values are given by the quadrant criterion) gives the simple pair
+$\pm\tfrac i4$.
+
+\subsection{Relaxation cycles}\label{sec:relaxsec}
+
+In \eqref{eq:slowfast} let $\xi=x_X$. If $r_0>0$ along $\mathcal S$, then $\mathcal S$ is locally a smooth curve on
+which $\xi$ is a regular coordinate, $du/d\xi=-p_0/r_0$, and the folds of $u$ are the zeros of $p_0$, quadratic where
+the zeros are simple \cite[Lemma~23]{CarlsonDecoy}.
+
+\begin{theorem}[\cite{CarlsonDecoy}, Thm.~24]\label{thm:genrelax}
+Assume:
+\begin{enumerate}
+\item[(G1)] $r_0>0$ at every positive steady state of the core, and (G2) the core is regular;
+\item[(G3)] $\mathcal S$ is connected, hence a graph over $\xi\in(\xi_-,\xi_+)$, and $p_0$ has exactly two zeros
+$\xi_1<\xi_2$ on it, both simple, with $p_0>0$ outside $[\xi_1,\xi_2]$;
+\item[(G4)] with $u_i=u(\xi_i)$, the arc $\xi<\xi_1$ attains $u_2$ and the arc $\xi>\xi_2$ attains $u_1$;
+\item[(G5)] $u_1>0$, $Z_{\tot}>u_2$ and $\displaystyle \xi_1\,\frac{Z_{\tot}-u_1}{u_1}<K_d<\xi_2\,\frac{Z_{\tot}-u_2}{u_2}$;
+\item[(G6)] in the layer problem at $u=u_1$ (resp.\ $u_2$) the branch of the centre manifold leaving the fold point
+converges to the steady state of the other attracting arc at the same $u$.
+\end{enumerate}
+Then there is $\varepsilon_0>0$ such that for $0<\varepsilon<\varepsilon_0$ system \eqref{eq:slowfast} has a locally unique
+periodic orbit near the singular cycle; it is exponentially attracting, and $\varepsilon\cdot\mathrm{period}\to
+T_0$, the slow time spent on the two attracting arcs. Every equilibrium of the full system lies on the middle arc.
+\end{theorem}
+
+\noindent The mechanism behind (G5) is the one of Figure~\ref{fig:mechanism}: on $\mathcal S$ the slow flow is
+$w=\kon^0(\xi(Z_{\tot}-u)-K_du)$; along each attracting arc this expression is monotone in $\xi$, so the two
+inequalities of (G5) say exactly that $w<0$ on the whole arc $\xi<\xi_1$ and $w>0$ on the whole arc $\xi>\xi_2$: the
+slow flow runs into both folds. Hypothesis (G6) concerns the layer problem only. We have not derived it from regularity,
+and the layer problem of the example is not orthant-monotone in any of the $39$ coordinate systems obtained by
+eliminating one species per conservation law, so the monotone-systems route to (G6) is not available.
+
+\begin{theorem}[computer-assisted]\label{thm:relax}
+In Example~\ref{ex:main} with the decoy on $\MpE$, hypotheses (G1)--(G6) hold, with
+$\xi_1=1.0874138\ldots$, $u_1=6.8357553\ldots$, $\xi_2=2.4684069\ldots$ and $u_2=8.6857424\ldots$ (leading digits
+of certified enclosures; the radii are below $3\cdot10^{-12}$). Hence the conclusion
+of Theorem~\ref{thm:genrelax} holds for every $(Z_{\tot},K_d)$ in the open wedge (G5). The wedge is non-empty exactly
+for $Z_{\tot}>11.0379\ldots$, and it contains $(16,2)$ ($1.45782\ldots<2<2.07864\ldots$); there the slow time is
+$T_0\in[82.4756,82.5606]$.
+\end{theorem}
+
+\begin{proof}
+(G1) is Corollary~\ref{cor:dfc} and (G2) Corollary~\ref{cor:regular}. For (G3)--(G4), exact elimination shows that
+$\mathcal S$ is a graph over $\xi=x_{\MpE}\in(0,3)$, and exact real-root isolation gives exactly two critical points
+of $u$ on it, at the stated values, both simple, so $p_0=-r_0\,du/d\xi$ has exactly two simple zeros and $p_0>0$ on
+the outer arcs; by Lemma~\ref{lem:S} the outer arcs are attracting. (The outer arcs were also covered by overlapping
+boxes with interval-Newton enclosures of the branch, on which the remaining Li\'enard--Chipart conditions were
+checked; given Lemma~\ref{lem:S} this is redundant, and the boxes are used only for the enclosure of $T_0$ below.) (G5) is the definition of
+the wedge. (G6) is proved twice: from exact Lyapunov certificates of the layer \cite[Prop.~4.4]{CarlsonNonosc}
+(see the remark after Example~\ref{ex:second}), and by validated transport: in fold-adapted coordinates a cone around the departing centre-manifold branch is
+certified to be left only through a small disc (Wa\.zewski's principle), a quadratic Lyapunov function certifies a basin
+around each landing equilibrium (enclosed by a Krawczyk test), and an a-posteriori tube around a piecewise cubic Hermite
+interpolant carries the disc into the basin. The enclosure of $T_0$ integrates $du/w$ over the boxes of the outer arcs,
+on which the sign of $w$ is certified box by box. All steps are exact algebra or ball arithmetic and abort on any
+inconclusive enclosure (Appendix~\ref{app:cert}).
+\end{proof}
+
+The threshold $\varepsilon_0$ depends on $(Z_{\tot},K_d)$, with no uniformity near the boundary of the wedge, where $w$
+at a fold tends to $0$. An independent computation of $T_0$ at $(16,2)$ (different coordinates, exact resultants, a
+different interval library) gives $T_0\in[82.5179445,82.5179648]$. At $\varepsilon=1$ the decoy $(16,2)$ is exactly the
+double zero of Proposition~\ref{prop:BT}: the state $\xi=2$, $u=8$ is a double zero of $w$ on the middle arc, so the
+relaxation cycles lie on the ray from that Bogdanov--Takens point towards the origin of the $(\alpha,\beta)$-plane.
+Figure~\ref{fig:bif} shows the resulting bifurcation diagram in the decoy total at $\varepsilon=1/100$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.72\textwidth]{figs/fig_bifurcation.pdf}
+\caption{Bifurcation diagram of the slow decoy on $\MpE$ in Example~\ref{ex:main}, at $K_d=2$ and $\varepsilon=1/100$,
+as the decoy total $Z_{\tot}$ varies. Black: equilibria of the full system, which lie on the critical set where
+$w=0$, i.e.\ $Z_{\tot}=u(1+K_d/\xi)$; line style gives the number of eigenvalues with positive real part (double
+precision). Blue dots: minimum and maximum of $u$ on the attracting cycle reached from a point near the equilibrium
+(numerical integration after transients; one initial condition per $Z_{\tot}$, so coexisting attractors are not
+excluded). Shaded: the singular-limit window (G5) at $K_d=2$,
+$15.723<Z_{\tot}<19.408$, computed from the certified fold data. Red dashed lines: the certified fold values $u_1,u_2$.
+The grey line marks the validated orbit of Theorem~\ref{thm:orbit} at $Z_{\tot}=16$.}\label{fig:bif}
+\end{figure}
+
+\begin{example}[A second target]\label{ex:second}
+Same rate constants, decoy on $\MpF$, core totals $(S_T,E_T,F_T)=(25,8,15)$; the decoy lowers the substrate and
+phosphatase totals. The critical set $\mathcal S$ is a graph over $\xi=x_{\MpF}\in(0,2)$, and $u$ has exactly two
+critical points on it, both simple, at $\xi_1=0.5101932\ldots$ ($u_1=7.3687401\ldots$) and $\xi_2=1.5899709\ldots$
+($u_2=10.1840291\ldots$). The proofs are as follows. \emph{Graph property:} the cubic in $q=[\Mp]$ has
+leading coefficient $16(9\xi^2-30\xi+32)>0$ and constant coefficient $\xi^2(\xi-2)<0$ on $(0,2)$, its $q^2$-coefficient
+$4\xi(11\xi-14)$ is negative only for $\xi<14/11$ and its $q$-coefficient $-2\xi(6\xi^2-33\xi+40)$ is positive only for
+$\xi>(33-\sqrt{129})/12\approx1.80$, so the sign sequence $(+,-,+,-)$ never occurs and Descartes' rule gives exactly
+one positive root. \emph{Critical points:} every critical point of $u$ on $\mathcal S$ is a root in $(0,2)$ of the
+resultant $R(\xi)=\operatorname{Res}_q(C,n)$ of the cubic $C$ and the numerator $n$ of $du/d\xi$; $R$ has exactly three
+such roots, all simple (exact isolation). Along $\mathcal S$, with $q$ enclosed by exact root isolation and $n$ by ball
+arithmetic, $n$ changes sign across the isolating intervals of the first two roots and not across that of the third
+($\xi\approx1.849$); since a zero of $n$ on $\mathcal S$ at a simple root of $R$ is a simple zero, the first two are
+the two critical points, both simple, and the third is not on $\mathcal S$. \emph{Signs and extent:} at $\xi=1/4$, $1$,
+$7/4$ the sign of $du/d\xi$ is $-,+,-$ (ball arithmetic), and $u(1/100)\in[12.7213,12.7214]$ lies above the enclosure
+of $u_2$, $u(199/100)\approx-86.4$ below that of $u_1$. These computations are exact algebra and ball arithmetic.
+(G6) was verified by the validated-transport method of Theorem~\ref{thm:relax}, run on this layer problem (two-dimensional
+Krawczyk enclosures of both folds in the chart $([\Mp],[F])$, the same local exit cone, Lyapunov basins and Hermite tubes);
+for this layer problem there is no second proof from layer Lyapunov certificates. Hence, as a computer-assisted result, the conclusion of
+Theorem~\ref{thm:genrelax} holds for every $(Z_{\tot},K_d)$ in the wedge (G5), which is non-empty for
+$Z_{\tot}>12.4274584\ldots$.
+\end{example}
+
+\paragraph{A second proof of the landing condition.} The layer problem of the decoy on $\MpE$ in Example~\ref{ex:main}
+is the decoy-free $\DFC$ with totals $(85/4-u,16-u,6)$, the same family as for a decoy on $\ME$. The paper \cite{CarlsonNonosc}
+certifies a polynomial Lyapunov function for every class of this family with $u\in[0,31/2]$, by exact rational
+sum-of-squares identities, and shows that each fold class has exactly two positive steady states, the fold point and
+one hyperbolic sink, and that every nonconstant layer orbit leaving the fold point converges to the sink
+\cite[Thm.~4.3 and Prop.~4.4]{CarlsonNonosc}. This gives (G6) for the decoys of
+Theorem~\ref{thm:relax} without integrating any trajectory.
+
+\subsection{A validated periodic orbit at an explicit binding rate}\label{sec:orbit}
+
+Theorem~\ref{thm:genrelax} gives no explicit $\varepsilon_0$. At one explicit value a direct computer-assisted proof
+replaces it.
+
+\begin{theorem}[computer-assisted]\label{thm:orbit}
+Consider Example~\ref{ex:main} with the decoy on $\MpE$, $Z_{\tot}=16$ and $(\kon,\koff)=\tfrac1{100}(1/148,1/74)$, on
+its seven-dimensional class. There are a hyperplane $\Sigma$ transverse to the flow and a closed ball $B\subset\Sigma$
+of radius $10^{-12}$ in a fixed weighted norm such that the return map $P$ along a validated tube is defined on $B$,
+maps $B$ into itself and is a contraction on $B$ with Lipschitz constant below $10^{-193}$. Hence exactly one periodic
+orbit meets $B$; it is exponentially attracting, its nontrivial Floquet multipliers have modulus below $10^{-193}$, and
+its period lies in $[9146.186,\,9146.782]$.
+\end{theorem}
+
+\begin{proof}[Verification]
+The numerically computed orbit is cut into 28 phases; in each phase the state is written in a rotated frame whose
+first coordinate is strictly increasing along every enclosed trajectory (certified on each step). On each step a cubic
+Hermite interpolant through high-precision Taylor nodes is enclosed in a tube: the defect is bounded by exact
+polynomial composition with interval coefficients (the vector field is quadratic), the logarithmic norm of the Jacobian
+over the tube box is bounded rigorously (an eigenvalue guess verified by Sylvester's criterion), and the radius is
+advanced by $r_1=re^{\mu h}+\delta(e^{\mu h}-1)/\mu$ with outward rounding. Frame switches use certified transversality
+bounds on a crossing window. All quantities on the certification path are 160-bit balls in Arb \cite{Johansson2017}. The
+image radius is $5.888\cdot10^{-13}$ against the start radius $10^{-12}$, and the Lipschitz bound is
+$\le4.408\cdot10^{-194}$; the period is enclosed by summing step lengths plus the switch-time corrections. The
+certificate is one uninterrupted run (about 26 minutes on one core); planted faults are rejected (edited checkpoints,
+$\kon$ or $k_1$ multiplied by $1+10^{-6}$, and a start radius $4\cdot10^{-13}$, below the image radius).
+\end{proof}
+
+Uniqueness is local: it holds among periodic orbits that meet $B$. The same method fails at $\varepsilon=1/10$, where
+the tube grows in an expanding part of a fold passage; no claim is made there. Direct simulation is consistent with
+Theorem~\ref{thm:relax}: $\varepsilon\cdot\mathrm{period}$ approaches $T_0$ as $\varepsilon\to0$ ($91.466$, $86.614$,
+$84.526$, $82.966$, $82.617$ at $\varepsilon=10^{-2},3\cdot10^{-3},10^{-3},10^{-4},10^{-5}$), roughly at the rate
+$\varepsilon^{2/3}$ expected from the fold passages. Figure~\ref{fig:ts} shows the orbit.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.72\textwidth]{figs/fig_timeseries.pdf}
+\caption{Two periods of the attracting cycle of Theorem~\ref{thm:orbit} (decoy on $\MpE$, $\varepsilon=1/100$), from
+direct numerical integration (LSODA, relative tolerance $10^{-10}$); the computed period $9146.57$ lies in the certified
+enclosure $[9146.186,9146.782]$. Top: free $\Mpp$ (log scale). Bottom: bound decoy $u$, which oscillates between
+$6.770$ and $8.701$ and overshoots the certified fold values $u_1,u_2$ (dashed) slightly, as expected at finite
+$\varepsilon$. The slow drifts are the attracting arcs of Figure~\ref{fig:mechanism}(a), the steep edges the fast
+jumps.}\label{fig:ts}
+\end{figure}
+
+\subsection{A design window in the ERK2/MEK1/MKP3 model}\label{sec:design}
+
+The ordered dual-phosphorylation model of Markevich, Hoek and Kholodenko (BIOMD0000000026) \cite{Markevich2004}
+contains a dual futile cycle of ERK2 with kinase MEK1 and phosphatase MKP3. At its published rate constants it has no
+Hopf bifurcation for any totals \cite[Thm.~28]{CarlsonDecoy}. We add one inert binder $X+Z\rightleftharpoons XZ$ with
+$\koff=\kon K_d$ and continue the steady state from the binder-free state in the binder total $D_T$ (units nM and s;
+protein held by the binder is counted in the totals ERK 6928, MEK 5416, MKP3 1338 nM).
+
+\begin{proposition}\label{prop:design}
+(a) Let $X$ be the complex MEK1$\cdot$ERK2-P, $\kon=1.6\cdot10^5\,\mathrm M^{-1}\mathrm s^{-1}$ and $K_d=5.66$ nM. The
+steady state loses stability at $D_T^*=9109.912548353785\ldots$ nM and regains it at
+$D_T^{**}=9603.419832847023\ldots$ nM. At both points there is an algebraically simple pair $\pm i\omega$ and no other
+eigenvalue on the imaginary axis, all concentrations are positive, the crossing is transversal, and the first
+Lyapunov coefficient is negative; the periods are $29.09$ and $19.25$ minutes. Both are nondegenerate supercritical Hopf
+bifurcations in $D_T$, bounding a window of width $5.42\%$ of the onset dose.
+
+(b) Let $\kon=1.6\cdot10^4\,\mathrm M^{-1}\mathrm s^{-1}$ and $K_d=2.395$ nM. The first instability met by increasing
+$D_T$ is a nondegenerate Hopf point at $D_T=6604.165915971151\ldots$ nM with period $155.1$ minutes and positive first
+Lyapunov coefficient (a subcritical, hard onset); the branch regains stability at a transversal crossing of a simple
+pair, with no other eigenvalue on the axis, at $D_T=7653.562071533945\ldots$ nM.
+\end{proposition}
+
+\begin{proof}[Verification]
+The model is one rational vector field: the published rate constants are taken as the exact rationals of their decimal
+values, and $\kon=1.6\cdot10^5\,\mathrm M^{-1}\mathrm s^{-1}=1/6250\,\mathrm{nM}^{-1}\mathrm s^{-1}$,
+$\koff=\kon K_d=283/312500\,\mathrm s^{-1}$ in (a), and $\kon=1/62500\,\mathrm{nM}^{-1}\mathrm s^{-1}$,
+$\koff=479/12500000\,\mathrm s^{-1}$ in (b). Both certificates below are computed for this vector field, at all four
+points. The first is a Krawczyk test on the Hopf system in the $33$ real unknowns (concentrations, $D_T$, eigenvector,
+$\omega$); at the enclosed point it divides the characteristic polynomial of the reduced $9\times9$ Jacobian by
+$z^2+\omega^2$ and certifies that the degree-seven quotient has all seven Hurwitz minors positive, encloses all nine
+eigenvalues in pairwise disjoint balls (so that the verified left eigenvalue is matched to $i\omega$ and to no other
+eigenvalue), encloses $d\operatorname{Re}\lambda/dD_T$ away from zero from left and right eigenvectors, and encloses the
+first Lyapunov coefficient by Kuznetsov's formula \cite{Kuznetsov} in two different rational bases of the
+stoichiometric subspace (only the sign is basis-independent). The second uses another chart and Liu's criterion
+\cite{Liu1994} on the degree-nine polynomial: all coefficients and $\Delta_1,\dots,\Delta_7$ positive over a
+$D_T$-interval of width below $10^{-20}$, and $\Delta_8$ changing sign with $d\Delta_8/dD_T$ enclosed away from zero.
+The enclosures of $D_T$ from the two certificates overlap (for $D_T^*$, $[9109.912548353785576057\pm6\cdot10^{-19}]$
+and $[9109.912548353785576056629,\,9109.912548353785576056636]$), and the printed digits are truncations of every
+enclosure. An independently written model (60-digit arithmetic, all species coordinates) gives the same Hopf points and,
+by the normal-form formula of Hassard, Kazarinoff and Wan \cite{HassardKazarinoffWan1981}, values of the first
+Lyapunov coefficient (normalised by the eigenvector) that lie inside the ball enclosures. So the Hopf point and the
+sign of the first Lyapunov coefficient are certified twice at all four points.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig_design.pdf}
+\caption{Hopf points of the ERK2/MEK1/MKP3 model with a binder of MEK1$\cdot$ERK2-P, in the plane of binder affinity
+$K_d$ and binder total $D_T$, at two association rates; numerical continuation in double precision (solid: negative
+first Lyapunov coefficient, dashed: positive). For fixed $K_d$ the doses between the two curves are the oscillation
+window; the curves meet where the window closes. Squares: the Hopf points certified in Proposition~\ref{prop:design}
+(two certificates each). Shaded: affinities at which the titration branch has
+a pair of saddle-nodes ($K_d<1.37$ nM).}\label{fig:design}
+\end{figure}
+
+The following are numerical (double-precision continuation, not certified). In (a) the branch has no turning point
+between and around the two Hopf points, and between them exactly two eigenvalues have positive real part, forming a
+complex pair. In (b) there is no saddle-node either: along $25{,}418$ continuation points from $D_T=0$ to $9000$ nM the
+sign of $\det$ of the reduced Jacobian is constant and the tangent never turns; for $6622.0<D_T<7118.7$ nM the two
+unstable eigenvalues are real and positive (an unstable node, not a bifurcation). So hysteresis is expected at the hard
+onset of (b) for dynamical reasons, not because of a fold. Along the onset, the first Lyapunov coefficient changes sign
+(Bautin points) at $K_d=12.695$, $8.6414$ and $2.8107$ nM for $\kon=1.6\cdot10^3$, $1.6\cdot10^4$ and
+$1.6\cdot10^5\,\mathrm M^{-1}\mathrm s^{-1}$, with soft onset above these values; the window closes at
+$K_d\approx835$, $82.1$ and $6.834$ nM, i.e.\ $\koff\approx1.34\cdot10^{-3}$, $1.31\cdot10^{-3}$ and
+$1.09\cdot10^{-3}\,\mathrm s^{-1}$; below a cusp at $K_d\approx1.367$ nM the titration branch has a pair of
+saddle-nodes near $5.8\,\mu$M; and no Hopf point is reached for $\kon$ above a ceiling between $4.70\cdot10^5$ and
+$4.80\cdot10^5\,\mathrm M^{-1}\mathrm s^{-1}$. The Hopf point with period about 19 minutes reported in
+\cite[Sec.~10]{CarlsonDecoy} is, at slightly different totals, the upper (restabilising) end of the window of (a). At the
+published totals (ERK, MEK, MKP3 $=500,50,100$ nM) no Hopf point reachable by titration was found for any of 16 binder
+parameter sets tested.
+\section{The Hopf classification}\label{sec:hopf}
+
+Throughout this section the core is $\DFC$ or $\DFCR$. Written in the binding-flux variables $c_0+c_2$, $c_1+c_3$,
+$c_1+c_4$, $c_0+c_5$, every $r_k$ and $D_k$ of $\DFCR$ reduces term by term to the corresponding polynomial of $\DFC$
+when these are set to $c_0,c_1,c_1,c_0$; so $\DFC$ is a face of $\DFCR$, and every inequality used for $\DFCR$ must hold
+in the limit at every $\DFC$ state. The mirror symmetry for $\DFCR$ exchanges $c_2\leftrightarrow c_4$ and
+$c_3\leftrightarrow c_5$ together with the species. In this section $X$ is fixed, $p=r+h\cD$ with $h=h_X$, and $\Psi=\cD/r$, so that $\Phi=1+h\Psi$. The
+polynomials $r$ and $\cD$ do not involve $h$, and in convex coordinates $h$ ranges over $(0,\infty)$ independently of
+the other coordinates. Near $\omega=0$, $\Phi(i\omega)=p_0/r_0+i\omega W/r_0^2+O(\omega^2)$ with $W=p_1r_0-p_0r_1$.
+
+\subsection{Two reductions}
+
+\begin{lemma}[Quadratic factor]\label{lem:Q}
+If a real polynomial $Q$ of degree $6$ with positive leading coefficient has a root $i\omega$ with $\omega>0$, then
+$\Delta_5(Q)=0$ and $q_6\,\Delta_3(Q)=\omega^2\,\Delta_4(Q)$, where $q_6$ is the constant term.
+\end{lemma}
+
+\begin{proof}
+Write $Q=(\lambda^2+\omega^2)S$ with $S$ real of degree four; both identities hold as polynomial identities in
+$\omega^2$ and the coefficients of $S$ (symbolic expansion; the same relations underlie Orlando's formula
+\cite[\S XV.7]{Gantmacher} and identity \eqref{eq:root} of Appendix~\ref{app:nohopf}).
+\end{proof}
+
+\begin{lemma}[Pencil reduction]\label{lem:pencil}
+Fix all convex coordinates except $h$.
+(i) Some decoy on $X$ fires at some positive steady state with these coordinates if and only if $\Psi(i\omega)$ lies
+in $Q_2$ for some $\omega>0$ with $r(i\omega)\ne0$.
+(ii) $\Psi(i\omega)$ is never a negative real number for $\omega>0$ with $r(i\omega)\ne0$.
+(iii) If, for every $(s,t)\in[0,\infty)^2\setminus\{0\}$, the polynomial $sr+t\lambda\cD$ has no root $i\omega$
+with $\omega>0$, and $\cD$ has positive leading coefficient, then no decoy on $X$ fires at any positive steady state
+with these coordinates.
+\end{lemma}
+
+\begin{proof}
+(i) Firing at $h$ means $\Phi(i\omega)=1+h\Psi(i\omega)\in Q_2$; this forces $\operatorname{Re}\Psi<0<\operatorname{Im}\Psi$,
+and conversely then every $h>-1/\operatorname{Re}\Psi(i\omega)$ works. Where $r(i\omega)=0$ no decoy gives $\pm i\omega$,
+since the reduced extended polynomial $(\lambda+\beta)p+\alpha r$ is then $(i\omega+\beta)p(i\omega)\ne0$ by
+Theorem~\ref{thm:nohopf}. (ii) $\Psi(i\omega)=-1/h'$ with $h'>0$ means $p(i\omega)=0$ at the positive steady state with
+$h_X=h'$, excluded by Theorem~\ref{thm:nohopf}. (iii) The hypothesis with $t=0$, resp.\ $s=0$, excludes roots
+$i\omega$ of $r$, resp.\ of $\cD$, so $\omega\mapsto\Psi(i\omega)$ is continuous and nonzero on $(0,\infty)$; with
+$s,t>0$ it excludes $\Psi(i\omega)=is/(t\omega)$, i.e.\ the positive imaginary axis. As $\omega\to\infty$,
+$\Psi(i\omega)\sim-iD_1/\omega$ lies in the open lower half-plane. If $\Psi(i\omega_1)\in Q_2$, the curve leaves the
+closure of $Q_2$ at a larger frequency and so meets its boundary $\{0\}\cup i\R_{>0}\cup\R_{<0}$, which (ii) and the
+hypothesis exclude. Apply (i).
+\end{proof}
+
+\subsection{Decoys on $\ME$ and $\MppF$ never fire}
+
+The low-frequency route is closed for these targets by a three-line certificate.
+
+\begin{proposition}\label{prop:never}
+For $X=\ME$ or $\MppF$, in every binding variant, $r_0<0$ at every saddle; so the double zero of (F1) never occurs, and
+by (F5) every decoy leaves a positive real eigenvalue at a saddle.
+\end{proposition}
+
+\begin{proof}
+The polynomial $(h_{\spc M}+h_E)\,\partial a_6/\partial h_{\ME}-a_6|_{h_{\ME}=0}$ has only positive coefficients ($29$
+terms in $\DFC$, $464$ in the flux chart of $\DFCR$, which contains every variant as a face). Since $a_6$ is affine in
+$h_{\ME}$, $a_6=r_0+h_{\ME}\partial a_6/\partial h_{\ME}$; if $r_0\ge0$ the certificate gives $\partial a_6/\partial
+h_{\ME}>0$, hence $a_6>0$. $\MppF$ is the mirror image.
+\end{proof}
+
+The full statement, at every positive steady state and every frequency, needs the pencil. Let $X=\ME$. Then
+$r_6=-c_0^3c_1^3h_{\MpE}h_{\MpF}\,\mathcal B$ in $\DFC$ and
+$r_6=-c_0c_1h_{\MpE}h_{\MpF}(c_0+c_2)(c_0+c_5)(c_1+c_3)(c_1+c_4)\,\mathcal B$ in $\DFCR$, with the same bracket
+\begin{gather*}
+\mathcal B=K-h_{\Mp}h_{\MppF}\big(h_{\Mpp}(h_E+h_{\spc M})-h_Eh_{\spc M}\big),\\
+K=h_Eh_Fh_{\spc M}h_{\Mp}+h_{\Mpp}(h_Eh_Fh_{\spc M}+h_Eh_Fh_{\Mp}+h_Eh_{\spc M}h_{\Mp}+h_Fh_{\spc M}h_{\Mp}).
+\end{gather*}
+With $\bar h=h_E+h_{\spc M}$ the substitution
+\begin{equation}\label{eq:r6chart}
+h_{\Mpp}=\frac{h_Eh_{\spc M}+\tau}{\bar h},\qquad h_{\MppF}=\frac{\bar hK+z}{\bar h\,h_{\Mp}\,\tau},\qquad \tau,z>0,
+\end{equation}
+in which $\bar hK$ is a polynomial in $\tau$ and the other coordinates, maps the positive orthant in the remaining
+coordinates and $(\tau,z)$ bijectively onto $\{r_6>0\}$, with polynomial inverse $\tau=\bar hh_{\Mpp}-h_Eh_{\spc M}$,
+$z=\bar hh_{\Mp}\tau h_{\MppF}-\bar hK$.
+
+\begin{theorem}\label{thm:33a}
+At every positive steady state of $\DFC$ and of $\DFCR$, and for all rate constants, no inert decoy on $\ME$ or on
+$\MppF$ gives a purely imaginary eigenvalue pair.
+\end{theorem}
+
+\begin{proof}
+For $t\ge0$ put $Q_t=r+t\lambda\cD$, of degree six with leading coefficient $1+tD_1>0$ and constant term $r_6$.
+Suppose $Q_t(i\omega)=0$ with $\omega>0$. In the convex coordinates and $t$, $\Delta_3(Q_t)$ ($14{,}085$ terms) and
+$\Delta_4(Q_t)$ ($184{,}279$ terms) have only positive coefficients, with nonzero parts of $t$-degree zero, so they are
+positive, and Lemma~\ref{lem:Q} gives $r_6=\omega^2\Delta_4/\Delta_3>0$. The polynomial $\Delta_5(Q_t)$ has
+$1{,}167{,}389$ terms, $30{,}388$ of them negative; it has degree at most five in $h_{\Mpp}$ and in $h_{\MppF}$, and
+after the substitution \eqref{eq:r6chart} the polynomial $\bar h^5(\bar hh_{\Mp}\tau)^5\,\Delta_5(Q_t)$ has $13{,}550{,}503$
+terms, all positive, with nonzero part of $t$-degree zero. So $\Delta_5(Q_t)>0$ on $\{r_6>0\}$ for all $t\ge0$,
+contradicting Lemma~\ref{lem:Q}. This covers $s>0$ (divide $sr+t\lambda\cD$ by $s$). For $s=0$ the polynomial is $\lambda\cD$, whose constant term vanishes, so
+Lemma~\ref{lem:Q} gives $\omega^2\Delta_4(\lambda\cD)=0$; but $\Delta_4(\lambda\cD)$ is the top $t$-coefficient of
+$\Delta_4(Q_t)$, which has only positive coefficients. Lemma~\ref{lem:pencil}(iii) applies ($D_1>0$). The case
+$\MppF$ is the mirror image.
+
+For $\DFCR$ the same argument applies once its three positivity facts are established. The substitution
+\eqref{eq:r6chart} is again a bijection onto $\{r_6>0\}$, since $r_6$ is a positive factor times $\mathcal B$, and
+$D_1=c_0+c_2>0$. $\Delta_3(Q_t)$ ($698{,}511$ terms) and $\Delta_4(Q_t)$ ($33{,}846{,}152$ terms) have only positive
+coefficients, with nonzero parts of $t$-degree zero ($115{,}321$ and $4{,}948{,}694$ terms) and nonzero top part of
+$\Delta_4$ ($6{,}531{,}345$ terms). The substituted $\Delta_5$ was expanded in $876$ slices indexed by the exponents of
+$(t,c_0,c_1)$, which the substitution does not touch, so that no cancellation occurs between slices: all $876$ slices,
+$8{,}134{,}396{,}274$ terms in total, have only positive coefficients, and the parts of $t$-degree $0$
+($1{,}009{,}427{,}859$ terms) and $5$ ($1{,}275{,}086{,}670$ terms) are nonzero.
+\end{proof}
+
+The chart of $\{r_6>0\}$ is what makes the positivity visible: a certificate $\Delta_5-r_6P\ge0$ with $P$ of
+nonnegative coefficients does not exist (Appendix~\ref{app:fail}). In exact samples of about $2\cdot10^4$ states of
+$\DFC$ the margin of the pencil statement approached $0$ only at the boundary of the orthant. The expansion for $\DFCR$
+was carried out twice by independent implementations (different builders of the characteristic polynomial, different
+expansion of the Hurwitz determinant, monomial-wise substitution), with identical term counts and zero negative
+coefficients on every slice, and every slice value was compared at random points modulo a $61$-bit prime with a third
+evaluation that uses no expansion (Appendix~\ref{app:cert}).
+
+\paragraph{All binding variants.} Theorem~\ref{thm:33a} holds in each of the sixteen binding variants. A variant is the face of the convex coordinates
+of $\DFCR$ on which the corresponding unbinding fluxes vanish. Every polynomial certified in the proof for $\DFCR$
+($\Delta_3(Q_t)$, $\Delta_4(Q_t)$ and, slice by slice, the chart image of $\Delta_5(Q_t)$) has nonnegative
+coefficients, so on each face its value is at least that of its monomials free of the unbinding fluxes; these form the
+corresponding polynomial of $\DFC$, which is positive, with nonzero parts of $t$-degree zero (and nonzero top part
+for $\Delta_4$). The chart \eqref{eq:r6chart} is a bijection onto $\{r_6>0\}$ in every variant, since $r_6$ is a
+positive factor times $\mathcal B$ there as well; $D_1=c_0+c_2>0$; and Lemma~\ref{lem:pencil} uses only
+Theorem~\ref{thm:nohopf}, which covers all variants. So the proof applies verbatim on every face.
+
+\subsection{Decoys on $\spc M$ and $\Mpp$ at stable states}\label{sec:MMpp}
+
+Let $X=\spc M$ (the case $\Mpp$ is the mirror image). Now $h=h_{\spc M}$, and in $\DFC$
+\[
+D_6=c_0^3c_1^3(\sigma+h_{\ME}\varrho),\quad \sigma=h_{\MpE}h_{\MpF}\,e,\quad e=h_{\Mp}h_{\MppF}(h_{\Mpp}-h_E)-K_e,
+\]
+with $\varrho$ and $K_e=h_Eh_Fh_{\Mp}+h_Eh_Fh_{\Mpp}+h_Eh_{\Mp}h_{\Mpp}+h_Fh_{\Mp}h_{\Mpp}$ polynomials with positive
+coefficients; in $\DFCR$ the same holds with $c_0^3c_1^3$ replaced by a product of positive linear forms in $c$. By
+openness of stability and of firing, and since $\partial D_6/\partial h_{\ME}>0$, a failure of the statement at a
+stable state would occur on an open set of stable states meeting $\{D_6>0\}$ or $\Rz=\{D_6<0<r_6\}$; the set
+$\{r_6\le0,\,D_6\le0\}$ contains no stable state because $a_6=r_6+hD_6$ must be positive there (Lemma~\ref{lem:S}); so a
+stable state with $D_6=0$ has $r_6>0$, and lowering $h_{\ME}$ slightly moves it into $\Rz$.
+
+\begin{proposition}[The case $D_6>0$]\label{prop:D6pos}
+At every positive steady state of $\DFC$\ifRcomplete{} or of $\DFCR$\fi{} with $D_6>0$ and $a_6>0$, no inert decoy on
+$\spc M$ fires. \ifRcomplete\else The same holds for $\DFCR$ if (OC1) of Section~\ref{sec:MMpp} holds.\fi
+\end{proposition}
+
+\begin{proof}
+It suffices that $\Delta_5(Q_t)>0$ for $Q_t=r+t\lambda\cD$ on $\{D_6>0\}\times\{t\ge0\}$ (Lemma~\ref{lem:Q}; the parts
+of $t$-degree zero and top degree are $\Delta_5(r)$ and $\Delta_5(\lambda\cD)$). For $\DFC$ this is certified on three
+rational charts covering $\{D_6>0\}$, including their boundaries (Appendix~\ref{app:R0}, Table~\ref{tab:D6charts}).
+For $\DFCR$, $D_6$ is a positive factor times the bracket of $\DFC$, so the same three charts cover $\{D_6>0\}$, and
+\ifRcomplete on each of them $\Delta_5(Q_t)$ of $\DFCR$ times positive denominators, expanded in slices by its exponents
+in $t$ and the flux variables, has no negative coefficient, with nonzero parts of $t$-degree $0$ and $5$\else
+the required positivity is (OC1), which is to be certified in the same way (on each chart, $\Delta_5(Q_t)$ of $\DFCR$ times
+positive denominators, expanded in slices by its exponents in $t$ and the flux variables, with no negative coefficient
+and nonzero parts of $t$-degree $0$ and $5$)\fi\pending{D6pos-R}{Delta5(r + t lambda D) > 0 on D6 > 0, t >= 0 for DFC_R: sliced chart expansion on the charts P2, P1a, P1b}. So $Q_t$, $r$
+and $\cD$ have no root $i\omega$, $\omega>0$, and $\Psi(i\omega)$ never lies on the positive imaginary axis; by
+Lemma~\ref{lem:pencil}(ii) it never lies on the negative real axis, and it is continuous and nonzero. Near $\omega=0$:
+if $r_6>0$, $\Psi\to D_6/r_6>0$. If $r_6<0$, then $p_0r_0<0$, and the fold identity (F2) with Lemma~\ref{lem:A5} at the
+fold state gives $W=(r_0-p_0)p_1^*<0$, so $\operatorname{Im}\Phi(i\omega)<0$, i.e.\ $\operatorname{Im}\Psi(i\omega)<0$,
+for small $\omega>0$. In both cases $\Psi(i\omega)$ starts outside the closure of $Q_2$ and cannot reach $Q_2$ without
+crossing its boundary, so by Lemma~\ref{lem:pencil}(i) no decoy fires. This covers $r_6\ne0$. The case $r_6=0$ follows:
+firing is an open condition on the state (by the quadrant criterion, since $r(i\omega)\ne0$), the set $\{D_6>0,\,a_6>0\}$
+is open, and $r_6$ is a nonzero polynomial, so a firing state with $r_6=0$ would have nearby firing states in
+$\{D_6>0,\,a_6>0\}$ with $r_6\ne0$.
+\end{proof}
+
+\paragraph{The region $\Rz=\{D_6<0<r_6\}$.} Fix the coordinates other than $h$ at a point of $\Rz$ and put $\cE=-D_6>0$.
+The ray $h\mapsto p_h=r+h\cD$ crosses $a_6=0$ at the \emph{fold state} $h^*=r_6/\cE$, a positive steady state; there
+$p_{h^*}=\lambda q^*$ with $q^*=\lambda^5+a_1\lambda^4+\dots+a_5$, $a_k=r_k+h^*D_k$. The stable states on the ray are
+exactly $h\in(0,h^*)$ (Lemma~\ref{lem:S}).
+
+\begin{lemma}\label{lem:qstar}
+In every binding variant, at every point of $\Rz$, $q^*$ is Hurwitz.
+\end{lemma}
+
+\begin{proof}
+For $0<h<h^*$, $a_6(h)=r_6-hE>0$, so $p_h$ is Hurwitz by Lemma~\ref{lem:S}. As $h\to h^*$ exactly one root tends to
+$0$, and it is simple because $a_5(h^*)>0$ by Lemma~\ref{lem:A5}; the other five tend to the roots of $q^*$, which lie in
+the closed left half-plane. $q^*(0)=a_5>0$, and $q^*$ has no nonzero imaginary root by Theorem~\ref{thm:nohopf} at the
+fold state.
+\end{proof}
+
+\begin{lemma}[Reduction to the fold]\label{lem:fold}
+At a point of $\Rz$, suppose that $r$ has no nonzero imaginary root and that for no $t>0$ does $r-t\,q^*$ have a root
+$i\omega$ with $\omega>0$. Then no decoy on $X$ fires at any stable state on the ray, i.e.\ for any $h\in(0,h^*)$.
+\end{lemma}
+
+\begin{proof}
+Put $\zeta(\omega)=i\omega \cE\,q^*(i\omega)/r(i\omega)=r_6\Psi(i\omega)+\cE$; indeed $r_6\cD+\cE r=\cE\,p_{h^*}=\cE\lambda q^*$.
+Firing at $h\in(0,h^*)$ means $1+h\Psi=c+iy$ with $c<0<y$, so $\operatorname{Re}\zeta=r_6(c-1)/h+\cE<r_6(-1/h+1/h^*)<0$
+and $\operatorname{Im}\zeta=r_6y/h>0$: $\zeta\in Q_2$. Now $\zeta$ is continuous and nonzero on $(0,\infty)$
+($q^*(i\omega)\ne0$ by Lemma~\ref{lem:qstar}). If $\zeta=-s$ with $s>0$, then $\Psi=-1/h'$ with
+$h'=r_6/(s+\cE)\in(0,h^*)$, which Lemma~\ref{lem:pencil}(ii) excludes. If $\zeta=is$ with $s>0$, then
+$r(i\omega)-(\omega \cE/s)\,q^*(i\omega)=0$, which the hypothesis excludes. As $\omega\to\infty$, $\zeta\to \cE>0$. So
+$\zeta$ cannot enter $Q_2$.
+\end{proof}
+
+\paragraph{Frequency-domain form.} Put $x=\omega^2$ and write
+\[
+q^*(i\omega)=A(x)+i\omega B(x),\qquad r(i\omega)=C(x)+i\omega D(x),
+\]
+\[
+A=a_5-a_3x+a_1x^2,\quad B=a_4-a_2x+x^2,\quad C=r_6-r_4x+r_2x^2-x^3,\quad D=r_5-r_3x+r_1x^2,
+\]
+and $S=AD-BC$, $\Xi=AC+xBD$. If $r$ and $q^*$ are Hurwitz, the Hermite--Biehler theorem gives real positive simple
+roots $\alpha_1<\alpha_2$ of $A$, $\beta_1<\beta_2$ of $B$, $\gamma_1<\gamma_2<\gamma_3$ of $C$ and $\delta_1<\delta_2$ of
+$D$, interlaced as $\alpha_1<\beta_1<\alpha_2<\beta_2$ and $\gamma_1<\delta_1<\gamma_2<\delta_2<\gamma_3$.
+
+\begin{lemma}\label{lem:link}
+Let $r$ and $q^*$ have no nonzero imaginary roots. Then $r-tq^*$ has a root $i\omega$ for some $t>0$ if and only if
+$S(\omega^2)=0$ and $\Xi(\omega^2)>0$. Moreover
+\begin{equation}\label{eq:I1}
+A\,S+B\,\Xi=D\,(A^2+xB^2),
+\end{equation}
+so at a positive root $x_0$ of $S$, $\Xi(x_0)$ has the sign of $B(x_0)D(x_0)$, and $\Xi(x_0)=A(x_0)C(x_0)$ if
+$B(x_0)=D(x_0)=0$.
+\end{lemma}
+
+\begin{proof}
+$r(i\omega)=t\,q^*(i\omega)$ with $t>0$ says $(C,D)=t(A,B)$, which holds for some $t\ne0$ exactly when $S=0$ (the
+vectors are nonzero); then $\Xi=AC+xBD=t(A^2+xB^2)$ has the sign of $t$. Identity \eqref{eq:I1} is direct expansion,
+and $A^2+xB^2=|q^*(i\omega)|^2>0$.
+\end{proof}
+
+So the hypothesis of Lemma~\ref{lem:fold} holds if and only if \emph{every positive root of $S$ has $\Xi<0$}; by
+Lemma~\ref{lem:link} it suffices that $S\ne0$ on $\Omega=\{x>0:B(x)D(x)>0\}$ and that $AC<0$ at common positive roots
+of $B$ and $D$. The following criterion orders the roots so that $S$ has a sign on $\Omega$.
+
+\begin{proposition}[Root-ordering criterion]\label{prop:R}
+Assume that $r$ and $q^*$ are Hurwitz and
+\begin{enumerate}
+\item[(R1)] $\delta_1<\beta_1$ and $S>0$ on $(0,\delta_1]$;
+\item[(R2)] $A(\delta_2)<0$, i.e.\ $\alpha_1<\delta_2<\alpha_2$;
+\item[(R3)] $\gamma_3<\beta_2$;
+\item[(R4)] $\beta_1<\gamma_3$;
+\item[(R5)] if $\beta_1<\gamma_2$: $S>0$ on $(\beta_1,\gamma_2)$.
+\end{enumerate}
+Then every positive root of $S$ has $\Xi<0$.
+\end{proposition}
+
+\begin{proof}
+By (R2) and interlacing, $\delta_2<\alpha_2<\beta_2$.
+
+\emph{Case $\beta_1<\delta_2$.} Then $\Omega=(0,\delta_1)\cup(\beta_1,\delta_2)\cup(\beta_2,\infty)$. On $(0,\delta_1]$,
+$S>0$ by (R1). On $(\beta_2,\infty)$: $A,B,D>0$ and, by (R3), $C<0$, so $S=AD-BC>0$. On $(\beta_1,\delta_2)$: $B,D<0$
+and $A<0$ (as $\alpha_1<\beta_1$ and $\delta_2<\alpha_2$); on $[\gamma_2,\delta_2)$ also $C\ge0$, so $S=AD+|B|C>0$, and
+on $(\beta_1,\gamma_2)$, if non-empty, $S>0$ by (R5).
+
+\emph{Case $\delta_2\le\beta_1$.} Then $\Omega=(0,\delta_1)\cup(\delta_2,\beta_1)\cup(\beta_2,\infty)$. On
+$(\delta_2,\beta_1)$: $D,B>0$, $A<0$ (as $\alpha_1<\delta_2$ and $\beta_1<\alpha_2$) and $C>0$ (as $\gamma_2<\delta_2$
+and $\beta_1<\gamma_3$ by (R4)), so $S<0$. The other two intervals are as in the first case.
+
+So $S\ne0$ on $\Omega$. A common root of $B$ and $D$ can only be $\beta_1=\delta_2$, where $A<0<C$ by (R2) and
+interlacing. Lemma~\ref{lem:link} concludes.
+\end{proof}
+
+Condition (R2) is used in both cases: in the first as $\delta_2<\alpha_2$, in the second as $\alpha_1<\delta_2$. The
+identity \eqref{eq:I1} is an instance of the classical segment idea for the ray $tr+\lambda^2q^*$; we do not claim it.
+
+\paragraph{What remains, and why it is hard.} Proposition~\ref{prop:R} turns the question into five statements about
+the order of roots of five low-degree polynomials whose coefficients are polynomials in the convex coordinates. Each is
+replaced in Appendix~\ref{app:R0} by sufficient polynomial inequalities that are linear in $(a_1,\dots,a_5)$; with
+$a_k=r_k+(r_6/\cE)D_k$, $\cE$ times each is a polynomial in the convex coordinates, and it must be shown nonnegative on
+$\Rz$. The difficulty is size and tightness: the polynomials have up to $2.7$ million terms in $\DFC$ and $37$ million in
+$\DFCR$, with many negative coefficients; their chart images have up to a billion terms in $\DFC$ and, after expansion,
+up to $26$ billion in $\DFCR$; and several natural sufficient conditions are false on $\Rz$ although the conclusion
+holds at the same points (Appendix~\ref{app:fail}). The low-frequency condition (R1) is the
+statement that $S$ has no root below the first root of $D$; the window condition (R5) is needed only when $\beta_1$
+falls below $\gamma_2$, which happens on a thin part of $\Rz$.
+
+\ifRcomplete\else
+\paragraph{Open conditions for $\DFCR$.} For $\DFCR$ the proof below uses four polynomial sign conditions that we have
+not yet certified. We state them explicitly; every statement of this paper about decoys on $\spc M$ or $\Mpp$ at stable
+states of $\DFCR$ is proved under them, and only under them. With the notation of Appendix~\ref{app:R0} and
+$\Rz^R$ the region $\Rz$ of $\DFCR$:
+\begin{enumerate}
+\item[(OC1)] $\Delta_5(r+t\lambda\cD)>0$ on $\{D_6>0\}\times\{t\ge0\}$ (used in Proposition~\ref{prop:D6pos});
+\item[(OC2)] $N<0$ on $\Rz^R\cap\{V_2\le0\}$, with $N$ and $V_2$ as in Lemma~\ref{lem:R2res} (used for the root order
+(R2), Proposition~\ref{prop:R2R});
+\item[(OC3)] $\cE\cdot K_2\ge0$ on $\Rz^R$, with $K_2$ as in Proposition~\ref{prop:FB} (used for (R1));
+\item[(OC4)] $W_1,W_3,W_4\ge0$ on $\{G\ge0\}$ on the face $c_2=0$ of $\DFCR$ (with $c_3,c_4,c_5\ge0$), with the
+quantities of \eqref{eq:six} (used for (R5), Proposition~\ref{prop:faceR}).
+\end{enumerate}
+The transverse inequality used for (R5) is certified (Proposition~\ref{prop:transR}).
+For $\DFC$ the corresponding statements are certified (Proposition~\ref{prop:D6pos}, Theorem~\ref{thm:R0D}). None of
+(OC1)--(OC4) is known to fail; for (OC2), whose margin is the smallest, the evidence is summarised after
+Proposition~\ref{prop:R2R} and in Appendix~\ref{app:fail}, item~\ref{f:H2}. If one of them fails, the corresponding
+step of the proof fails and the statement for $\DFCR$ becomes open; it is not thereby shown to be false.
+\fi
+
+\begin{theorem}\label{thm:33b}
+At every Hurwitz-stable positive steady state of $\DFC$\ifRcomplete{} and of $\DFCR$\fi, and for all rate constants, no
+inert decoy on $\spc M$ or on $\Mpp$ gives a purely imaginary eigenvalue pair. \ifRcomplete\else The same holds for
+$\DFCR$ if (OC1)--(OC4) hold.\fi
+\end{theorem}
+
+\begin{proof}
+By the openness remark it suffices to treat $\{D_6>0\}$, done in Proposition~\ref{prop:D6pos}, and $\Rz$. On $\Rz$,
+Lemmas~\ref{lem:fold} and~\ref{lem:link} reduce the claim to the conclusion of Proposition~\ref{prop:R} at the fold
+state, and Theorems~\ref{thm:R0D} and~\ref{thm:R0R} of Appendix~\ref{app:R0} prove that $r$ and $q^*$ are Hurwitz and
+that (R1)--(R5) hold at every fold state of $\Rz$, in $\DFC$ and in $\DFCR$ respectively\ifRcomplete\else{} (for
+$\DFCR$ under (OC2)--(OC4); Proposition~\ref{prop:D6pos} for $\DFCR$ uses (OC1))\fi. The case $\Mpp$ is the mirror
+image.
+\end{proof}
+
+\subsection{The classification}
+
+\begin{theorem}\label{thm:class}
+In $\DFC$ and in $\DFCR$, for all rate constants and at positive steady states, inert decoys on a single species $X$
+behave as follows.
+\begin{enumerate}
+\item[(i)] $X=\MpE,\MpF$: at every saddle, some decoy gives a double zero, and decoys near it give purely imaginary pairs
+at all small frequencies, on a curve of Hopf bifurcations wherever (H1)--(H3) hold (Corollary~\ref{cor:dfc}); at some
+stable core states some decoy gives a Hopf bifurcation (Proposition~\ref{prop:stable}); in $\DFC$, a supercritical Hopf
+curve and attracting relaxation cycles at the example (Proposition~\ref{prop:BT}, Theorems~\ref{thm:relax}
+and~\ref{thm:orbit}).
+\item[(ii)] $X=\ME,\MppF$: no decoy gives a purely imaginary pair at any positive steady state (Theorem~\ref{thm:33a}).
+\item[(iii)] $X=\spc M,\Mpp$: at every saddle with $r_0>0$ some decoy gives purely imaginary pairs, and both signs of
+$r_0$ occur at saddles (Theorem~\ref{thm:nsite}(a)); at saddles with $r_0<0$ every decoy leaves a positive real
+eigenvalue (F5); at stable states no decoy gives a purely imaginary pair (Theorem~\ref{thm:33b}\ifRcomplete\else; for
+$\DFCR$ under (OC1)--(OC4)\fi).
+\item[(iv)] $X=\Mp,E,F$: at every saddle with $r_0>0$ some decoy gives purely imaginary pairs, and both signs of $r_0$
+occur at saddles (Theorem~\ref{thm:nsite}(a)); at some stable core states some decoy gives a Hopf bifurcation
+(Proposition~\ref{prop:stable}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Firing at saddles with $r_0>0$ is (F4) with Corollary~\ref{cor:regular}; the remaining parts are proved in the cited
+results.
+\end{proof}
+
+\begin{remark}[Low and high frequencies at stable states]\label{rem:lowhigh}
+For $X=\Mp,E,F,\MpE,\MpF$ decoys fire at some stable core states (Proposition~\ref{prop:stable}), but only in a
+frequency window that depends on the state: at every Hurwitz-stable positive steady state of $\DFC$ or $\DFCR$ there
+are $0<w_0<w_1$ such that no decoy on $X$ gives $\pm i\omega$ with $\omega\in(0,w_0]\cup[w_1,\infty)$. Indeed
+$p_0=a_6>0$ (Lemma~\ref{lem:S}), and by the criterion of Section~\ref{sec:setting} it suffices that, for small and for
+large $\omega$, $r(i\omega)\ne0$ and $\Phi(i\omega)\notin Q_2$. As $\omega\to\infty$, $\Phi(i\omega)=1+h\Psi(i\omega)\to1$,
+since $\cD$ has degree at most five. Near $\omega=0$ use the expansion at the start of this section. If $r_0>0$, then
+$\Phi(0)=p_0/r_0>0$. If $r_0<0$, then $p_0r_0<0$, and (F2) with Lemma~\ref{lem:A5} at the fold state gives
+$W=(r_0-p_0)p_1^*<0$, so $\operatorname{Im}\Phi(i\omega)<0$ for small $\omega>0$, as in the proof of
+Proposition~\ref{prop:D6pos}. If $r_0=0$, then $r_1>0$ (below), so $r(i\omega)=i\omega r_1+O(\omega^2)$ and
+$\Phi(i\omega)=-ip_0/(\omega r_1)+O(1)$ has negative imaginary part for small $\omega$. That $r_0=0$ forces $r_1>0$
+is a coefficient check (Table~\ref{tab:certs}): for $\MpE,\MpF$ the case does not occur, since $r_0>0$ (proof of Corollary~\ref{cor:dfc}); for
+$\Mp$, $r_1$ has only positive coefficients ($24$ terms in $\DFC$, $352$ in $\DFCR$); for $E$, the polynomial
+$(h_{\spc M}+h_{\ME})(c_0+c_2)\,r_1-r_0$ (with $c_2=0$ in $\DFC$) has $83$ terms in $\DFC$ and $1{,}740$ in $\DFCR$,
+none negative, and is nonzero; $F$ is the mirror image. The window is pointwise: no bound on $w_0,w_1$ that is uniform
+in the state is known, which is why Theorems~\ref{thm:33a} and~\ref{thm:33b} are proved through the pencil
+(Lemma~\ref{lem:pencil}) and not by a limit in $\omega$. For $\ME,\MppF$, and for $\spc M,\Mpp$ at stable states, those
+theorems give the stronger statements\ifRcomplete\else{} (for $\spc M,\Mpp$ in $\DFCR$ under (OC1)--(OC4))\fi.
+\end{remark}
+\section{Multisite cycles}\label{sec:nsite}
+
+The sequential distributive $n$-site cycle has substrate forms $M_0,\dots,M_n$, kinase complexes $C_k=M_kE$
+($0\le k\le n-1$) and phosphatase complexes $D_k=M_kF$ ($1\le k\le n$), with reactions $E+M_k\to C_k\to E+M_{k+1}$ and
+$F+M_{k+1}\to D_{k+1}\to F+M_k$ (irreversible binding) and, in the binding variants, unbinding of some complexes; for
+$n=2$, $C_0=\ME$, $C_1=\MpE$, $D_1=\MpF$, $D_2=\MppF$. For every $n\ge3$ and every binding pattern the decoy-free cycle
+already has supercritical Hopf bifurcations \cite{CarlsonNsite}, so for $n\ge3$ the question is which targets create
+oscillation at a core saddle, not whether oscillation exists. At a positive steady state with irreversible binding all
+four reactions of site $k$ carry one flux $\varphi_k$, and every pair $(x,\varphi)>0$ is a steady state; the
+rank is $s=3n$ and there are three conservation laws.
+
+\paragraph{The constant term.} Let $\Gamma$ be the $3\times(3n+3)$ matrix of the conservation laws (substrate, kinase,
+phosphatase) and $\mathcal Z$ the $(3n+3)\times3$ matrix whose rows $z_j$ span the right kernel of $K=N\,Y^\top$ at unit fluxes:
+\begin{center}\small
+\begin{tabular}{lll}
+\toprule
+species & column $\gamma_j$ of $\Gamma$ & row $z_j$ of $\mathcal Z$\\
+\midrule
+$M_k$ & $(1,0,0)$ & $(1,k,-k)$\\
+$E$, $F$ & $(0,1,0)$, $(0,0,1)$ & $(0,1,0)$, $(0,0,1)$\\
+$C_k$ & $(1,1,0)$ & $(1,k+1,-k)$\\
+$D_k$ & $(1,0,1)$ & $(1,k,-k+1)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For a set $T$ of three species put $c_T=\det\Gamma[:,T]\cdot\det\mathcal Z[T,:]$.
+
+\begin{lemma}[Closed form; \cite{KaihnsaTelek2024}]\label{lem:P}
+For every $n\ge1$ and every positive steady state with irreversible binding,
+\[
+p_0=\Big(\prod_k\varphi_k^3\Big)\Big(\prod_jh_j\Big)P(x),\qquad P=\sum_{|T|=3}c_Tx_T,\qquad
+r_0=\Big(\prod_k\varphi_k^3\Big)\Big(\prod_jh_j\Big)\,x_X\frac{\partial P}{\partial x_X},
+\]
+with $x_T=\prod_{j\in T}x_j$. The nonzero $c_T$ are, with $a,b,c$ the indices of $M_a,C_b,D_c$: $c_T=1$ for
+$\{M_a,E,F\}$, $\{E,F,C_b\}$, $\{E,F,D_c\}$; $c_T=a-c+1$ for $\{M_a,E,D_c\}$; $c_T=b-a+1$ for $\{M_a,F,C_b\}$; and
+$c_T=b-c+1$ for $\{M_a,C_b,D_c\}$, $\{E,C_b,D_c\}$, $\{F,C_b,D_c\}$. In the aggregated variables
+$S_M=\sum_ax_{M_a}$, $\mu=\sum_aa\,x_{M_a}$, $S_C=\sum_bx_{C_b}$, $\beta=\sum_bb\,x_{C_b}$, $S_D=\sum_cx_{D_c}$,
+$\delta=\sum_c(c-1)x_{D_c}$, with $E,F$ the free enzyme concentrations,
+\[
+P=EF(S_M+S_C+S_D)+E(\mu S_D-S_M\delta)+F\big(S_M(\beta+S_C)-\mu S_C\big)+(S_M+E+F)(\beta S_D-S_C\delta).
+\]
+\end{lemma}
+
+\begin{proof}
+The minor formula is \cite[Thm.~2.9, Prop.~3.6]{KaihnsaTelek2024} for this network; we record the argument in the
+present notation. With $J=K(\varphi)\operatorname{diag}(h)$, $p_0=(-1)^s\sum_{|S|=s}\det J[S,S]$ and $\det
+J[S,S]=\det K(\varphi)[S,S]\prod_{j\in S}h_j$. (i) By Cauchy--Binet, $\det K(\varphi)[S,S]=\sum_R\det N[S,R]\det
+Y[S,R]\prod_{r\in R}v_r$; a set $R$ of $3n$ reactions containing all four reactions of a site has $\det N[S,R]=0$ (those
+columns sum to zero), so $R$ contains exactly three reactions of each site and every term carries
+$\prod\varphi_k^3$: $\det K(\varphi)[S,S]=\prod\varphi_k^3\det K(1)[S,S]$. (ii) $K=K(1)$ has rank $3n$, left kernel
+spanned by the rows of $\Gamma$ and right kernel spanned by the columns of $\mathcal Z$ (a vector $y$ with $Y^\top y$ constant on the
+four reactions of each site has $y_{M_k}=\mu_0+k(e-f)$, $y_{C_k}=y_{M_k}+e$, $y_{D_k}=y_{M_k}+f$). Writing $K=UC$ with $U$
+a basis of the column space, the maximal minors of $U$ and of $C^\top$ are proportional to the complementary maximal
+minors of $\Gamma$ and of $\mathcal Z$, with the same sign pattern, so $(-1)^s\det K[S,S]=\kappa\,c_T$ for $T$ the complement of $S$
+and a constant $\kappa$. (iii) $\kappa=1$: for $T=\{M_0,E,F\}$, $c_T=1$, and eliminating the complexes from
+$K[S,S]$ (a Schur complement of $-I$) leaves the negative Laplacian of a path on $M_1,\dots,M_n$ grounded at one end,
+of determinant $(-1)^n$, so $(-1)^{3n}\det K[S,S]=1$. (iv) $\prod_{j\in S}h_j=(\prod_jh_j)\,x_T$, and $r_0$ keeps exactly
+the $S$ with $X\notin S$, i.e.\ $T\ni X$; since $P$ is multilinear, $\sum_{T\ni X}c_Tx_T=x_X\partial P/\partial x_X$.
+The values of $c_T$ are $3\times3$ determinants (all other types of $T$ have $\det\Gamma[:,T]=0$), and summing them type by
+type gives the aggregated form.
+\end{proof}
+
+\begin{theorem}\label{thm:nsite}
+Let $n\ge2$ and consider the $n$-site cycle with irreversible binding, for all rate constants.
+\begin{enumerate}
+\item[(a)] For $X=C_{n-1}$ and $X=D_1$, $r_0>0$ at every positive steady state. For every species $X\notin\{C_{n-1},
+D_1,C_0,D_n\}$ there are saddles with $r_0>0$ and saddles with $r_0<0$.
+\item[(b)] For $X=C_0$ and $X=D_n$, $r_0\ge0$ implies $p_0>0$; hence $r_0<0$ at every saddle.
+\item[(c)] For $n\ge3$ and $X\in\{C_{n-1},D_1\}$ there is a non-empty open set of saddles with $\nR(p)=1$, $\nR(r)=2$, at
+which no inert decoy on $X$ gives a purely imaginary pair.
+\item[(d)] For $X\in\{C_{n-1},D_1\}$ there are rate constants, a saddle with $\nR(p)=1$ and a decoy realisation at
+which (H1)--(H3) of (F3) hold with $ab<0$, so a curve of supercritical Hopf bifurcations of the extended system
+emanates from a double zero.
+\end{enumerate}
+In (c) for $n\ge4$ and in (d) for $n\ge3$ the states are obtained from exact base states by adding nearly empty sites
+(the padding step of the proof), so these parts are pure existence statements.
+For every binding variant, at a positive steady state with cycle fluxes $\varphi_k$, unbinding fluxes $\rho_{E,k}$,
+$\rho_{F,k}\ge0$ and inverse concentrations $h$, the constant term $p_0$ and every clamped $r_0$ equal those of the
+irreversible cycle at the same $(\varphi,h)$ times $\prod_k(\varphi_k+\rho_{E,k})(\varphi_k+\rho_{F,k})/\varphi_k^2$.
+So (a) and (b) hold for every binding variant, and (c) and (d) for every binding variant with sufficiently small
+unbinding fluxes.
+\end{theorem}
+
+\begin{proof}
+All signs below are signs of $P$ and of $x_X\partial P/\partial x_X$ (Lemma~\ref{lem:P}); they depend on $x$ only, and
+every $x>0$ is a steady state for any fluxes.
+
+(a) For $X=C_{n-1}$ every $c_T$ with $T\ni X$ is nonnegative: $\{M_a,F,C_{n-1}\}$ gives $n-a\ge0$; $\{M_a,C_{n-1},D_c\}$,
+$\{E,C_{n-1},D_c\}$ and $\{F,C_{n-1},D_c\}$ give $n-c\ge0$; $\{E,F,C_{n-1}\}$ gives $1$. So $x_X\partial P/\partial x_X>0$;
+for $C_{n-1}$ this is also \cite[Prop.~3.9]{KaihnsaTelek2024}. For $X=D_1$ the values are $a$, $b$, $b$, $b$ and $1$.
+For the other species we use two lifting operations. \emph{Padding:} the $c_T$ do not depend on $n$, so the $n$-site $P$
+is the $(n+1)$-site $P$ with the species of an added top site set to $0$; giving them concentration $\epsilon>0$ keeps
+the strict signs of $P$ and of $x_X\partial P/\partial x_X$ for small $\epsilon$. \emph{Shift:} $c_T$ depends only on the
+types and on index differences, so $M_a\mapsto M_{a+1}$, $C_b\mapsto C_{b+1}$, $D_c\mapsto D_{c+1}$ maps an $n$-site
+state to an $(n+1)$-site state with the same signs once the vacated $M_0,C_0,D_1$ are padded by $\epsilon$. The exact
+base states of Appendix~\ref{app:nsite} (Table~\ref{tab:nsiteD}) have $P<0$ and both signs of $x_X\partial P/\partial x_X$
+for $n=2$ and $X\in\{M_0,M_1,M_2,E,F\}$, and for $n=3$ and $X\in\{C_1,D_2\}$. From them: $M_a$, $a\le n-2$, from $M_0$
+(shift $a$, then pad); $M_{n-1}$ and $M_n$ from $M_1$ and $M_2$ (shift $n-2$); $C_b$, $1\le b\le n-2$, from $C_1$ at
+$n=3$ (shift $b-1$, then pad); $D_c$, $2\le c\le n-1$, from $D_2$ at $n=3$ (shift $c-2$, then pad); $E$ and $F$ by
+padding. These are all species other than $C_{n-1},D_1,C_0,D_n$.
+
+(b) Let $X=C_0$, $x_0=x_{C_0}$ and $S_C=x_0+S'$. Since $C_0$ has index $0$ it enters $S_C$ but not $\beta$, so
+$P=x_0G+H$ with $G=\partial P/\partial x_0=EF+FS_M-F\mu-(S_M+E+F)\delta$ and $H=P|_{x_0=0}$. The identity
+\begin{gather*}
+(S_M+E+F)\,H=\big((S_M+E+F)S'+ES_M\big)\,G+R,\\
+R=(ES_D+FS_D+FS_M+S_DS_M)(EF+E\beta+E\mu+F\beta+S_M\beta),
+\end{gather*}
+holds in the aggregated variables (direct expansion), hence for every $n$. If $r_0\ge0$ then $G\ge0$, and as
+$S',\beta,\mu,\delta\ge0$, $(S_M+E+F)H\ge R\ge EF^2S_M>0$, so $P=x_0G+H>0$. $D_n$ is the mirror image under $k\mapsto
+n-k$, $E\leftrightarrow F$.
+
+\emph{Padding of the spectrum.} Add a site at the top (new $M_{n+1},C_n,D_{n+1}$) or at the bottom (indices shifted by
+one; new $M_0,C_0,D_1$) with new concentrations $\epsilon\xi$ and new flux $\epsilon\psi$, $\xi,\psi>0$. Then
+$J(\epsilon)=J_0+\epsilon J_1$ with $J_0$ block triangular: new species are reactants only of new reactions, whose
+entries in new columns are $\psi/\xi$, while new rows meet old columns only through new reactions with an old reactant,
+at rate $\epsilon\psi h_{\mathrm{old}}$; the new block is triangular with diagonal $-\psi/\xi$ (three times). Clamping
+an old species zeroes an old column only. Hence, coefficientwise and polynomially in $\epsilon$,
+$p_{n+1}\to p_n\,\chi$ and $r_{n+1}\to r_n\,\chi$ with $\chi=(\lambda+\psi/\xi)^3$. Top padding keeps $D_1$ the same
+species; bottom padding sends $C_{n-1}$ to $C_n$, the corresponding complex of the larger cycle.
+
+(c) With $u=\omega^2$ write $\mathrm{Re}(u)=\operatorname{Re}(p\bar r)(i\omega)$ and $L(u)=\operatorname{Im}(p\bar
+r)(i\omega)/\omega$, polynomials in $u$, $\mathrm{Re}$ monic of degree $3n$. Call $X$ \emph{strictly non-firing} at a
+state if $W<0$ and, for every $u\ge0$, $\mathrm{Re}(u)>0$ or $L(u)<0$. Then $\Phi(i\omega)=p\bar r/|r|^2$ never lies in
+the closure of $Q_2$ minus the origin, and $r(i\omega)\ne0$ for $\omega>0$, so no decoy fires. Strict non-firing is open
+in the state: $\mathrm{Re}>0$ beyond a bound $U$ that is uniform near the state, and $\max(\mathrm{Re},-L)$ has a
+positive minimum on $[0,U]$. The two exact $n=3$ states of Table~\ref{tab:nsiteG} are saddles with $\nR(p)=1$,
+$\nR(r)=2$ at which $D_1$, resp.\ $C_2$, is strictly non-firing (exact Sturm isolation of the positive roots of
+$\mathrm{Re}$ and $L$ and signs at every gap). Step $n\to n+1$ for $D_1$: top padding. At $\epsilon=0$, $\mathrm{Re}$
+and $L$ are multiplied by $|\chi(i\sqrt u)|^2=(u+\psi^2/\xi^2)^3>0$ and $W$ by $\chi(0)^2>0$, so the limit is strictly
+non-firing; the coefficients are polynomial in $\epsilon$ and $\mathrm{Re}_\epsilon$ is monic of degree $3n+3$, so the
+same compactness argument gives strict non-firing for small $\epsilon>0$, and $p_0<0$, $\nR(p)=1$, $\nR(r)=2$ persist
+(no imaginary roots at $\epsilon=0$, the three new roots tend to $-\psi/\xi$). For $C_{n-1}$ use bottom padding.
+
+(d) For $n=2$ and $X=C_1=\MpE$ this is Proposition~\ref{prop:BT}. Step $n\to n+1$ by bottom padding, with the decoy
+attached to the old $X$. The double-zero parameters $(\alpha_0,\beta_0)(\epsilon)=(p_0^2/W,-p_0r_0/W)$ are rational in
+$\epsilon$ and continuous ($W\ne0$). (H1) is open, since the extra roots tend to $-\psi/\xi$. (H2) is open: the two
+lowest coefficients of the reduced extended polynomial vanish at $(\alpha_0,\beta_0)(\epsilon)$ for every $\epsilon$
+while the third stays nonzero, so $0$ has algebraic multiplicity exactly two, and a nonzero minor of size one less
+than the dimension persists. For (H3), the vector field is polynomial in $\epsilon$ and in the state (new reactions
+have rate constants $\psi/(\xi\bar x)$ or $\epsilon\psi/(\bar x\bar x')$, with $\bar x$ old concentrations). At
+$\epsilon=0$ the right Jordan vectors have zero new components, because new rows have no entries in old columns and the
+new block is invertible, and every new reaction with two old reactants has rate constant $O(\epsilon)$; so the second
+derivatives of the field along the Jordan vectors have zero new components and equal those of the $n$-site system, and
+pairing with the left Jordan chain gives $a(0),b(0)$ equal to the $n$-site $a,b$. The Jordan chain can be chosen
+continuously in $\epsilon$, so $ab<0$ persists. $D_1$ by mirror symmetry.
+
+\emph{Binding variants.} For one kinase linkage class $y_1=M_k+E$, $y_2=C_k$, $y_3=M_{k+1}+E$ (complex vectors), the
+contribution of its reactions to $N\operatorname{diag}(v)Y^\top$ is $u_1\big((\varphi+\rho)y_1^\top-\rho
+y_2^\top\big)+u_2\,\varphi y_2^\top$ with $u_1=y_2-y_1$, $u_2=y_3-y_2$, i.e.\ $U\,T_\ell R_\ell$ with $U=(u_1,u_2)$,
+$R_\ell=\varphi\,(y_1,y_2)^\top$ and $T_\ell=\begin{pmatrix}(\varphi+\rho)/\varphi&-\rho/\varphi\\0&1\end{pmatrix}$;
+likewise for the phosphatase classes. So $J_{\mathrm{var}}=ATB$ and $J_{\mathrm{irr}}=AB$ with $A=(U_\ell)_\ell$,
+$T=\operatorname{diag}(T_\ell)$ and $B=(R_\ell)_\ell\operatorname{diag}(h)$. The kernel of $A$ is spanned by the $n$ site
+cycles, $(1,1,1,1)$ in the four $U$-coordinates of a site, and $T$ fixes each of them. The constant term $p_0$ is
+$(-1)^s$ times the $s$-th elementary symmetric function of the eigenvalues, which is the same for $ATB$ and $TBA$; on the
+quotient by $\ker A$, which $TBA$ and $BA$ map to $0$, $TBA$ induces $\bar T\,\overline{BA}$ with $\det\bar
+T=\det T=\prod_\ell(\varphi_\ell+\rho_\ell)/\varphi_\ell$, and $BA$ induces $\overline{BA}$, whose determinant gives
+$p_0$ of the irreversible cycle. Clamping changes only $\operatorname{diag}(h)$. This factorisation is
+\cite[Prop.~11]{TelekFeliu2023} in other coordinates. Strict non-firing and (H1)--(H3) are open conditions and $J$ is
+affine in the unbinding fluxes, which gives (c) and (d) for small unbinding fluxes.
+\end{proof}
+
+Part (c) shows that ``$C_{n-1}$ and $D_1$ fire at every saddle'', true for $n=2$ (Corollary~\ref{cor:dfc}), fails on an
+open set for every $n\ge3$. By the index theorem \cite[Thm.~5]{CarlsonDecoy} and (F1)--(F2), a decoy on $C_{n-1}$ or
+$D_1$ fires at a saddle unless $\nR(r)=\nR(p)+1$ and $W\le0$; both outcomes occur in that residual case for $n=4,5$ (exact
+witnesses). For $n\ge4$ the instances of (c) and (d) come from a nearly empty added site and are existence statements.
+Part (b) excludes the low-frequency route for $C_0$ and $D_n$ and, by (F5), any decoy-induced Hopf bifurcation with
+otherwise stable spectrum at saddles; the statement ``a decoy on $C_0$ never fires'' is proved here only for $n=2$
+(Theorem~\ref{thm:33a}).
+\section{Discussion}
+
+For the dual futile cycle with one inert decoy we know, for every target species and all rate constants, where purely
+imaginary pairs can and cannot occur, at saddles and at stable core states, for irreversible binding\ifRcomplete{} and,
+with the same answer, for reversible binding\else, and for reversible binding the answer is the same except that the
+statement for $\spc M$ and $\Mpp$ at stable states rests on the open conditions (OC1)--(OC4)\fi{}
+(Table~\ref{tab:summary}). Where pairs occur at some but not all states, the result is an existence statement, and
+at stable states the direction of the Hopf bifurcation is not determined. The intermediates of the second
+phosphorylation and the first dephosphorylation step ($\MpE$, $\MpF$) tip every saddle through a Bogdanov--Takens
+point; the other intermediates ($\ME$, $\MppF$) never produce a purely imaginary pair; the end substrate forms
+($\spc M$, $\Mpp$) produce them only at saddles; and the middle substrate form and the free enzymes produce Hopf
+bifurcations also at some stable states. Existence of oscillation is proved where the low-frequency route predicts it,
+for a region of decoys by a relaxation theorem and at an explicit binding rate by a validated orbit.
+Figure~\ref{fig:mechanism} shows the whole difference between a decoy on $\MpE$ and one on $\ME$ at the example's
+parameters: the sign of the slow drift at the two folds. For the Hopf-free targets that difference is turned into a
+proof that slow decoys produce no periodic orbit in \cite{CarlsonNonosc}.
+
+Although $\DFC$ is a face of $\DFCR$, the certificates for the reversible network are not limits of those for the
+irreversible one. The polynomials are larger, and the root order (R2) is nearly sharp on $\Rz^R$, so that it has to be
+decided by a resultant rather than by a rational test point\ifRcomplete\else{} (this is (OC2))\fi; the window inequality is reduced to the face where the
+unbinding flux of $\ME$ vanishes and a transverse inequality. Open questions, in decreasing order of how close they
+seem: \ifRcomplete\else(0) the certification of (OC1)--(OC4), of which (OC2) has by far the smallest margin and may need
+a route that avoids the root order (R2) where it is nearly sharp; \fi(1) explicit thresholds $\varepsilon_0$ in Theorem~\ref{thm:genrelax}; (2) a derivation of the landing condition
+(G6) from regularity; (3) for $n\ge3$ sites, whether a decoy on $C_0$ or $D_n$ ever fires; (4) a conceptual explanation
+of the near-positivity of the Hurwitz polynomials that the certificates exploit.
+
+\paragraph{Data availability.} Code, certificates, verifiers and logs are at
+\url{https://github.com/drew2apps/inert-decoys} \cite{repo16}; the figures are reproduced by \texttt{make\_figs.py}
+there.
+
+\appendix
+\section{The decoy-free cycle: proof of Theorem~\ref{thm:nohopf}}\label{app:nohopf}
+
+\paragraph{Flux chart.} Number the binding steps $1$: $\spc M+E\to\ME$, $2$: $\Mp+E\to\MpE$, $3$: $\Mpp+F\to\MppF$, $4$:
+$\Mp+F\to\MpF$. At a positive steady state of any binding variant the catalytic fluxes of steps $1$ and $4$ are equal, as
+are those of steps $2$ and $3$; after rescaling time we take them to be $1$ and $f>0$. Write $\rho_i\ge0$ for the
+unbinding flux of step $i$, so the binding fluxes are $1+\rho_1$, $f+\rho_2$, $f+\rho_3$, $1+\rho_4$. The steady states
+are parametrised by $(f,\rho_1,\dots,\rho_4)$ and the nine inverse concentrations $h$, all positive except that
+$\rho_i=0$ exactly when step $i$ is irreversible; the face $\{\rho_i=0\}$ is the corresponding variant. Every coefficient
+of $p$ and of every clamped $r$ is a polynomial in this chart. This chart is used in Lemma~\ref{lem:A5} and
+Proposition~\ref{prop:never}.
+
+\paragraph{Polynomial chart.} Following \cite[(5.1)]{Vassena2026}, write the Jacobian of $\DFCR$ in its sixteen
+partial-derivative symbols: with the reactions numbered as there, $a=k_1[E]$, $e_1=k_1[\spc M]$, $u_2,u_3$ the unbinding
+and catalytic constants of the first complex, $b_4=k_4[E]$, $e_4=k_4[\Mp]$, $v_5,v_6$, $c=k_7[F]$, $f_7=k_7[\Mpp]$,
+$x_8,x_9$, $b_{10}=k_{10}[F]$, $f_{10}=k_{10}[\Mp]$ and $y_{11},y_{12}$ for the other three complexes. The steady-state
+set is cut out by
+\[
+u_3e_1b_4(y_{11}+y_{12})=y_{12}e_4b_{10}(u_2+u_3),\qquad v_6f_{10}b_4(x_8+x_9)=x_9f_7b_{10}(v_5+v_6).
+\]
+The map from the fourteen positive variables $(a,b_4,b_{10},c,\sigma,\tau,u_3,v_6,x_9,y_{12},R_1,\dots,R_4)$ given by
+\begin{gather*}
+u_2=R_1u_3,\quad v_5=R_2v_6,\quad x_8=R_3x_9,\quad y_{11}=R_4y_{12},\\
+e_1=b_{10}(1+R_1)\sigma,\quad e_4=b_4(1+R_4)\sigma,\quad f_{10}=b_{10}(1+R_2)\tau,\quad f_7=b_4(1+R_3)\tau
+\end{gather*}
+is a bijection onto that set, with inverse $R_1=u_2/u_3$, $R_2=v_5/v_6$, $R_3=x_8/x_9$, $R_4=y_{11}/y_{12}$,
+$\sigma=e_1/(b_{10}(1+R_1))$, $\tau=f_{10}/(b_{10}(1+R_2))$, the two equations then determining $e_4$ and $f_7$. The map
+is polynomial and extends to $R_i=0$, which is exactly the face where the corresponding binding step is irreversible;
+so a polynomial with nonnegative coefficients and a positive monomial free of $R_1,\dots,R_4$ is positive on every
+variant at once.
+
+\paragraph{The Hurwitz step.} Let $p(\lambda)=\lambda^6+a_1\lambda^5+\dots+a_6$ be the reduced characteristic polynomial (in this appendix $a_k$ are its coefficients) and
+\begin{gather*}
+\Delta_2=a_1a_2-a_3,\qquad \Delta_3=a_3\Delta_2-a_1^2a_4+a_1a_5,\\
+\Delta_4=a_4(\Delta_3-a_1a_5)-a_5(a_2\Delta_2-2a_1a_4)-a_5^2+a_1a_6\Delta_2,\qquad \Delta_5=a_5\Delta_4-a_6B_1,
+\end{gather*}
+with $B_1=a_3\Delta_3-a_1a_5\Delta_2+a_1^3a_6$. Split $a_5=P_5-N_5$ and $a_6=P_6-N_6$ into the monomials of each sign in
+the chart, and put
+\[
+B_2^+=P_5\big(a_2\Delta_2-2a_1a_4+P_5+a_5\big)-a_1P_6\big(a_1a_2-2a_3\big),\qquad T=P_5\Delta_4-P_6B_1-N_5B_2^+ .
+\]
+The following are polynomial identities in $a_1,\dots,a_4,P_5,N_5,P_6,N_6$ \cite[Lemma~4.4, eq.~(4.10)]{Vassena2026}
+(re-verified symbolically):
+\begin{align}
+\Delta_2\Delta_5&=(a_5\Delta_2-a_1^2a_6)\Delta_4-a_6\Delta_3^2, \label{eq:H25}\\
+P_6\Delta_5&=(N_6P_5-N_5P_6)\Delta_4+a_6\big(T+N_5B_2^+\big). \label{eq:H5}
+\end{align}
+If $p(i\omega)=0$ with $\omega>0$, then $a_5=a_3\omega^2-a_1\omega^4$ and $a_6=\omega^6-a_2\omega^4+a_4\omega^2$, and
+substitution gives
+\begin{equation}\label{eq:root}
+\Delta_5=0,\qquad \Delta_3\,\omega^2=a_5\Delta_2-a_1^2a_6 .
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:nohopf}]
+In the polynomial chart the polynomials $\Delta_2$, $\Delta_3$, $\Delta_4$ ($3{,}961{,}080$ terms), $B_2^+$, $N_6P_5-N_5P_6$,
+$P_6$ and $N_5$ have only nonnegative coefficients and a positive monomial free of $R_1,\dots,R_4$. The polynomial $T$
+has $79{,}847{,}380$ terms, $666$ of them negative; $2T=R+S$, where $S$ is a sum of $666$ explicit squares of binomials,
+each absorbing one negative monomial through $2ab\le a^2+b^2$, and $R$ has only nonnegative coefficients and a positive
+monomial free of $R_1,\dots,R_4$. So all these polynomials are positive on every variant. Suppose $p(i\omega)=0$. By
+\eqref{eq:root}, $\Delta_5=0$, and \eqref{eq:H25} with $\Delta_2>0$ gives $(a_5\Delta_2-a_1^2a_6)\Delta_4=a_6\Delta_3^2$; with
+the second identity of \eqref{eq:root}, $\omega^2\Delta_3\Delta_4=a_6\Delta_3^2$, so $a_6=\omega^2\Delta_4/\Delta_3>0$. Then the
+right side of \eqref{eq:H5} is positive, so $\Delta_5>0$, a contradiction.
+\end{proof}
+
+\noindent The converse of the first identity in \eqref{eq:root} is false ($\Delta_5=0$ also holds for a pair of real
+roots $\pm\nu$); only the direction used is needed. The same positivity facts give Lemma~\ref{lem:S}: if $a_6>0$, the
+right side of \eqref{eq:H5} is positive. For $\DFC$ the characteristic polynomial computed from the eight reactions and
+the positivity of every polynomial used ($T$ alone has $851{,}372$ terms there) were also checked by the Lean kernel; for
+$\DFCR$ the characteristic polynomial and the smaller Hurwitz polynomials are kernel-checked, and $\Delta_4$, $B_2^+$ and
+$T$ by two independent implementations (Appendix~\ref{app:cert}). We do not have a conceptual explanation of the
+near-positivity of $T$.
+
+\section{The polynomial inequalities behind Theorem~\ref{thm:33b}}\label{app:R0}
+
+\paragraph{Charts.} A chart is a substitution, each new variable ranging over $(0,\infty)$ or $[0,\infty)$, that maps an
+orthant bijectively onto the region of interest and whose denominators take positive values on that orthant. If the
+image of a polynomial, times a positive power of the denominators, has no negative coefficient, the polynomial is
+nonnegative on the region (positive where a positive monomial survives on the boundary in question). The set
+$\{D_6>0\}$ of Proposition~\ref{prop:D6pos} is covered by three charts (Table~\ref{tab:D6charts}), in both networks. The region $\Rz$ is
+covered by two charts, according to $h_{\MppF}\ge h_F$ or $h_{\MppF}<h_F$. All charts are written out in
+Appendix~\ref{app:charts}, where it is proved that each is a bijection onto its region and that its denominators are
+positive; as an additional check, the inverse charts were evaluated at $4{,}265$ random exact points of $\Rz$. The charts act only on $h$-variables, so a polynomial is split exactly
+by its exponents in the flux variables, and each piece is charted separately; per piece the image is compared with the
+substituted polynomial at a random point, and the sum of the pieces with the whole polynomial modulo $2^{61}-1$ at three
+points. For $\DFCR$, images are first computed in binding-flux variables, and only the pieces with a negative
+coefficient are expanded further in the flux variables, where positivity is then decided. We write $\Rz^R$ for the
+region $\Rz$ of $\DFCR$; since $-D_6$ and $r_6$ are positive factors times the corresponding brackets of $\DFC$, the
+charts of $\Rz$ are the same, and Lemmas~\ref{lem:qstar}, \ref{lem:fold}, \ref{lem:link} and Proposition~\ref{prop:R}
+hold as stated. Subsections~\ref{app:FB}--\ref{app:R0D} treat $\DFC$, and Subsection~\ref{app:R0R} the changes for
+$\DFCR$.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{llll}
+\toprule
+piece & region & substitution & image terms\\
+\midrule
+$P_2$ & $h_{\Mpp}>h_E$, $e\ge0$ & $h_{\Mpp}=h_E+\tau$, $h_{\MppF}=(K_e+w)/(h_{\Mp}\tau)$ & $4{,}859{,}126$\\
+$P_{1a}$ & $h_{\Mpp}\le h_E$ & $h_E=h_{\Mpp}+\varsigma$, $h_{\ME}=(z-\sigma)/\varrho$ & $32{,}148{,}741$\\
+$P_{1b}$ & $h_{\Mpp}>h_E$, $e<0$ & $h_{\Mpp}=h_E+\tau$, $h_{\MppF}=K_e/(h_{\Mp}\tau(1+\rho))$, $h_{\ME}=(z-\sigma)/\varrho$ & $235{,}607{,}946$\\
+\bottomrule
+\end{tabular}
+\caption{Charts of $\{D_6>0\}$ in $\DFC$ (Proposition~\ref{prop:D6pos}), with $\tau,\rho,z>0$ and $w,\varsigma\ge0$. On each
+piece $\Delta_5(Q_t)$ times positive denominators has only positive coefficients, also on the boundaries $w=0$ and
+$\varsigma=0$, with nonzero parts of $t$-degree $0$ and $5$. The face $z=0$ is not part of any chart domain ($z>0$), so no
+positivity is needed or claimed there. An independent implementation with smaller
+per-slice multipliers gives $175{,}054{,}531$ terms for $P_{1b}$, also with no negative coefficient; only the sign
+pattern is the result.}\label{tab:D6charts}
+\end{table}
+
+\subsection{The low-frequency branch}\label{app:FB}
+
+Every condition below is linear in $(a_1,\dots,a_5)$; with $a_k=r_k+(r_6/\cE)D_k$ at the fold, $\cE$ times it is a
+polynomial in the convex coordinates other than $h$. Put
+\[
+Y=a_5r_5-a_4r_6,\qquad N_0=r_1r_2r_5-r_3r_5-r_1^2r_6,\qquad \Delta_3=\Delta_3(r)=r_1r_2r_3-r_3^2-r_1^2r_4+r_1r_5,
+\]
+$L(x)=N_0-\Delta_3x$ and $\zeta=N_0/\Delta_3$; and
+\[
+e_0=a_4r_3-a_2r_5,\quad y_4=a_4r_4-a_3r_5,\quad w_2=a_1r_5-a_4r_2,\quad \Theta(x)=r_5A-a_4C=Y+y_4x+w_2x^2+a_4x^3,
+\]
+\[
+Z_0=a_5(r_4r_5-r_3r_6)-a_3r_5r_6,\qquad K_1=r_1Y-r_5w_2,
+\]
+\[
+K_2=\Delta_3(r_5y_4+r_3Y)-N_0K_1,\qquad W_\zeta=\Delta_3a_4-N_0a_2 .
+\]
+
+\begin{proposition}[Low-frequency branch]\label{prop:FB}
+At a point of $\Rz$, let $r$ and $q^*$ be Hurwitz and $Y>0$, and suppose $Z_0\ge0$, $W_\zeta\ge0$ (i.e.\ $\zeta\le
+a_4/a_2$), $K_1\ge0$ and $K_2\ge0$. Then (R1) holds.
+\end{proposition}
+
+\begin{proof}
+\emph{Preliminaries.} $\Delta_3>0$ because $r$ is Hurwitz. The polynomial $R(x)=C-((r_2-r_3/r_1-x)/r_1)D$ is linear,
+$R=-L/r_1^2$, with slope $\Delta_3/r_1^2>0$, and $R(\delta_1)=C(\delta_1)<0$; so $\zeta>\delta_1>0$, $N_0>0$, and $L>0$ on
+$[0,\delta_1]$. The partial-fraction expansions of $f_1=C/D$ and of $f_2=A/B$ have positive residues at $\delta_1,\delta_2$ and
+at $\beta_1,\beta_2$ by interlacing, so $f_1$ is strictly concave on $[0,\delta_1)$ and $f_2$ on $[0,\beta_1)$. The identities
+\begin{gather*}
+S=D(A-\lambda C)-C(B-\lambda D)\ \text{for all }\lambda,\qquad r_5B-a_4D=x(e_0-\tau_0x),\ \ \tau_0=a_4r_1-r_5,\\
+r_5\Delta_3\,\Theta=\Delta_3Y\,D+K_1\,x\,L+K_2\,x+r_5\Delta_3a_4x^3
+\end{gather*}
+hold as polynomial identities (direct expansion).
+
+\emph{Step 1: $\delta_1<\beta_1$.} $B(a_4/a_2)=(a_4/a_2)^2>0$ and $a_4/a_2<a_2/4$ (since $a_2^2>4a_4$), so
+$a_4/a_2<\beta_1$. With $\delta_1<\zeta\le a_4/a_2$ we get $\delta_1<\beta_1$, and $B>0$ on $[0,\delta_1]$.
+
+\emph{Step 2.} $D(x)\ge r_5-r_3x$ gives $\delta_1\ge r_5/r_3$, hence $a_4/a_2>r_5/r_3$ and $e_0>0$; at $x=\delta_1$,
+$\delta_1(e_0-\tau_0\delta_1)=r_5B(\delta_1)>0$. So the linear function $e_0-\tau_0x$ is positive on $[0,\delta_1]$.
+
+\emph{Step 3.} By the third identity, $\Theta>0$ on $(0,\delta_1]$: $Y>0$, $D\ge0$ and $L>0$ there, $K_1,K_2\ge0$, $a_4>0$.
+
+\emph{Step 4: $S>0$ on $(\gamma_1,\delta_1]$.} There $C<0\le D$, and with $\lambda=a_4/r_5$ the first two identities give
+$r_5S=D\,\Theta+(-C)\,x\,(e_0-\tau_0x)>0$.
+
+\emph{Step 5: $S>0$ on $(0,\gamma_1]$.} By concavity $f_1$ lies below its tangent at $0$, $\ell(x)=r_6/r_5-\kappa_1x$ with
+$\kappa_1=(r_4r_5-r_3r_6)/r_5^2$; $\kappa_1>0$ because $r_5r_4-r_6r_3$ is the second Hurwitz determinant of the reversed
+polynomial $\lambda^6r(1/\lambda)$, which is Hurwitz because $r$ is. The tangent vanishes at
+$\tau_r=r_5r_6/(r_4r_5-r_3r_6)$, and $\gamma_1<\tau_r$ since $0=f_1(\gamma_1)<\ell(\gamma_1)$. The condition $Z_0\ge0$ says
+$\tau_r\le a_5/a_3$, and $a_5/a_3$ lies below the smaller root $\alpha_1$ of $A$ (as $A(a_5/a_3)>0$ and
+$a_5/a_3<a_3/(4a_1)$); so $\tau_r<\alpha_1<\beta_1$. The function $f_2-\ell$ is concave on $[0,\tau_r]$, equals
+$Y/(a_4r_5)>0$ at $0$ and $A(\tau_r)/B(\tau_r)>0$ at $\tau_r$; so $f_2>\ell\ge f_1$ on $(0,\gamma_1]$, and
+$S=BD(f_2-f_1)>0$ there.
+\end{proof}
+
+\subsection{The order of the roots}
+
+\begin{lemma}\label{lem:R234}
+At a fold state of $\Rz$ with $r$ and $q^*$ Hurwitz:
+(i) with $\ell_1=D_3r_1-D_1r_3$ and $\ell_0=D_5r_1-D_1r_5$, if $\ell_1>0$ then (R2) holds if and only if
+$t_\delta:=\ell_0/\ell_1<\delta_2$, and it holds if
+\[
+P_\delta:=\ell_1\,r_3(r_3^2-3r_1r_5)-r_1\ell_0(r_3^2-2r_1r_5)>0;
+\]
+(ii) (R3) holds if $\mu_1:=a_4-r_4-a_2(a_2-r_2)<0$ and $a_2|\mu_1|>2\mu_0$, where $\mu_0=r_6+(a_2-r_2)a_4$;
+(iii) (R4) holds if $6a_4r_2\le a_2(2r_2^2-3r_4)$.
+\end{lemma}
+
+\begin{proof}
+(i) $r_1A-a_1D=\lambda_0-\lambda_1x$ with $\lambda_1=a_3r_1-a_1r_3=h^*\ell_1$ and $\lambda_0=a_5r_1-a_1r_5=h^*\ell_0$, so
+$r_1A(\delta_2)=h^*(\ell_0-\ell_1\delta_2)$. With $\delta_1+\delta_2=r_3/r_1$ and $\delta_1\delta_2=r_5/r_1$, the mean
+$L_3=(\delta_1^3+\delta_2^3)/(\delta_1^2+\delta_2^2)$ is $r_3(r_3^2-3r_1r_5)/(r_1(r_3^2-2r_1r_5))$, so
+$P_\delta=r_1(r_3^2-2r_1r_5)\,\ell_1(L_3-t_\delta)$, and $L_3<\delta_2$. (ii) At $x=\beta_2$, $x^2=a_2x-a_4$ reduces $C$ to
+$\mu_0+\mu_1x$; with $\mu_1<0$ and $\beta_2\ge a_2/2$, $C(\beta_2)<0$. Since $\gamma_1+\gamma_2+\gamma_3=r_2$,
+$\gamma_2<r_2/2\le a_2/2\le\beta_2$ ($a_2=r_2+h^*D_2\ge r_2$, since $D_2$ has nonnegative coefficients), so
+$\beta_2>\gamma_3$. (iii)
+$\beta_1=2a_4/(a_2+\sqrt{a_2^2-4a_4})<2a_4/a_2\le(2r_2^2-3r_4)/(3r_2)\le x^*<\gamma_3$, where
+$x^*=(r_2+\sqrt{r_2^2-3r_4})/3$ is the local maximum of $C$, which lies in $(\gamma_2,\gamma_3)$, and $\sqrt y\ge y/r_2$ for
+$0\le y\le r_2^2$.
+\end{proof}
+
+\subsection{The window}
+
+Put $B_r=r_4-r_2x+x^2$, so $C=r_6-xB_r$, and
+\[
+\Delta_o=D_5-D_3x+D_1x^2,\qquad \varpi=D_2x-D_4,\qquad z_0=D_4/D_2,\qquad q_0=\frac{r_1r_4-r_5}{r_1r_2-r_3}.
+\]
+At the fold, $A=D+h^*\Delta_o$ and $B=B_r-h^*\varpi$, and expansion gives
+\begin{equation}\label{eq:window}
+S=\underbrace{D^2+xB_r^2-r_6B_r}_{S_r}+h^*\big(\mathcal W+r_6\varpi\big),\qquad \mathcal W=D\Delta_o-x\varpi B_r .
+\end{equation}
+$\mathcal W$ is a quartic in $x$ whose coefficients involve only $r_1,\dots,r_5$ and $D_1,\dots,D_5$.
+
+\begin{proposition}[Window]\label{prop:window}
+At a fold state of $\Rz$ with $r,q^*$ Hurwitz, $\delta_1<\beta_1$ and (R2), suppose $\beta_1<\gamma_2$. If $D(q_0)<0$,
+then $B_r$ has two real roots $\nu_1<q_0<\nu_2$, the interval $(\beta_1,\gamma_2)$ lies in $(z_0,\nu_1)$, and if
+$\mathcal W\ge0$ on $[z_0,\nu_1]$ then (R5) holds.
+\end{proposition}
+
+\begin{proof}
+On $(\beta_1,\gamma_2)\subset(\gamma_1,\gamma_2)$ we have $C<0$, so $xB_r=r_6-C>r_6>0$ and $S_r=D^2+B_r|C|>0$. By (R2) and
+interlacing, $\gamma_2<\delta_2<\alpha_2<\beta_2$, so $(\beta_1,\gamma_2)\subset(\beta_1,\beta_2)$ and $B<0$ there, i.e.\
+$h^*\varpi>B_r>0$: $\varpi>0$ and $x>z_0$. The identities $D-r_1B_r=(r_1r_2-r_3)x-(r_1r_4-r_5)$ and
+$r_1C+xD=(r_1r_2-r_3)x^2-(r_1r_4-r_5)x+r_1r_6$ give $B_r(q_0)=D(q_0)/r_1<0$, hence the two roots of $B_r$, and,
+evaluated at $\gamma_2$ where $D<0$, $\gamma_2<q_0$. As $B_r>0$ on the window and the window lies left of $q_0$, it lies
+left of $\nu_1$. On it $\mathcal W+r_6\varpi>0$, and \eqref{eq:window} gives $S>0$.
+\end{proof}
+
+The hypothesis $D(q_0)<0$ is a statement on the whole positive orthant: $-D(q_0)\,(r_1r_2-r_3)^2$ has $14{,}812{,}669$ terms
+in the flux and $h$ coordinates of $\DFCR$ and no negative coefficient, so it holds in both networks. Also
+$z_0\ge\delta_1$ everywhere, by an exact certificate $D_2^2(-D(z_0))=\sigma_0+\sigma_1V$ with $V=r_3D_2-2r_1D_4$ and
+$\sigma_0,\sigma_1$ of nonnegative coefficients ($\sigma_1$ has 155 terms, $\sigma_0$ $190{,}483$). Indeed, if $V\ge0$
+the certificate gives $D(z_0)\le0$, so $z_0\in[\delta_1,\delta_2]$; if $V<0$, then $z_0=D_4/D_2>r_3/(2r_1)$, the
+midpoint of the roots of $D$, which exceeds $\delta_1$. Hence $D(z_0)\le0$ whenever $z_0\le\nu_1$: by
+Proposition~\ref{prop:window} and $D(q_0)<0$ we have $\nu_1<q_0<\delta_2$, so $\delta_1\le z_0\le\nu_1<\delta_2$.
+
+\paragraph{The face inequality.} In $\DFC$ every $D_k$ is divisible by $c_0$; put $\hat D_k=D_k/c_0$, so
+$z_0=\hat D_4/\hat D_2$, and $\mathcal W=c_0^2P$ with $P$ a polynomial quartic in $x$. With $y=\hat D_2(x-z_0)$ put
+\[
+Q(y)=\hat D_2^4\,P(z_0+y/\hat D_2)=\sum_{k=0}^4Q_ky^k,\quad G=\hat D_2^2B_r(z_0),\quad G_v=r_2\hat D_2-2\hat D_4,\quad
+\kappa=G_v^2-G .
+\]
+Then $\hat D_2^2B_r(z_0+y/\hat D_2)=G-G_vy+y^2$, the interval $[z_0,\nu_1]$ corresponds to $[0,y_1]$, $y_1$ the smaller
+root of this quadratic, and $z_0\le\nu_1$ if and only if $G\ge0$ (because $G_v>0$; it has 217 terms, none negative). For
+$\alpha,s\ge0$,
+\[
+Q=(\alpha+sy)(G-G_vy+y^2)+(Q_0-\alpha G)+(Q_1+\alpha G_v-sG)y+(Q_2-\alpha+sG_v)y^2+(Q_3-s)y^3+Q_4y^4 .
+\]
+On $[0,y_1]$ the first term is nonnegative, so $Q\ge0$ there as soon as the five brackets are nonnegative. Eliminating
+$s$ and then $\alpha$ (Fourier--Motzkin), with $G>0$, $G_v>0$, $\kappa>0$ and $Q_4=h_E>0$, such $\alpha,s$ exist when
+\begin{equation}\label{eq:six}
+\begin{gathered}
+Q_0,\qquad Q_3,\qquad U:=Q_2+G_vQ_3,\qquad W_1:=GQ_1+G_vQ_0,\\
+W_3:=G(GQ_2+G_vQ_1)+\kappa Q_0,\qquad W_4:=Q_1+G_vQ_2+\kappa Q_3
+\end{gathered}
+\end{equation}
+are all nonnegative. (The case $G=0$ is $z_0=\nu_1$ and is trivial.) One further condition produced by the
+elimination, from the pair of bounds $U$ and $-Q_1/G_v$, is $Q_1+G_vQ_2+G_v^2Q_3\ge0$; it equals $W_4+GQ_3$ and therefore
+follows from $W_4\ge0$ and $Q_3\ge0$, which is why it is not listed.
+
+\begin{proposition}[Face inequality for $\DFC$]\label{prop:face}
+At every point of the open positive orthant of $\DFC$ with $G\ge0$, the six quantities \eqref{eq:six} are nonnegative.
+Hence $\mathcal W\ge0$ on $[z_0,\nu_1]$ wherever $z_0\le\nu_1$.
+\end{proposition}
+
+\begin{proof}
+$G=-\hat H_3+c_0\hat D_2T_0$ with $\hat H_3$ of nonnegative coefficients ($2{,}837$ terms) and a polynomial $T_0$, so
+$G\ge0$ implies $T_0>0$. $Q_0=\hat H_3\cdot N_z$ with $c_0N_z=-\hat D_2^2D(z_0)$, and $D(z_0)\le0$ under the gate (the
+remark after Proposition~\ref{prop:window}), so $Q_0\ge0$. For $Q_3$, $U$, $W_4$ and $W_3$ there are exact certificates
+$M\cdot\mathcal F=\sum_gS_g\,g+S_0$, where $\mathcal F$ is the target, with $M\ne0$ and $M,S_g,S_0$ of nonnegative coefficients and gates $g\in\{G,T_0\}$ (sizes in
+Table~\ref{tab:face}). For $W_1$: on $\{Q_2\ge0\}$, two certificates show $Q_1\ge0$, one on $\{\Lambda\ge0\}$ and one on
+$\{\Lambda\le0,\,Q_2\ge0\}$, with $\Lambda=h_Fh_{\MpF}-h_{\Mp}h_{\MpE}$, and then $W_1\ge0$; on $\{Q_2\le0\}$ the identity
+$G_vW_1=W_3+GQ_0-G^2Q_2$ gives $W_1\ge0$.
+\end{proof}
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{llllrr}
+\toprule
+target & package item & multiplier $M$ & gates & terms of $S_0$ & negative\\
+\midrule
+$Q_3$ & \texttt{face-Q3} & $25$ terms & $G,T_0$ & $8{,}412$ & 0\\
+$U$ & \texttt{face-U2p} & linear, $4$ terms & $G,T_0$ & $21{,}303$ & 0\\
+$W_4$ & \texttt{face-W4p} & a multiple of $2h_F+h_{\Mp}$ & $G$ & $135{,}934$ & 0\\
+$Q_1$ on $\Lambda\ge0$ & \texttt{face-Q1+} & a positive constant & $G,\Lambda,T_0$ & $117{,}022$ & 0\\
+$Q_1$ on $\Lambda\le0$, $Q_2\ge0$ & \texttt{face-Q1-} & linear in six $h$'s$^*$ & $G,-\Lambda,T_0,Q_2$ & $129{,}794$ & 0\\
+$W_3$ & \texttt{face-W3} & $2^{64}$ & $G$ & $3{,}436{,}563$ & 0\\
+\bottomrule
+\end{tabular}
+\caption{Certificates for the face inequality in $\DFC$ (Proposition~\ref{prop:face}). Each was checked by forming
+$S_0=M\mathcal F-\sum S_gg$ exactly from independently rebuilt targets and gates and counting signs, and by checking the
+identity at random points modulo three primes near $2^{61}$, with targets evaluated directly from the reaction list. The
+verification package names $U$, $W_4$, $G$ and $\Lambda$ \texttt{U2p}, \texttt{W4p}, \texttt{GB0} and \texttt{L}.
+$^*$A linear form with positive coefficients in $h_{\Mp},h_{\Mpp},h_{\ME},h_{\MpE},h_{\MppF},h_{\MpF}$.}
+\label{tab:face}
+\end{table}
+
+\subsection{The assembled statement for $\DFC$}\label{app:R0D}
+
+\begin{theorem}[computer-assisted]\label{thm:R0D}
+At every fold state of $\Rz$ in $\DFC$, $r$ and $q^*$ are Hurwitz and (R1)--(R5) hold.
+\end{theorem}
+
+\begin{proof}
+Each polynomial inequality below is certified on $\Rz$ by the two charts above, applied separately to the pieces of
+fixed exponent in $(c_0,c_1)$.
+\begin{itemize}
+\item \emph{$r$ is Hurwitz}: $\Delta_1(r)=r_1$, $r_2$, $r_4$ and $\Delta_3(r)$ ($3{,}849$ terms) have nonnegative coefficients
+(and are nonzero), $r_6>0$ on $\Rz$,
+and $\Delta_5(r)>0$ on $\{r_6>0\}$ by a chart of that set in which $\Delta_5(r)$ times a positive denominator has
+$1{,}373{,}219$ terms, all positive (Li\'enard--Chipart).
+\item \emph{$q^*$ is Hurwitz}: Lemma~\ref{lem:qstar}.
+\item \emph{$Y>0$}: $\cE\cdot Y=\cE(r_5^2-r_4r_6)+r_6(r_5D_5-r_6D_4)$ has chart images of $537{,}756$ and $478{,}119$ terms, none
+negative.
+\item \emph{(R1)}: by Proposition~\ref{prop:FB}, with $\cE\cdot Z_0$, $\cE\cdot K_1$, $\cE\cdot K_2$ ($32{,}303$, $55{,}063$ and
+$2{,}744{,}809$ terms) and $\cE\cdot W_\zeta=\Delta_3(\cE r_4+r_6D_4)-N_0(\cE r_2+r_6D_2)$ ($186{,}162$ terms) all nonnegative on $\Rz$
+(chart images of $11.9$, $14.9$, $1{,}091.1$ and $67.1$ million terms, none negative). \ifRcomplete Each was computed by
+two independent chart implementations.\else The images of $\cE\cdot Z_0$, $\cE\cdot K_1$ and $\cE\cdot W_\zeta$ were
+computed by two independent implementations. For $\cE\cdot K_2$, the largest computation of this proof, one
+implementation covers all $24$ pieces and the second has been run on $6$ of them, so on the other $18$ pieces the
+certificate rests on a single (exact) implementation (Appendix~\ref{app:cert}).\fi
+\item \emph{(R2)}: by Lemma~\ref{lem:R234}(i); $\ell_1$ has nonnegative coefficients ($196$ terms), and $P_\delta$
+($152{,}728$ terms, $19$ negative) is nonnegative on $\Rz$ (chart images of $106.2$ million terms, none negative); a
+nonnegative $P_\delta$ gives $t_\delta\le L_3<\delta_2$.
+\item \emph{(R3)}: by Lemma~\ref{lem:R234}(ii); at the fold $\mu_1=-h^*[(r_2D_2-D_4)+h^*D_2^2]$ and
+$a_2|\mu_1|-2\mu_0=h^*[r_2(r_2D_2-D_4)-2\cE-2D_2r_4+h^*D_2(2r_2D_2-3D_4)+h^{*2}D_2^3]$, and the three polynomials in
+brackets ($217$, $1{,}911$ and $217$ terms) have nonnegative coefficients.
+\item \emph{(R4)}: by Lemma~\ref{lem:R234}(iii); $\cE$ times the condition is
+$\cE\,r_2(2r_2^2-9r_4)+r_6(2D_2r_2^2-3D_2r_4-6r_2D_4)$, nonnegative on $\Rz$ (chart images of $2{,}546{,}920$ and
+$5{,}438{,}444$ terms, none negative).
+\item \emph{(R5)}: by Proposition~\ref{prop:window}, $D(q_0)<0$ and Proposition~\ref{prop:face}; in $\DFC$, $\mathcal W=c_0^2P$.
+The hypotheses $\delta_1<\beta_1$ and (R2) of Proposition~\ref{prop:window} are the first two items, and $\gamma_2<\beta_2$,
+used there for $B<0$ on the window, follows from (R2) as shown in its proof. \qedhere
+\end{itemize}
+\end{proof}
+
+\subsection{The reversible network}\label{app:R0R}
+
+Propositions~\ref{prop:FB} and~\ref{prop:window} and Lemma~\ref{lem:R234} are statements about a fold state with $r$
+and $q^*$ Hurwitz and hold verbatim in $\DFCR$; what changes are the polynomial inequalities that feed them. The test
+$P_\delta>0$ used for (R2) in $\DFC$ is false on $\Rz^R$ (Appendix~\ref{app:fail}, item~\ref{f:H2}); it is replaced by
+an exact criterion. The face inequality of Proposition~\ref{prop:face} lives on the face $c_2=\dots=c_5=0$; for $\DFCR$
+the window inequality is reduced to the face $c_2=0$ and a transverse inequality (two other natural window rules are
+false on $\Rz^R$, Appendix~\ref{app:fail}, item~\ref{f:win}).
+
+\paragraph{The root order (R2).} Put $V_2=\ell_1r_3-2r_1\ell_0$ and $N=\ell_1^2D(t_\delta)=r_5\ell_1^2-r_3\ell_0\ell_1+
+r_1\ell_0^2$, with $\ell_0,\ell_1,t_\delta$ as in Lemma~\ref{lem:R234}(i). Since $r_1\Delta_o-D_1D=\ell_0-\ell_1x$,
+$N=r_1\operatorname{Res}_x(D,\Delta_o)$.
+
+\begin{lemma}\label{lem:R2res}
+At a fold state with $r$ Hurwitz and $\ell_1>0$, (R2) holds if and only if $V_2>0$ or $N<0$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:R234}(i), (R2) is $t_\delta<\delta_2$. The midpoint of the roots of $D$ is $r_3/(2r_1)$, and
+$V_2=2r_1\ell_1(r_3/(2r_1)-t_\delta)$. If $V_2>0$, then $t_\delta$ lies below the midpoint, hence below $\delta_2$. If
+$V_2\le0$, then $t_\delta\ge r_3/(2r_1)>\delta_1$, so $t_\delta<\delta_2$ if and only if $D(t_\delta)<0$, i.e.\ $N<0$.
+\end{proof}
+
+\begin{proposition}\label{prop:R2R}
+\ifRcomplete At every fold state of $\Rz^R$, (R2) holds.\else If (OC2) holds, then (R2) holds at every fold state of
+$\Rz^R$.\fi
+\end{proposition}
+
+\begin{proof}
+In the flux variables of $\DFCR$, $\ell_1=(c_0+c_2)\hat\ell_1$, where $\hat\ell_1$ has $1{,}107$ terms, none negative
+($\ell_1$ itself has $2{,}156$ terms, none negative), so $\ell_1>0$ and Lemma~\ref{lem:R2res} applies; it suffices
+that $N<0$ on $\Rz^R\cap\{V_2\le0\}$\ifRcomplete\else, which is (OC2)\fi. \ifRcomplete It is proved on the two charts of $\Rz^R$
+(Appendix~\ref{app:charts}) by a gated certificate $m\cdot(-N)=\sigma_1\cdot(-V_2)+\sigma_0$, with $m\ne0$ and
+$m,\sigma_1,\sigma_0$ polynomials with nonnegative coefficients in the chart variables, which gives $N<0$ wherever
+$V_2\le0$\else The intended proof is a gated certificate on the two charts of $\Rz^R$
+(Appendix~\ref{app:charts}), $m\cdot(-N)=\sigma_1\cdot(-V_2)+\sigma_0$ with $m\ne0$ and $m,\sigma_1,\sigma_0$
+polynomials with nonnegative coefficients in the chart variables, which would give $N<0$ wherever $V_2\le0$\fi\pending{R2-R}{N < 0 on R0^R where V2 <= 0 (gated certificate m(-N) = s1(-V2) + s0 on the R0 charts)}.
+\end{proof}
+
+\paragraph{Supporting evidence: the face $F_0$.} The following computation is not part of any proof. Let
+$F_0=\{h_{\ME}=h_{\MpE}=0\}$; it lies outside the open orthant, and it meets the closure of $\Rz^R$ (both inequalities
+of $\Rz$ hold in the limit $h_{\MpE}\ll h_{\ME}\to0$ with the other coordinates fixed). The restriction of
+$(c_0+c_2)^2N$ to $F_0$, the part of degree zero in $(h_{\ME},h_{\MpE})$, is a polynomial with $1{,}378{,}542$ terms and no
+positive coefficient, so $N<0$ at every point of $F_0$ with the other coordinates positive. What this contributes: by
+continuity, $N<0$, and hence (R2), on the intersection of $\Rz^R$ with a neighbourhood of each such point; it also shows
+that the near-sharp behaviour of (R2) described below does not come from a sign change of $N$ on this face (the exact
+point of Appendix~\ref{app:fail}, item~\ref{f:H2}, has $h_{\ME}=2^{-19}$ and $h_{\MpE}\approx1.9\cdot10^{-6}$). It gives
+no bound that is uniform near $F_0$, and no information on the rest of $\Rz^R$.
+
+\noindent At exact points of $\Rz^R$ the root order (R2) holds with relative margin $(\delta_2-t_\delta)/\delta_1$ of
+order $10^{-11}$ (Appendix~\ref{app:fail}, item~\ref{f:H2}), so no rational test point below $\delta_2$ that depends on
+$(r_1,r_3,r_5)$ alone can replace $N$. Other evidence that $N<0$ there, also not part of a proof: no point with (R2) false was
+found in more than half a million exact evaluations on $\Rz^R$, and a heuristic search over scaling directions found no direction
+in which a positive monomial of $N$ dominates where $V_2<0$ dominates.
+
+\paragraph{The window inequality.} In $\DFCR$ every $D_k$ is divisible by the binding flux $b=c_0+c_2$ of $\ME$,
+$D_k=b\hat D_k$ with $\hat D_k$ free of $b$; so $z_0=\hat D_4/\hat D_2$, $\varpi=b\hat\varpi$, $\Delta_o=b\hat\Delta_o$
+and $\mathcal W=b\,\hat{\mathcal W}$ with $\hat{\mathcal W}=D\hat\Delta_o-x\hat\varpi B_r$. Put $z_1=\partial_br_4/\partial_br_2$.
+
+\begin{lemma}\label{lem:affb}
+In the binding-flux variables, with $x$ and all variables other than $b$ fixed, $\hat{\mathcal W}$, $D$ and $B_r$ are affine in
+$b$, and $z_0$ does not depend on $b$ or $c_2$. Consequently, if
+\begin{enumerate}
+\item[(a)] $\mathcal W(\nu_1)\ge0$ wherever $z_0\le\nu_1$,
+\item[(b)] $\mathcal W\ge0$ on $[z_0,\nu_1]$ wherever $z_0\le\nu_1$, on the face $c_2=0$ (with $c_3,c_4,c_5\ge0$), and
+\item[(c)] $\partial_b\hat{\mathcal W}\ge0$ on $[z_0,z_1]$ wherever $z_0\le z_1$,
+\end{enumerate}
+then $\mathcal W\ge0$ on $[z_0,\nu_1]$ at every point of the positive orthant of $\DFCR$ with $z_0\le\nu_1$.
+\end{lemma}
+
+\begin{proof}
+Affinity in $b$ and the independence of $z_0$ are read off from the degrees of the polynomials in the
+binding-flux variables. Fix $x>0$ and all variables other than $b$, and let $I$ be the set of $b\ge c_0$ with $z_0\le x\le\nu_1(b)$.
+Since $B_r(q_0)=D(q_0)/r_1<0$ everywhere (proof of Proposition~\ref{prop:window} and the remark after it), $B_r$ has two
+real roots and is negative at its vertex $r_2/2$; so $x\le\nu_1$ if and only if $B_r(x)\ge0$ and $x\le r_2/2$. Both
+conditions are affine in $b$, and $z_0$ does not depend on $b$, so $I$ is an interval. At a finite end of $I$ other than
+$c_0$ one of the two conditions is an equality, and it cannot be $x=r_2/2$, where $B_r<0$; so $x=\nu_1(b)$ there. An
+affine function on an interval attains its minimum at an end. At a finite end where $x=\nu_1(b)$, $\mathcal W\ge0$ by (a); at the
+end $b=c_0$, i.e.\ $c_2=0$, by (b). If $I$ is unbounded, $B_r(x)$ does not decrease in $b$, i.e.\ $\partial_br_4-x\,\partial_br_2\ge0$, i.e.\
+$x\le z_1$; then (c) says that $\hat{\mathcal W}$ does not decrease along $I$, so its infimum is at the left end. In all cases
+$\hat{\mathcal W}\ge0$ on $I$, and $\mathcal W=b\hat{\mathcal W}$.
+\end{proof}
+
+\begin{proposition}\label{prop:faceR}
+On the face $c_2=0$ of $\DFCR$ (with $c_3,c_4,c_5\ge0$), at every point with $G\ge0$, the quantities $Q_0$, $Q_3$ and
+$U$ of \eqref{eq:six} are nonnegative, and \ifRcomplete so are $W_1$, $W_3$, $W_4$. Hence (b) of Lemma~\ref{lem:affb}
+holds.\else if (OC4) holds, so are $W_1$, $W_3$, $W_4$, and then (b) of Lemma~\ref{lem:affb} holds.\fi
+\end{proposition}
+
+\begin{proof}
+On the face, $G_v$, $\hat H_3$, $\kappa$ and $Q_4$ remain coefficientwise nonnegative, so the Fourier--Motzkin reduction
+to \eqref{eq:six} carries over, and $Q_0=\hat H_3N_z\ge0$ follows as in Proposition~\ref{prop:face}. $Q_3\ge0$ and
+$U\ge0$ are certified on the gate by certificates of the form of Table~\ref{tab:face} ($469{,}836$ and $955{,}786$ terms
+in $S_0$, two independent verifiers). \ifRcomplete $W_1$, $W_3$ and $W_4$ are nonnegative on the gate by certificates of
+the same form\else That $W_1$, $W_3$ and $W_4$ are nonnegative on the gate is (OC4), to be certified in the same
+form\fi\pending{window-face-R}{W1, W3, W4 >= 0 under the gate G >= 0 on the face c2 = 0 of DFC_R (c3, c4, c5 >= 0)}; for $W_1$,
+as in Proposition~\ref{prop:face}, it suffices to certify $Q_1\ge0$ on $\{Q_2\ge0\}$ and $W_3\ge0$, by the identity
+$G_vW_1=W_3+GQ_0-G^2Q_2$.
+\end{proof}
+
+\begin{proposition}[computer-assisted]\label{prop:transR}
+At every point of the positive orthant of $\DFCR$ with $z_0\le z_1$, $\partial_b\hat{\mathcal W}\ge0$ on the half-line
+$[z_0,\infty)$; in particular (c) of Lemma~\ref{lem:affb} holds.
+\end{proposition}
+
+\begin{proof}
+Write $r_k'=\partial_br_k$; since $r_k$ is affine in $b$ (Lemma~\ref{lem:affb}), $r_k'$ is a polynomial in the remaining
+variables, and $D'=\partial_bD=r_5'-r_3'x+r_1'x^2$. As $\hat\Delta_o$ and $\hat\varpi$ do not depend on $b$,
+\[
+\partial_b\hat{\mathcal W}=D'\,\hat\Delta_o-x\,\hat\varpi\,(r_4'-r_2'x),
+\]
+a quartic in $x$ with leading coefficient $r_1'$ (recall $\hat D_1=1$), and $z_1=r_4'/r_2'$. The polynomials $\hat D_2$,
+$r_2'$, $r_1'=h_E+h_{\ME}$,
+\[
+\hat H_3=\hat D_2\hat D_3\hat D_4-\hat D_4^2-\hat D_2^2\hat D_5\ \ (49{,}380\text{ terms}),\qquad
+H_3'=r_2'r_3'r_4'-r_1'r_4'^2-r_2'^2r_5'\ \ (104{,}450\text{ terms})
+\]
+have no negative coefficient and are nonzero, so they are positive on the open orthant. Put
+\[
+T_1=\hat D_2r_4'-r_2'\hat D_4=\hat D_2r_2'\,(z_1-z_0),\qquad V_3=r_3'\hat D_2-2r_1'\hat D_4,\qquad N_3=-\hat D_2^2D'(z_0),
+\]
+so that the hypothesis $z_0\le z_1$ is the gate $T_1\ge0$. With $y=\hat D_2(x-z_0)$ let
+\[
+\hat Q(y)=\hat D_2^4\,\partial_b\hat{\mathcal W}(z_0+y/\hat D_2)=\sum_{k=0}^4\hat Q_ky^k .
+\]
+Since $\hat D_2>0$, it suffices to show $\hat Q_k\ge0$ for $k=0,\dots,4$ wherever $T_1\ge0$: then $\hat Q(y)\ge0$ for
+all $y\ge0$, i.e.\ $\partial_b\hat{\mathcal W}\ge0$ for all $x\ge z_0$.
+
+\emph{$k=4$.} $\hat Q_4=r_1'=h_E+h_{\ME}>0$.
+
+\emph{$k=0$.} At $x=z_0$ we have $\hat\varpi=0$ and $\hat D_2^2\hat\Delta_o(z_0)=-\hat H_3$, so $\hat Q_0=\hat H_3N_3$, and it
+suffices that $N_3\ge0$. Where $V_3\ge0$ this follows from the exact certificate $2N_3=\sigma_1V_3+\sigma_0$, with
+$\sigma_1$ ($32$ terms) and $\sigma_0$ ($78{,}625$ terms) of nonnegative coefficients. Where $V_3\le0$ (and $T_1\ge0$) we
+use convexity: $D'$ is a convex quadratic in $x$ ($r_1'>0$) with vertex $v=r_3'/(2r_1')$, and $V_3=2r_1'\hat
+D_2(v-z_0)$, so $V_3\le0$ means $v\le z_0$; with $z_0\le z_1$, $D'$ is nondecreasing on $[z_0,z_1]$, so
+$D'(z_0)\le D'(z_1)$. Finally $r_2'^2D'(z_1)=r_2'^2r_5'-r_2'r_3'r_4'+r_1'r_4'^2=-H_3'<0$. Hence $D'(z_0)<0$ and $N_3>0$.
+
+\emph{$k=1,2,3$.} There are exact certificates
+\[
+M_k\,\hat Q_k=S_k\,T_1+S_{0,k},
+\]
+with $M_k\ne0$ and $M_k,S_k,S_{0,k}$ polynomials with nonnegative coefficients in the flux and $h$ variables. Their
+sizes are: for $k=3$, $M_3$ has $52$ terms, $S_3$ $3$ and $S_{0,3}$ $40{,}293$; for $k=2$, $21$, $57$ and $487{,}562$; for
+$k=1$, $19$, $1{,}738$ and $6{,}426{,}951$ (with integer coefficients of up to $281$ digits). A nonzero polynomial with
+nonnegative coefficients is positive on the open orthant, so $T_1\ge0$ gives $\hat Q_k\ge S_{0,k}/M_k\ge0$.
+\end{proof}
+
+\noindent The multipliers $M_k$ cannot be taken constant: $T_1$ has higher degree than $\hat Q_3$, and with a constant
+multiplier no term of $S_2T_1$ can reach $323$ of the $520$ negative monomials of $\hat Q_2$. Each certificate was
+checked by two verifiers that form $S_{0,k}=M_k\hat Q_k-S_kT_1$ exactly from independently built polynomials, and the
+identity was checked at random points modulo primes near $2^{61}$, with $\hat Q_k$ and $T_1$ evaluated from
+characteristic polynomials computed numerically at those points (Appendix~\ref{app:cert}). For the two end values
+$x=z_0$ and $x=z_1$ alone there is also a single certificate ($78$ multiplier terms, $81{,}180$ terms in $\sigma_0$),
+which the proposition makes redundant.
+
+\begin{theorem}[computer-assisted]\label{thm:R0R}
+At every fold state of $\Rz^R$ in $\DFCR$, $r$ and $q^*$ are Hurwitz, and (R3) and (R4) hold. \ifRcomplete (R1), (R2)
+and (R5) hold as well.\else If (OC2)--(OC4) hold, then (R1), (R2) and (R5) hold as well: (R1) under (OC3), (R2)
+under (OC2), and (R5) under (OC2)--(OC4).\fi
+\end{theorem}
+
+\begin{proof}
+Charts and slicing as for $\DFC$, with images first in binding-flux variables.
+\begin{itemize}
+\item \emph{$r$ is Hurwitz}: $\Delta_3(r)$ ($115{,}321$ terms) is coefficientwise positive, and $\Delta_5(r)>0$ on
+$\{r_6>0\}$: its chart image has $11{,}979{,}168$ terms, none negative after a domination step.
+\item \emph{$q^*$ is Hurwitz}: Lemma~\ref{lem:qstar}.
+\item \emph{$Y>0$}: three independent certificates.
+\item \emph{(R1)}: by Proposition~\ref{prop:FB}. $\cE\cdot Z_0$ ($86{,}291$ terms in binding-flux variables), $\cE\cdot K_1$
+($181{,}524$) and $\cE\cdot W_\zeta$ ($887{,}720$) are nonnegative on $\Rz^R$ (chart images of $69$ million, $118$ million
+and $1.0$ billion terms; the pieces with a negative coefficient are expanded in the original flux variables, where none
+remains: $4.6$, $1.9$ and $26.4$ billion terms). $\cE\cdot K_2$ ($37{,}380{,}023$ terms in binding-flux variables, $24$
+chart pieces) is nonnegative on $\Rz^R$ \ifRcomplete in the same way\else by (OC3), to be certified in the same way\fi\pending{lowfreq-K2-R}{E K2 >= 0 on R0^R for DFC_R: chart all 24
+pieces (binding-flux images, flux expansion of negative pieces)}.
+\item \emph{(R2)}: Proposition~\ref{prop:R2R}\ifRcomplete\else{} (under (OC2))\fi.
+\item \emph{(R3)}: by Lemma~\ref{lem:R234}(ii); the three bracketed polynomials have $2{,}618$, $57{,}931$ and $2{,}618$
+terms in $\DFCR$, none negative.
+\item \emph{(R4)}: by Lemma~\ref{lem:R234}(iii), by a chart and domination in binding-flux variables, as in $\DFC$.
+\item \emph{(R5)}: by Proposition~\ref{prop:window}. $D(q_0)<0$ holds in both networks (the expansion quoted after
+Proposition~\ref{prop:window} is in the variables of $\DFCR$), and $\mathcal W\ge0$ on $[z_0,\nu_1]$ wherever $z_0\le\nu_1$ by
+Lemma~\ref{lem:affb}: its hypothesis (a) holds because, wherever $z_0\le\nu_1$, $\hat\Delta_o\le0$ on $[z_0,\nu_1]$ and
+$\mathcal W(\nu_1)\ge0$, by coefficientwise expansions and exact certificates of the same form as the one for $D(z_0)$ (two gates, $17$ and $735$ multiplier terms, $412{,}093$ terms in $\sigma_0$), (b) is
+Proposition~\ref{prop:faceR} and (c) is Proposition~\ref{prop:transR}\ifRcomplete\else{} (so (R5) uses (OC4) and,
+through the hypotheses $\delta_1<\beta_1$ and (R2) of Proposition~\ref{prop:window}, (OC3) and (OC2))\fi. \qedhere
+\end{itemize}
+\end{proof}
+\section{The charts}\label{app:charts}
+
+This appendix writes out the charts used in Appendix~\ref{app:R0} and in Proposition~\ref{prop:D6pos}, proves that each
+maps its orthant bijectively onto its region, and identifies the multiplier by which a chart image differs from the
+substituted polynomial. The charts act only on the inverse concentrations; the flux variables are unchanged. Throughout
+$X=\spc M$, and $h_{\spc M}$ is not a coordinate (on $\Rz$ it is fixed by the fold, $h^*=r_6/\cE$). Every identity
+below involves polynomials with at most $35$ terms (most have fewer than $20$) and can be checked by hand; all of them were also verified by a
+computer algebra system from the reaction list, and the verification package rechecks the identities, the inverse
+maps and the positivity of every chart denominator (item \texttt{chart-den}).
+
+\paragraph{The brackets.} In $\DFC$ write $D_6=c_0^3c_1^3\,\tilde D$ and $r_6=c_0^3c_1^3h_{\Mp}h_{\Mpp}\,\tilde r$. In
+$\DFCR$, $D_6=\beta\tilde D$ and $r_6=\beta h_{\Mp}h_{\Mpp}\tilde r$ with the same brackets and
+$\beta=c_0c_1(c_0+c_2)(c_0+c_5)(c_1+c_3)(c_1+c_4)>0$. So every region below is the same set of $h$-coordinates in both
+networks. With $\sigma$, $e$, $\varrho$ and $K_e$ as in Section~\ref{sec:MMpp}, $\tilde D=\sigma+h_{\ME}\varrho$, where
+$\varrho$ ($13$ terms) has positive coefficients and does not involve $h_{\ME}$. Moreover
+\begin{gather}
+\tilde r=h_{\MppF}C_1-A_0=h_{\ME}h_Eh_{\MppF}(h_F+2h_{\MpF})+h_{\MpE}h_{\MpF}(h_E+h_{\ME})(h_{\MppF}-h_F),\label{eq:rbr}\\
+h_{\MpF}\tilde D=h_{\ME}h_{\MppF}\,g_0-h_{\MpE}h_{\MpF}\,g_1,\qquad g_1=\kappa\,h_E-\nu,\label{eq:Dbr}
+\end{gather}
+with $C_1=h_Eh_Fh_{\ME}+2h_Eh_{\ME}h_{\MpF}+h_Eh_{\MpE}h_{\MpF}+h_{\ME}h_{\MpE}h_{\MpF}$,
+$A_0=h_Fh_{\MpE}h_{\MpF}(h_E+h_{\ME})$, and
+\begin{gather*}
+g_0=h_{\Mp}h_{\Mpp}(h_Eh_{\MpF}+h_Fh_{\MpF}+h_{\MpF}^2)+h_{\Mp}h_Eh_Fh_{\MpF}+h_{\Mpp}(h_Eh_Fh_{\MpF}+h_Eh_{\MpF}^2),\\
+\kappa=h_{\Mp}h_{\Mpp}h_{\MpF}+h_{\Mp}(h_Fh_{\MpF}+h_{\MppF}h_{\MpF})+h_{\Mpp}h_Fh_{\MpF},\\
+\nu=h_{\Mp}h_{\Mpp}(h_{\ME}h_{\MppF}+h_{\ME}h_{\MpF}+h_{\MppF}h_{\MpF}-h_Fh_{\MpF})\\
+\qquad+h_{\Mp}(2h_Fh_{\ME}h_{\MppF}+h_Fh_{\ME}h_{\MpF}+h_{\ME}h_{\MppF}h_{\MpF})\\
+\qquad+h_{\Mpp}(h_Fh_{\ME}h_{\MppF}+h_{\ME}h_{\MppF}h_{\MpF}).
+\end{gather*}
+Here $g_0$ and $\kappa$ have positive coefficients. Put $s=h_{\MpE}h_{\MpF}/(h_{\ME}h_{\MppF})$. Then, since $g_0>0$,
+\eqref{eq:Dbr} gives $D_6<0$ if and only if $g_1>0$ and $s>g_0/g_1$.
+
+\paragraph{The two charts of $\Rz$.} The new variables are $u,v,\theta$ (called \texttt{u}, \texttt{v}, \texttt{sig}, and
+$s$ \texttt{s}, in the chart specifications \texttt{certs/charts/y\_fold\_chart\_\{A,B\}.spec.json} of the verification
+package); the substitutions are applied from the last to the first.
+
+\emph{Chart A} ($h_{\MppF}\ge h_F$): with $h_{\Mp},h_{\Mpp},h_F,h_{\ME},h_{\MpF},v,\theta>0$ and $u\ge0$,
+\[
+h_{\MpE}=\frac{h_{\ME}h_{\MppF}\,s}{h_{\MpF}},\qquad s=\frac{g_0+\theta}{g_1},\qquad h_E=\frac{\nu+v}{\kappa},\qquad
+h_{\MppF}=h_F+u .
+\]
+\emph{Chart B} ($h_{\MppF}<h_F$): with $h_{\Mp},h_{\Mpp},h_{\ME},h_{\MppF},h_{\MpF},u,v,\theta>0$,
+\[
+h_{\MpE}=\frac{h_{\ME}h_{\MppF}\,s}{h_{\MpF}},\quad s=\frac{s_-+s_+\theta}{1+\theta},\quad
+h_E=\frac{h_{\ME}(u+h_{\MppF}+h_{\MpF})+v}{h_{\MpF}},\quad h_F=h_{\MppF}+u,
+\]
+where $s_-=g_0/g_1$ and $s_+=h_E(h_F+2h_{\MpF})/((h_E+h_{\ME})u)$.
+
+\begin{lemma}\label{lem:charts}
+(i) Chart A maps its domain bijectively onto $\Rz\cap\{h_{\MppF}\ge h_F\}$, and chart B maps its domain bijectively onto
+$\Rz\cap\{h_{\MppF}<h_F\}$, in both networks and for all values of the flux variables.
+(ii) The denominators are positive on the chart domains: in chart A they are $h_{\MpF}$, $g_1=v$ and $\kappa$; in chart B
+they are $h_{\MpF}$ and $g_1(h_E+h_{\ME})u(1+\theta)$, where $h_{\MpF}g_1$ is a polynomial with positive coefficients in
+the chart variables.
+(iii) Consequently, for a polynomial $P$ in the coordinates, its chart image (the composite $P\circ\varphi$ multiplied by
+the product of the denominators, each raised to the degree recorded for it) is $P\circ\varphi$ times a function that is
+positive on the chart domain. So if the images on both charts have no negative coefficient, $P\ge0$ on $\Rz$.
+\end{lemma}
+
+\begin{proof}
+\emph{Chart A.} The inverse map is $u=h_{\MppF}-h_F$, $v=\kappa h_E-\nu=g_1$, $\theta=s\,g_1-g_0$, $s=h_{\MpE}h_{\MpF}/
+(h_{\ME}h_{\MppF})$, and each step is affine in the new variable with nonzero coefficient, so the map is injective and
+the composite with its inverse is the identity wherever both are defined. At $h_{\MppF}=h_F+u$, $u\ge0$, the
+polynomials $\nu$ and $\kappa$ have only positive coefficients ($12$ and $4$ terms; the only negative monomial of $\nu$,
+$-h_{\Mp}h_{\Mpp}h_Fh_{\MpF}$, cancels against $h_{\Mp}h_{\Mpp}h_{\MppF}h_{\MpF}$), so $h_E=(\nu+v)/\kappa>0$, and $g_1=
+\kappa h_E-\nu=v>0$ and $s=(g_0+\theta)/v>g_0/g_1$; hence $D_6<0$ by \eqref{eq:Dbr}, and $\tilde r>0$ by the second form
+of \eqref{eq:rbr}, since $h_{\MppF}\ge h_F$. Conversely, at a point of $\Rz$ with $h_{\MppF}\ge h_F$, $D_6<0$ gives
+$g_1>0$ and $s>g_0/g_1$, so the inverse values satisfy $u\ge0$, $v>0$, $\theta>0$.
+
+\emph{Chart B.} With $h_F=h_{\MppF}+u$, $u>0$, the second form of \eqref{eq:rbr} reads
+$\tilde r=h_{\ME}h_{\MppF}\big(h_E(h_F+2h_{\MpF})-s(h_E+h_{\ME})u\big)$, so $r_6>0$ if and only if $s<s_+$; and $D_6<0$ if
+and only if $g_1>0$ and $s>s_-$. Two identities hold: $h_{\MpF}g_1$, after the substitution for $h_E$ and $h_F$, is a
+polynomial with positive coefficients ($12$ terms) in the chart variables; and
+\[
+h_E(h_F+2h_{\MpF})\,g_1-g_0(h_E+h_{\ME})\,u=\big(h_Eh_{\MpF}-h_{\ME}(u+h_{\MppF}+h_{\MpF})\big)\,\Pi
+\]
+with $\Pi$ a polynomial with positive coefficients ($11$ terms) in $h_{\Mp},h_{\Mpp},h_E,h_{\ME},h_{\MppF},h_{\MpF},u$.
+On the chart domain $h_Eh_{\MpF}-h_{\ME}(u+h_{\MppF}+h_{\MpF})=v>0$, so $g_1>0$ and $s_+-s_->0$; as $\theta$ runs over
+$(0,\infty)$, $s$ runs bijectively over $(s_-,s_+)$, so $D_6<0<r_6$. Conversely, at a point of $\Rz$ with
+$h_{\MppF}<h_F$: $u=h_F-h_{\MppF}>0$; $g_1>0$ and $s_-<s<s_+$, so $s_-<s_+$, and the identity with $\Pi>0$ and $g_1>0$
+gives $v=h_Eh_{\MpF}-h_{\ME}(u+h_{\MppF}+h_{\MpF})>0$; and $\theta=(s-s_-)/(s_+-s)>0$. The inverse is again explicit.
+
+(ii) and (iii) follow from these formulas: in chart A, $g_1=v$ and $\kappa$ has positive coefficients and a term free of
+$u$, so it is positive also at $u=0$; in chart B, $g_1>0$, $h_E+h_{\ME}>0$, $u>0$ and $1+\theta>0$.
+\end{proof}
+
+The two charts cover $\Rz$ without overlap, so a polynomial whose images on both charts have no negative coefficient is
+nonnegative on $\Rz$. The degrees recorded in the package's chart specifications are $3,3,6,12$ for chart A and $3,3,9,9$
+for chart B (for the target $\cE\cdot Y$); other targets use the degrees of the target in the substituted variable.
+
+\paragraph{The charts of $\{D_6>0\}$ and of $\{r_6>0\}$.} With $\tilde D=\sigma+h_{\ME}\varrho$ and $\sigma=h_{\MpE}h_{\MpF}e$:
+on $P_{1a}$ ($h_{\Mpp}\le h_E$, written $h_E=h_{\Mpp}+\varsigma$, $\varsigma\ge0$) the polynomial $-e$ has positive
+coefficients, so $e<0$; on $P_2$ ($h_{\Mpp}=h_E+\tau$, $\tau>0$) the substitution $h_{\MppF}=(K_e+w)/(h_{\Mp}\tau)$ gives
+exactly $e=w$, and $w\ge0$ is the part $e\ge0$; on $P_{1b}$ the substitution $h_{\MppF}=K_e/(h_{\Mp}\tau(1+\rho))$ gives
+$e=-K_e\rho/(1+\rho)$, and $\rho\in(0,\infty)$ is the part $-K_e<e<0$, which is all of $\{e<0\}$ there since
+$h_{\MppF}>0$. On $P_2$, $\tilde D\ge h_{\ME}\varrho>0$ automatically; on $P_{1a}$ and $P_{1b}$, $\tilde D>0$ if and only if
+$h_{\ME}>-\sigma/\varrho$, and $h_{\ME}=(z-\sigma)/\varrho$, $z>0$, is a bijection onto that half-line with $\tilde D=z$.
+The three pieces partition $\{D_6>0\}$, the inverses are explicit, and the denominators $h_{\Mp}\tau$,
+$h_{\Mp}\tau(1+\rho)$ and $\varrho$ are positive. The chart of $\{r_6>0\}$ used for $\Delta_5(r)$ in Theorem~\ref{thm:R0D}
+is $h_{\MppF}=(A_0+w)/C_1$, $w>0$, with $C_1>0$; by \eqref{eq:rbr} it is a bijection onto $\{\tilde r>0\}$ with
+$\tilde r=w$. The chart \eqref{eq:r6chart} for $X=\ME$ is treated in Section~\ref{sec:hopf}.
+
+\section{Sufficient conditions that fail}\label{app:fail}
+
+Several natural sufficient conditions for the statements of Section~\ref{sec:hopf} and Appendix~\ref{app:R0} are false. We record
+the exact counterexamples, because they show how little room some of the certified inequalities leave and why the
+proofs take the routes they do. At every point below the statement that the condition was meant to prove still holds;
+this was checked twice, by the original computation and by an independent exact evaluation (own reaction list,
+characteristic polynomial by Berkowitz' algorithm over $\Q[h_{\spc M}]$, Hurwitz minors, exact real-root isolation). All
+points are fold states of $\Rz$ (resp.\ $\Rz^R$) of the decoy on $\spc M$ with $r$ and $q^*$ Hurwitz; coordinates are
+given as $c=(c_0,\dots,c_5)$ and $h=(h_{\Mp},h_{\Mpp},h_E,h_F,h_{\ME},h_{\MpE},h_{\MppF},h_{\MpF})$, with $h_{\spc M}=h^*$
+determined by the fold; all are in the repository.
+
+\begin{enumerate}
+\item \emph{Positivity of $\Delta_5$ without a chart (Theorem~\ref{thm:33a}).} A certificate
+$\Delta_5(Q_t)-r_6P\ge0$ with $P$ of nonnegative coefficients does not exist: the linear program for $P$ over the natural
+monomial basis is infeasible (margin $-328$). Theorem~\ref{thm:33a} holds; the chart \eqref{eq:r6chart} of
+$\{r_6>0\}$ is what makes the positivity visible.
+
+\item\label{f:H2b} \emph{The test $t_\delta<r_3/(2r_1)$ for (R2) in $\DFC$.} With $\ell_0,\ell_1$ of
+Lemma~\ref{lem:R234}, the simplest rational test for $t_\delta<\delta_2$ uses $\delta_2\ge r_3/(2r_1)$, i.e.\
+$\ell_1r_3-2r_1\ell_0>0$. It is false on $\Rz$ of $\DFC$: at $c_0=63214303307/2^{19}$, $c_1=16161/2^{16}$ and
+\[
+h=\Big(\frac7{2^{20}},\ \frac{770803173}{2^{20}},\ \frac{38605062207}{2^{18}},\ \frac{11}{2^{15}},\ \frac{194201}{2^{18}},\
+\frac{351441}{2^{19}},\ \frac{117}{2^{20}},\ \frac{11}{2^{15}}\Big)
+\]
+it is negative (about $-1.8\cdot10^{39}$), while (R2) holds and $S$ has no positive root. The test $P_\delta>0$,
+which replaces $r_3/(2r_1)$ by the mean $L_3$, is certified on $\Rz$ of $\DFC$ (Theorem~\ref{thm:R0D}).
+
+\item\label{f:H2} \emph{The test $P_\delta>0$ for (R2) in $\DFCR$.} It is false on $\Rz^R$: at
+$c=(16,2^{21},2^{20},1,1,1)$ and
+\[
+h=\big(\tfrac1{16},\ 32,\ \tfrac{40961}{262144},\ 2097184,\ \tfrac1{524288},\
+\tfrac{420959080083620371}{220696963913108972109824},\ 32,\ 32\big)
+\]
+$P_\delta<0$, while (R2), (R3), (R4), the hypotheses of Proposition~\ref{prop:FB} and the conclusion of
+Proposition~\ref{prop:R} hold; in fact $S$ has no positive root. At the same point the test of item~\ref{f:H2b} fails
+too. At the $\DFC$ face of the point ($c_2=\dots=c_5=0$) $P_\delta>0$. In the chart computation of $P_\delta$ on $\Rz^R$
+the piece of $c_0$-degree $4$ in the second chart case keeps $22{,}176$ negative coefficients after expansion, and at an
+exact point of that chart the piece alone is negative; so no finer chart can certify it piece by piece. The repository
+records ten exact near-sharp points of $\Rz^R$, with relative gap $(\delta_2-t_\delta)/\delta_1$ between
+$1.28\cdot10^{-11}$ and $4.07\cdot10^{-4}$ and $\delta_1/\delta_2$ between $0.418$ and $0.439$. At all ten, $r$ and $q^*$
+are Hurwitz, (R2) holds, $P_\delta<0$, $N<0$, the hypotheses of Proposition~\ref{prop:FB} hold and $S$ has no positive
+root; at three of them (gaps $1.28\cdot10^{-11}$, $1.35\cdot10^{-11}$ and $1.44\cdot10^{-5}$) an independent evaluation
+confirmed all hypotheses of Proposition~\ref{prop:R}. At the sharpest point the Lehmer-mean tests $t_\delta<L_p$ fail
+for $p\le30$ and pass for $p=31$ ($p=1,2,3$ are the tests of item~\ref{f:H2b}, the one obtained from the mean
+$(\delta_1^2+\delta_2^2)/(\delta_1+\delta_2)$, and $P_\delta>0$). This is why Proposition~\ref{prop:R2R} uses the exact criterion of
+Lemma~\ref{lem:R2res}, in which the resultant $N$ replaces every rational test point.
+
+\item\label{f:H5r} \emph{The test $6a_4\le a_2r_2$ for (R4).} Lemma~\ref{lem:R234}(iii) uses
+$\beta_1<2a_4/a_2\le(2r_2^2-3r_4)/(3r_2)\le x^*$. The simpler test with $r_2/3$ in place of $(2r_2^2-3r_4)/(3r_2)$, i.e.\
+$6a_4\le a_2r_2$, is false on $\Rz$ of $\DFC$: at $c_0=7597/2^{24}$, $c_1=83745/2^{24}$, $h_{\Mp}=928645817/2^{22}$,
+$h_{\Mpp}=3041243557/2^{24}$, $h_F=417267463/2^{22}$, $h_{\ME}=1707/2^{23}$, $h_{\MppF}=1669085151/2^{24}$,
+$h_{\MpF}=40946506549/2^{24}$ and rationals $h_E\approx6.023\cdot10^{-4}$, $h_{\MpE}\approx254.697$ (with $34$- and
+$71$-digit numerators, in the repository) one has $6a_4>a_2r_2$, while (R4) holds ($\beta_1<\gamma_3$), the inequality
+of Lemma~\ref{lem:R234}(iii) holds, and $S$ has no positive root.
+
+\item\label{f:win} \emph{Window rules through an auxiliary quartic.} Put $\tilde u=-r_3x^2+r_1r_4x-r_1r_6$,
+$\tilde v=r_1(r_3x-r_5)$ and $\Psi_3=\tilde uB-\tilde vA$, a quartic in $x$. The identity
+$r_1(r_3x-r_5)\,S=(-D)\Psi_3+x^2BL$ (direct expansion; $L$ as in Proposition~\ref{prop:FB}) shows that on the window
+$(\beta_1,\gamma_2)$, where $D<0$, $B<0$ and, once $\zeta\le\beta_1$, $L\le0$, the condition $\Psi_3>0$ gives $S>0$. Three
+rules for $\Psi_3>0$ are false.
+\begin{enumerate}
+\item[(a)] \emph{A five-generator rule.} On the window the five functions $x(-D)$, $x^2(-D)$, $-C$, $(-B)(-D)$ and $x^3$ are
+nonnegative, and $\Psi_3$ is a unique linear combination of them (a $5\times5$ linear system with nonzero determinant);
+the rule ``all five coefficients nonnegative'' would give $\Psi_3\ge0$. It is false on $\Rz$ of $\DFC$: at
+$c_0=1/4096$, $c_1=1$ and
+\[
+h=\big(64,\ \tfrac1{64},\ \tfrac{68754358402}{8321},\ 1,\ 64,\ \tfrac{76168058507258016065}{36596145018896384},\
+\tfrac{65}{64},\ \tfrac1{64}\big)
+\]
+the coefficient of $x(-D)$ is negative, while there is a window, $\Psi_3>0$ on it and $S$ has no positive root. The
+point was found from Newton-polytope vertices of a chart piece with negative coefficients, after $3\cdot10^4$ random exact
+chart points had not found one.
+\item[(b)] \emph{A one-inequality rule.} With $\theta_0=a_1a_4-a_5$, $\theta_1=a_1a_2-a_3$ and $\ell(x)=\theta_0-\theta_1x$
+one has the identity $\theta_0\Psi_3+a_5\tilde v\ell=a_1x\tilde v(T_q-\theta_0x)+\theta_0\tilde uB$ with
+$T_q=a_3a_4-a_2a_5$, and $\Psi_3(q_0)>0$ follows from $P_1(q_0):=\theta_0\Psi_3(q_0)+a_5\tilde v(q_0)\ell(q_0)\ge0$ where
+$\ell(q_0)<0$. The condition $P_1(q_0)\ge0$ is false on $\Rz$ of $\DFC$, at the point of (a), where $\ell(q_0)<0$, and on
+$\Rz^R$, at the same $h$ with $c_2=c_3=c_4=c_5=2^{-20}$; at both points $S$ has no positive root.
+\item[(c)] \emph{A disjunction.} With $s_1=r_6a_2+r_4a_4-r_5a_3-r_3a_5$, the coefficient of $x$ in $\Psi_3$ divided by $r_1$,
+the condition ``$s_1\ge0$ or $\ell(q_0)\ge0$'' controls the number of sign changes of $\Psi_3$. It is false on $\Rz^R$: at
+the exact binary64 point with $2^{59}c_0=1247911891506997$, $2^{57}c_1=5458188906170427$,
+$2^{52}c_2=7292386751488803$, $2^{49}c_3=5114780494402257$, $2^{67}c_4=1627128935946205$, $2^{64}c_5=6741687834625169$,
+$2^{44}h_{\Mp}=7002146889819865$, $2^{43}h_{\Mpp}=6049684168819919$, $2^{32}h_E=5443430269493233$,
+$2^{36}h_F=1104761406425247$, $2^{63}h_{\ME}=3766608470866365$, $2^{41}h_{\MpE}=2743913166092965$,
+$2^{40}h_{\MppF}=8060796086109403$ and $h_{\MpF}=2^{-8}$, there is a window, $s_1<0$ and $\ell(q_0)<0$, while $S$ has no positive root.
+\end{enumerate}
+The window inequality of Proposition~\ref{prop:window} with the face inequality of Proposition~\ref{prop:face} avoids
+these rules; for $\DFCR$ it is Lemma~\ref{lem:affb} with Propositions~\ref{prop:faceR} and~\ref{prop:transR}.
+
+\end{enumerate}
+
+\section{Exact states for the multisite theorem}\label{app:nsite}
+
+By Lemma~\ref{lem:P} the signs of $p_0$ and $r_0$ at a steady state of the $n$-site cycle with irreversible binding
+depend only on the concentrations $x$, through $P(x)$ and $x_X\partial P/\partial x_X$, and every $x>0$ is a steady state
+for any fluxes. Table~\ref{tab:nsiteD} lists the base states used in the proof of Theorem~\ref{thm:nsite}(a); each has
+$P<0$ (a saddle), and the last column lists the species $X$ with the sign of $x_X\partial P/\partial x_X$ at the state.
+The signs were computed exactly from the aggregated form of $P$ and agree with the constant terms of the full
+characteristic polynomials.
+
+\begin{table}[h]
+\centering\footnotesize
+\begin{tabular}{p{0.04\textwidth}p{0.66\textwidth}p{0.22\textwidth}}
+\toprule
+$n$ & $x$ & $X$: sign of $r_0$\\
+\midrule
+2 & $M_0,M_1,M_2,E,F=45,\frac{41}{2},42,\frac{23}{64},12$; $C_0,C_1,D_1,D_2=\frac{21}{4},32,\frac{15}{16},192$ & $M_0,M_1,M_2$: $-$; $E,F$: $+$\\
+2 & $\frac78,\frac{13}{256},\frac{61}{32},\frac{13}{128},49$; $72,\frac98,4,\frac{63}{2}$ & $M_0$: $+$; $F$: $-$\\
+2 & $\frac94,\frac7{32},464,31,192$; $208,\frac{11}{16},\frac{11}{32},24$ & $M_1$: $+$\\
+2 & $94,\frac{35}{512},96,\frac12,\frac1{128}$; $\frac{13}{64},\frac{21}{16},\frac3{32},\frac{13}4$ & $M_2$: $+$\\
+2 & $34,\frac{21}4,\frac{31}8,17,\frac1{256}$; $28,64,\frac94,70$ & $E$: $-$\\
+3 & $M_0..M_3,E,F=\frac{19}{512},\frac{63}{256},104,\frac3{256},98,\frac{41}{512}$; $C_0,C_1,C_2=\frac{61}2,124,\frac{15}{512}$; $D_1,D_2,D_3=\frac{17}4,\frac{11}{16},24$ & $C_1$: $-$; $D_2$: $+$\\
+3 & $180,144,\frac{11}{32},2,\frac{53}{64},104$; $\frac{17}{16},\frac{39}{16},\frac{29}{128}$; $\frac{15}4,\frac{25}{64},164$ & $D_2$: $-$\\
+3 & $38,37,\frac{27}{32},\frac{53}{32},\frac{13}4,\frac{23}{32}$; $\frac{21}2,\frac{23}4,\frac{59}{128}$; $\frac{31}{256},52,\frac1{128}$ & $C_1$: $+$\\
+\bottomrule
+\end{tabular}
+\caption{Base saddles of the $n$-site cycle (Theorem~\ref{thm:nsite}(a)); same species order in every row of a given
+$n$.}\label{tab:nsiteD}
+\end{table}
+
+Table~\ref{tab:nsiteG} lists the two base states of Theorem~\ref{thm:nsite}(c), with fluxes, since firing depends on
+them. At each, $p_0<0$, $\nR(p)=1$, $\nR(r)=2$, $W<0$, and the decoy target is strictly non-firing (exact Sturm isolation of
+the positive roots of $\mathrm{Re}$ and $L$, with the sign of the other polynomial at every root and in every gap). The
+same check, through a different route (ordinary differential equations written from rate constants and differentiated
+symbolically), confirms both, and the lifts by padding with $\epsilon=10^{-3}$ remain strictly non-firing, exactly, at
+$n=4,5,6$.
+
+\begin{table}[h]
+\centering\footnotesize
+\begin{tabular}{p{0.05\textwidth}p{0.18\textwidth}p{0.69\textwidth}}
+\toprule
+$X$ & $(\varphi_0,\varphi_1,\varphi_2)$ & $x$: $M_0..M_3,E,F$; $C_0,C_1,C_2$; $D_1,D_2,D_3$\\
+\midrule
+$D_1$ & $\frac9{4096},\frac{31}4,\frac{17}{512}$ & $\frac{13}{256},\frac7{32},\frac{21}{512},\frac{15}{16},\frac{21}8,\frac{55}{16}$; $\frac{51}{2048},40,\frac32$; $\frac{59}{1024},\frac74,9$\\
+$C_2$ & $\frac{15}{16},\frac{29}{32},\frac{11}{256}$ & $\frac9{2048},\frac{15}{32},\frac{21}{16},\frac{13}{1024},\frac3{2048},3$; $7,\frac5{32},\frac{57}{128}$; $\frac9{512},\frac{23}{2048},\frac{29}{64}$\\
+\bottomrule
+\end{tabular}
+\caption{Strictly non-firing saddles of the three-site cycle (Theorem~\ref{thm:nsite}(c)).}\label{tab:nsiteG}
+\end{table}
+\section{Results imported from the general theory}\label{app:imported}
+
+The results (F1)--(F6) of Section~\ref{sec:setting} are proved in \cite{CarlsonDecoy} for any mass-action network. We
+restate them here in the notation of this paper; the proofs are not repeated, and each statement gives the place in
+\cite{CarlsonDecoy} where it is proved. Throughout, $X$ lies in a conservation law, the core has $c$ conservation laws
+and stoichiometric rank $s$, $p$ and $r$ are the reduced characteristic polynomials of the core and of the core with
+$X$ clamped (Section~\ref{sec:setting}), both monic of degree $s$, and $p=r+h_X\cD$.
+
+\paragraph{Rank-one update and quadrant criterion} \cite[Props.~1 and~2]{CarlsonDecoy}. \emph{At a positive steady
+state the extended Jacobian (core with the decoy $X+Z\rightleftharpoons XZ$) has characteristic polynomial
+$\lambda^{c+1}G_{\alpha,\beta}(\lambda)$ with $G_{\alpha,\beta}=(\lambda+\beta)p+\alpha r$, $\alpha=\kon z$,
+$\beta=\kon x_X+\koff$, and every $(\alpha,\beta)\in\R^2_{>0}$ is realised without changing the core. For $\omega>0$
+with $r(i\omega)\ne0$, some $(\alpha,\beta)\in\R^2_{>0}$ gives $G_{\alpha,\beta}(i\omega)=0$ if and only if
+$\Phi(i\omega)=p(i\omega)/r(i\omega)$ lies in the open second quadrant $Q_2$, and then
+$\beta=\omega(-\operatorname{Re}\Phi)/\operatorname{Im}\Phi$, $\alpha=\operatorname{Im}\Phi\,(\beta^2+\omega^2)/\omega$.}
+
+\paragraph{(F1) Double zero} \cite[Lemma~7]{CarlsonDecoy}. \emph{If $p_0r_0<0$ and $W=p_1r_0-p_0r_1>0$, then
+$(\alpha_0,\beta_0)=(p_0^2/W,-p_0r_0/W)$ gives a double zero of $G$, and for all small $\omega>0$ some decoy near it gives
+$\pm i\omega$.} We use the expansion $\Phi(i\omega)=p_0/r_0+i\omega W/r_0^2+O(\omega^2)$ from its proof.
+
+\paragraph{(F2) Fold identity} \cite[Prop.~8 and the remark after it]{CarlsonDecoy}. \emph{If $p_0r_0<0$, replacing $h_X$
+by $s^*h_X$ with $s^*=r_0/(r_0-p_0)\in(0,1)$, at fixed fluxes and other concentrations, gives a positive steady state (for
+other rate constants) with $p_0=0$, and $W=(r_0-p_0)p_1^*$ with $p_1^*$ its coefficient $p_1$. Injecting $X$ changes
+its free level at the rate $dx_X/d\epsilon=r_0/p_0$.}
+
+\paragraph{(F3) Hopf curve} \cite[Prop.~9]{CarlsonDecoy}. \emph{Assume (F1) and, at $(\alpha_0,\beta_0)$: (H1) the roots
+of $G/\lambda^2$ are off the imaginary axis; (H2) the zero eigenvalue has geometric multiplicity one; (H3) the quadratic
+normal-form coefficients $a,b$ at the double zero are nonzero. Then a curve of nondegenerate Hopf bifurcations emanates
+from $(\alpha_0,\beta_0)$; its first Lyapunov coefficient has the sign of $ab$ nearby, so it is supercritical, with
+orbitally asymptotically stable cycles, if the roots in (H1) have negative real part and $ab<0$.}
+
+\paragraph{(F4) Regular networks} \cite[Def.~10, Lemma~11, Thm.~12]{CarlsonDecoy}. A network is \emph{regular} if, for all
+rate constants, no positive steady state has a nonzero purely imaginary eigenvalue, $p_0=0$ implies $p_1>0$, and some
+positive steady state is stable. \emph{In a regular network $\nR(p)=[p_0<0]$ at every positive steady state} (Lemma~11
+there). \emph{If $p_0=0\Rightarrow p_1>0$ at every positive steady state, then at every saddle every $X$ with $r_0>0$
+fires through the double zero of (F1)} (Thm.~12 there).
+
+\paragraph{(F5) Saddles with $r_0<0$} \cite[Prop.~18]{CarlsonDecoy}. \emph{If $p_0<0$ and $r_0<0$, then for every
+$(\alpha,\beta)$ the extended system has a positive real eigenvalue.}
+
+\paragraph{The critical set} \cite[Lemma~23]{CarlsonDecoy}. \emph{For a slow decoy \eqref{eq:slowfast}, at a point of
+$\mathcal S$ with $r_0\ne0$, $\mathcal S$ is locally a smooth curve on which $\xi=x_X$ is a regular coordinate and
+$du/d\xi=-p_0/r_0$. If $r_0>0$ along $\mathcal S$, the folds of $u$ are the zeros of $p_0$; at a simple zero the fold is
+quadratic, and the left null vector $\psi$ and right null vector $v$ of the layer Jacobian satisfy $\psi\cdot f_u\ne0$ and
+$\psi\cdot D_y^2f(v,v)\ne0$.}
+
+\paragraph{(F6) Relaxation cycles} \cite[Prop.~22, Thm.~24]{CarlsonDecoy}. Theorem~\ref{thm:genrelax} is
+\cite[Thm.~24]{CarlsonDecoy}, stated there in the same form, and proved there by verifying the hypotheses (S1)--(S4) of
+the standard relaxation-oscillation theorem \cite[Prop.~22]{CarlsonDecoy}: \emph{(S1) a compact piece of $\mathcal S$
+consists of two normally attracting arcs and an unstable arc joined at two folds; (S2) each fold is a regular jump point;
+(S3) the reduced flow has no zero on the parts of the attracting arcs traversed; (S4) the branch of the centre manifold
+of the layer problem that leaves each fold converges to a hyperbolic stable equilibrium on the other attracting arc.} For
+one fast variable this theorem is due to Krupa and Szmolyan \cite{KrupaSzmolyan2001,KrupaSzmolyan2001fold}; for several
+fast variables it follows by a centre-manifold reduction near the folds \cite{Wechselberger2020}, as recalled in
+\cite[Prop.~22]{CarlsonDecoy}. The only consequence of the proof of \cite[Thm.~24]{CarlsonDecoy} that we use beyond the
+statement is the remark after Theorem~\ref{thm:genrelax}: on $\mathcal S$ the slow flow is
+$w=\kon^0(\xi(Z_{\tot}-u)-K_du)$, and (G5) says exactly that $w<0$ on the arc $\xi<\xi_1$ and $w>0$ on the arc $\xi>\xi_2$.
+
+\paragraph{Other results quoted.} The index theorem \cite[Thm.~5]{CarlsonDecoy}, quoted after Theorem~\ref{thm:nsite}:
+\emph{if $p$ and $r$ have no root on the imaginary axis and $X$ does not fire, then $\nR(r)=\nR(p)$ when $p_0r_0>0$ and
+$\nR(r)=\nR(p)+1$ when $p_0r_0<0$.} The statements that the Markevich model has no Hopf bifurcation at its published
+rate constants \cite[Thm.~28]{CarlsonDecoy} and that the decoy-free $n$-site cycle has supercritical Hopf bifurcations
+for $n\ge3$ \cite{CarlsonNsite} are used only as background; no proof in this paper depends on them.
+
+\section{Notation}\label{app:notation}
+
+\begin{longtable}{p{0.2\textwidth}p{0.7\textwidth}}
+\toprule
+symbol & meaning (where it is introduced)\\
+\midrule
+\endhead
+$a_k$, $p$ & coefficients of the reduced characteristic polynomial $p$ of the core; in Section~\ref{sec:setting} also the binding rate constants $a_1,\dots,a_4$\\
+$r$, $r_k$, $\cD$, $D_k$ & clamped polynomial $r=p|_{h_X=0}$ and $p=r+h_X\cD$ (Section~\ref{sec:setting})\\
+$p_0,p_1,r_0,r_1$ & $a_6,a_5,r_6,r_5$\\
+$W$ & $p_1r_0-p_0r_1$ (low-frequency quantity, (F1)); not to be confused with $\mathcal W$, $W_1,W_3,W_4$, $W_\zeta$\\
+$\mathcal W$, $\hat{\mathcal W}$ & window quartic \eqref{eq:window} and $\mathcal W/b$ (Appendix~\ref{app:R0})\\
+$W_1,W_3,W_4$, $W_\zeta$ & quantities of the face inequality \eqref{eq:six}; condition of Proposition~\ref{prop:FB}\\
+$c_0,\dots,c_5$ & cycle and unbinding fluxes (convex coordinates); $b=c_0+c_2$ the binding flux of $\ME$\\
+$h$, $h_X$ & inverse concentrations $1/x$; $h=h_X$ in Section~\ref{sec:hopf}\\
+$E$, $F$ & kinase and phosphatase (also $E_T$, $F_T$ their totals)\\
+$\cE$ & $-D_6$ on $\Rz$ (Section~\ref{sec:MMpp})\\
+$\Rz$, $\Rz^R$ & $\{D_6<0<r_6\}$ for $X=\spc M$, in $\DFC$ and in $\DFCR$\\
+$K$, $K_e$ & brackets in $r_6$ for $X=\ME$ and in $D_6$ for $X=\spc M$ (Section~\ref{sec:hopf})\\
+$K_1$, $K_2$, $Z_0$, $Y$ & conditions of Proposition~\ref{prop:FB}\\
+$A,B,C,D$, $S$, $\Xi$ & frequency-domain polynomials of $q^*$ and $r$ (Section~\ref{sec:MMpp})\\
+$\Theta$ & the cubic $r_5A-a_4C$ in the proof of Proposition~\ref{prop:FB}\\
+$T$ & the Hurwitz polynomial of Appendix~\ref{app:nohopf}\\
+$\mathcal F$ & target of a gated certificate $M\mathcal F=\sum S_gg+S_0$\\
+$Z$, $Z_{\tot}$, $\mathcal Z$ & the decoy and its total; kernel matrix in Section~\ref{sec:nsite}\\
+$\Gamma$ & conservation matrix in Section~\ref{sec:nsite}\\
+$\lambda$ & eigenvalue variable; $\rho_i$, $\rho_{E,k}$, $\rho_{F,k}$ unbinding fluxes (Appendix~\ref{app:nohopf}, Section~\ref{sec:nsite})\\
+$w$ & slow drift $u'/\varepsilon$ of a slow decoy \eqref{eq:slowfast}\\
+$\bar h$ & $h_E+h_{\spc M}$ in the chart \eqref{eq:r6chart}\\
+$s,t$ & pencil coefficients in Lemma~\ref{lem:pencil}; $t$ also the pencil parameter of $Q_t$; $s$ a chart variable in Appendix~\ref{app:charts}\\
+\bottomrule
+\end{longtable}
+
+\noindent In the companion paper \cite{CarlsonNonosc}, $h$ denotes the stationary distribution of the fast enzyme chains,
+and $c$ and $\kappa$ denote enzyme ratios and return rates; these meanings are local to that paper.
+
+\section{Computer verification}\label{app:cert}
+
+Three kinds of computation are used. (i) \emph{Exact positivity certificates}: a polynomial identity with integer or
+rational coefficients, or a polynomial whose expansion has no negative coefficient on an explicit chart, from which a
+sign statement follows by the arguments in the text. (ii) \emph{Rigorous enclosures}: ball arithmetic (Arb
+\cite{Johansson2017}) or outward-rounded interval arithmetic, used for root isolation, validated transport, the validated orbit and
+the Hopf points of the design study. (iii) \emph{Evidence}: exact or floating-point computations at finitely many points, which are
+never used in a proof and are labelled as such in the text. The figures are double-precision computations; their
+captions say which marks are certified.
+
+\paragraph{Polynomials from the reactions.} Every polynomial was built from the reaction list:
+$J=N\operatorname{diag}(v)Y^\top\operatorname{diag}(h)$ in convex coordinates, the characteristic polynomial by at least
+two methods (memoised Laplace expansion over principal minors, Berkowitz or Faddeev--LeVerrier over polynomial rings,
+and a numerical route that evaluates $\det(s-J)$ modulo a large prime at several $s$ and interpolates), with the factor
+$\lambda^3$ and the affinity in $h_X$ checked. For the main $\DFC$ chain all polynomials of the low-frequency, window and
+face arguments were rebuilt by an independent builder and agree term by term.
+
+\paragraph{Independent implementations and controls.} Table~\ref{tab:certs} lists each computer-assisted statement
+with its checks. Every pipeline was run on planted controls (a sign flipped, a gate dropped, a coefficient changed, a
+variant of the target that must fail), and every control was detected, with documented exceptions: for the
+face-inequality certificates, raising a multiplier coefficient by $1\%$ or lowering the target by $1$ at its largest
+monomial is not detected, because the certificates have slack there. For the chart computations of $\cE\cdot Z_0$,
+$\cE\cdot K_1$ and $\cE\cdot K_2$ of $\DFC$, condition-specific planted controls (the sign of $\cE$ reversed, one
+monomial with its sign flipped, and the target multiplied by a factor of indefinite sign) are detected by both chart
+implementations. The second implementation covers every piece of $\cE\cdot Z_0$, $\cE\cdot K_1$ and $\cE\cdot
+W_\zeta$, and \ifRcomplete every piece of $\cE\cdot K_2$\else $6$ of the $24$ pieces of $\cE\cdot K_2$; the other $18$
+pieces have one implementation\fi\pending{lowfreq-K2-D-impl2}{second implementation of the chart computation of E K2 for DFC on the remaining 18 of 24 pieces}.
+
+\paragraph{The verification package.} The repository contains a verification package that rechecks computer-assisted
+statements from the reaction lists, with its own builders and planted controls, in a quick mode (minutes) and a full
+mode (up to tens of core-hours). The last column of Table~\ref{tab:certs} gives, for each statement, the item of the
+package that checks it and its mode, or says that it is not in the package and why. A statement marked ``not in
+package'' is checked only by the computations in the repository named in the other columns. The package names $K_1$,
+$K_2$, $P_\delta$ and the condition of Lemma~\ref{lem:R234}(iii) \texttt{K\_c}, \texttt{K\_m1}, \texttt{H2r'} and
+\texttt{N5a}, and $U$, $W_4$, $G$, $\Lambda$ \texttt{U2p}, \texttt{W4p}, \texttt{GB0}, \texttt{L}.
+
+{\small
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.25\textwidth}>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.25\textwidth}>{\raggedright\arraybackslash}p{0.2\textwidth}}
+\caption{Computer-assisted statements, their checks, and the verification-package items. ``Impl.'': independent
+implementations; q: quick mode; f: full mode.}\label{tab:certs}\\
+\toprule
+statement & size & checks & package item\\
+\midrule
+\endfirsthead
+\toprule
+statement & size & checks & package item\\
+\midrule
+\endhead
+Thm~\ref{thm:nohopf}: $\Delta_2,\Delta_3,\Delta_4,B_2^+$, $T=\frac12(R+S)$ & $\Delta_4$: $3{,}961{,}080$; $T$: $79{,}847{,}380$ terms, 666 squares & 2 impl.; Lean kernel for $\DFC$ (and for the $\DFCR$ characteristic polynomial and smaller Hurwitz polynomials) & \texttt{nohopf} (q); Lean: \texttt{lean} (f)\\
+Lemma~\ref{lem:A5}, Prop.~\ref{prop:never} & $15{,}504$; $29$ / $464$ terms & Lean ($\DFC$); 2 impl.\ ($\DFCR$) & \texttt{sign-lemmas} (q)\\
+Rem.~\ref{rem:lowhigh}: $r_1$ ($X=\Mp$), $(h_{\spc M}+h_{\ME})(c_0+c_2)r_1-r_0$ ($X=E$, and the mirror for $F$) & $24$ / $352$; $83$ / $1{,}740$ terms ($\DFC$ / $\DFCR$) & exact, coefficientwise; 2 impl.\ & not in package (\texttt{clamp\_certs.json} and its two verifiers in the repository; seconds)\\
+Prop.~\ref{prop:BT}, Prop.~\ref{prop:stable} & exact rational points & 2 impl.\ each; 21 of the 29 points also in Lean & \texttt{BT}, \texttt{stable} (q); \texttt{lean} (f)\\
+Thm~\ref{thm:33a}: $\Delta_3,\Delta_4$, substituted $\Delta_5$ ($\DFC$) & $14{,}085$; $184{,}279$; $13{,}550{,}503$ terms & 2 impl.\ (different determinant route and substitution); random-point comparison with an independent Hurwitz evaluation & \texttt{pencil-D1-4}, \texttt{pencil-D5-sliced} (q); \texttt{pencil-D5}, \texttt{pencil-ctl} (f)\\
+Thm~\ref{thm:33a} ($\DFCR$) & $698{,}511$; $33{,}846{,}152$; $876$ slices, $8{,}134{,}396{,}274$ terms & 2 impl.\ (64.5 and 89.0 core-hours; the second: 77.5 for the expansions, 11.5 for the point checks); all slice values mod $2^{61}-1$ at 3 random points equal an expansion-free evaluation; dropping the chart region gives $168{,}318$ negative terms & $\Delta_3,\Delta_4$: \texttt{pencilR-D3D4} (f); $\Delta_5$: \texttt{33aR} (f)\\
+Prop.~\ref{prop:D6pos} ($\DFC$) & $4.86$M, $32.1$M, $235.6$M terms & 2 impl.\ (second with other multipliers); $\Delta_5$ checked independently at random rational points & \texttt{D6pos-P2}, \texttt{D6pos-P1}, \texttt{D6pos-P1b}, \texttt{D6pos-ind} (f)\\
+Prop.~\ref{prop:D6pos} ($\DFCR$) & --- & \ifRcomplete sliced expansion\else open condition (OC1)\fi & not in package (\ifRcomplete to be added\else not yet computed\fi)\\
+Charts of $\Rz$, $\{D_6>0\}$, $\{r_6>0\}$ (Lemma~\ref{lem:charts}) & identities with $\le35$ terms & proved by hand; identities by computer algebra; $4{,}265$ random exact points & \texttt{chart-den} (q)\\
+$r$ Hurwitz on $\Rz$, $\Delta_5(r)$ & $1{,}373{,}219$ image terms ($\DFC$); $11{,}979{,}168$ ($\DFCR$) & $\DFC$: 2 builders, chart identity symbolic; $\DFCR$: domination step re-derived independently & $\DFC$: \texttt{r-hurwitz} (q), \texttt{charts-ctl} (f); $\DFCR$: \texttt{r-hurwitz-R} (f)\\
+$Y>0$ & $537{,}756$ + $478{,}119$ image terms ($\DFC$) & 3 builders; control $r_5a_5-2r_6a_4$ fails & $\DFC$: \texttt{Y-A}, \texttt{Y-B} (q); $\DFCR$: \texttt{Y-R} (f)\\
+Prop.~\ref{prop:FB}: $\cE Z_0$, $\cE K_1$, $\cE K_2$, $\cE W_\zeta$ ($\DFC$) & $11.9$M, $14.9$M, $1{,}091.1$M, $67.1$M image terms & 2 impl.\ \ifRcomplete on all pieces\else on all pieces except $18$ of $24$ pieces of $\cE K_2$\fi; condition-specific planted controls detected by both & \texttt{FB-Z0} (q); \texttt{FB-Kc}, \texttt{FB-Wz}, \texttt{FB-Km1} (f); second impl.\ of $\cE K_2$ on all pieces: \texttt{Km1-impl2} (f; not yet run)\\
+Lemma~\ref{lem:R234}(i), $P_\delta$ ($\DFC$) & $106.2$M image terms, 26 pieces & 2 builders & \texttt{R234-i} (f)\\
+Lemma~\ref{lem:R234}(ii) & $217$, $1{,}911$, $217$ terms ($\DFC$); $2{,}618$, $57{,}931$, $2{,}618$ ($\DFCR$) & coefficientwise, 2 impl. & $\DFC$: \texttt{coefwise} (q); $\DFCR$: \texttt{R3-R} (q)\\
+Lemma~\ref{lem:R234}(iii) & $2.55$M + $5.44$M image terms ($\DFC$); $67{,}500$ terms in binding-flux variables ($\DFCR$) & 2 builders ($\DFC$); 1 impl.\ and a partial recheck ($\DFCR$); the weaker test of Appendix~\ref{app:fail}, item~\ref{f:H5r}, fails & \texttt{R234-iii} (f); \texttt{33bR-R4} (f; not yet run)\\
+$D(q_0)<0$ & $14{,}812{,}669$ terms & orthant; second check on the $\DFC$ face ($92{,}865$ terms) & \texttt{dq-orthant} (f), \texttt{dq-face} (q)\\
+$z_0\ge\delta_1$ & $\sigma_1$: 155 terms, $\sigma_0$: $190{,}483$ & exact; perturbed gate detected & \texttt{m1} (q)\\
+Prop.~\ref{prop:face} & Table~\ref{tab:face} & 2 verifiers; mod-$p$ identity at 9 points independent of the polynomial library; for the largest certificate the coefficient bound $2^{97}$ and degree $37$ make an undetected error less likely than $2^{-330}$ & Table~\ref{tab:face} (q); \texttt{face-W3-ctl} (f); $G_v$, $\kappa$, $\hat H_3$: \texttt{coefwise} (q)\\
+Thm~\ref{thm:R0R}: $\cE Z_0$, $\cE K_1$, $\cE W_\zeta$ ($\DFCR$) & $4.6$, $1.9$, $26.4$ billion terms after expansion & 1 impl.\ each; per-condition planted control detected & \texttt{33bR-Z0}, \texttt{33bR-Kc}, \texttt{33bR-Wz} (f); pipeline: \texttt{dfcr-smoke} (q)\\
+Thm~\ref{thm:R0R}: $\cE K_2$ ($\DFCR$) & $37{,}380{,}023$ terms, $24$ pieces & \ifRcomplete chart pieces\else open condition (OC3); $7$ of $24$ pieces done\fi & not in package (\ifRcomplete to be added\else not complete\fi)\\
+Prop.~\ref{prop:faceR}: $Q_3$, $U$ ($\DFCR$) & $469{,}836$; $955{,}786$ terms in $S_0$ & 2 verifiers; planted errors detected & \texttt{O3-Q3}, \texttt{O3-U2p} (q)\\
+Prop.~\ref{prop:faceR}: $W_1,W_3,W_4$ ($\DFCR$) & --- & \ifRcomplete gated certificates\else open condition (OC4)\fi & not in package (\ifRcomplete to be added\else not yet computed\fi)\\
+Prop.~\ref{prop:R2R}: $\ell_1$, and $N$ on $\Rz^R\cap\{V_2\le0\}$ & $\hat\ell_1$: $1{,}107$ terms & $\ell_1$ coefficientwise; $N$: \ifRcomplete gated certificate\else open condition (OC2)\fi & $\ell_1$: \texttt{R2R-face} (q); $N$: not in package (\ifRcomplete to be added\else not yet computed\fi)\\
+Face $F_0$ computation after Prop.~\ref{prop:R2R} (evidence) & $1{,}378{,}542$ terms & 2 builders; planted error gives $1{,}808$ positive terms & \texttt{R2R-face} (q)\\
+Lemma~\ref{lem:affb}(a) ($\DFCR$); end values of Prop.~\ref{prop:transR} (redundant) & $17$/$735$ and $78$ multiplier terms; $\sigma_0$: $412{,}093$, $81{,}180$ & exact & \texttt{window-R} (q)\\
+Prop.~\ref{prop:transR} ($\DFCR$): $\hat Q_0,\dots,\hat Q_4$, $N_3$ on $V_3\ge0$, $\hat Q_1,\hat Q_2,\hat Q_3$ on $T_1\ge0$ & multipliers $2$; $52$, $21$, $19$ terms; $S_0$: $78{,}625$; $40{,}293$; $487{,}562$; $6{,}426{,}951$ & exact; 2 verifiers with own builders; identity mod primes near $2^{61}$; planted mutants detected & coefficient facts: \texttt{leaf3-facts} (q); \texttt{leaf3-N3}, \texttt{leaf3-Qh3}, \texttt{leaf3-Qh2} (q); \texttt{leaf3-Qh1} (f)\\
+Appendix~\ref{app:fail} points & exact rational points & original computation and an independent exact re-evaluation & item~\ref{f:H2}: \texttt{witness} (q); items 1, 2, 4, 5: not in package (points and re-evaluation scripts in the repository)\\
+Lemma~\ref{lem:P}, Thm~\ref{thm:nsite} & identities; Tables~\ref{tab:nsiteD}, \ref{tab:nsiteG} & $c_T$ against an independent expansion for $n\le7$; identity of (b) symbolic; base states re-evaluated from the closed form; non-firing by two routes & \texttt{nsite} (q)\\
+Thm~\ref{thm:relax} & boxes, Krawczyk tests, tubes & about 20 and 5 minutes on one core for the two transports; planted faults rejected & \texttt{relax} (q); $T_0$: \texttt{relax-T0} (f); transport: \texttt{relax-transport} (f)\\
+Example~\ref{ex:second}: (G3)--(G5) & exact resultant, balls & exact algebra and ball arithmetic; Sturm counts in an independent elimination order & \texttt{second} (q)\\
+Example~\ref{ex:second}: (G6) & boxes, Krawczyk tests, tubes & validated transport (about 25 minutes) & \texttt{second-transport} (f)\\
+Thm~\ref{thm:orbit} & 28 phases, 160-bit balls & one uninterrupted run; planted faults rejected; independent recheck of the singular-limit hypotheses & \texttt{orbit} (f)\\
+Prop.~\ref{prop:design} & Hopf points and $\ell_1$ in balls & one exact rational model; two independent certificates (Krawczyk with Hurwitz quotient, disjoint eigenvalue enclosures and $\ell_1$ in two bases; Liu's criterion) at all four points, $D_T$ enclosures compared in full; independent 60-digit model with the Hassard--Kazarinoff--Wan formula; binary-converted constants detected as a planted control & Hopf points: \texttt{design} (q); both certificates and $\ell_1$: \texttt{lyapunov} (q)\\
+Figures & double precision & not certified & not in package (\texttt{make\_figs.py} in the repository)\\
+\bottomrule
+\end{longtable}}
+\section{Data and code availability}\label{app:data}
+
+All code, certificates, verifiers, logs and the exact points cited in the text are at
+\url{https://github.com/drew2apps/inert-decoys} \cite{repo16}, with SHA-256 checksums of every certificate file and
+instructions to rerun each verifier. The largest verifications need tens of core-hours and up to about 13\,GB of memory;
+many of the others run in minutes on one core. The figures are reproduced by \texttt{make\_figs.py} in a few minutes.
+
+\section{AI assistance}\label{app:ai}
+The searches, certificates, proofs, figures and drafts were developed with the assistance of Claude (Anthropic), an AI
+system, under the author's direction. The author is responsible for the content.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

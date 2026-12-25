@@ -1,0 +1,101 @@
+\begin{thebibliography}{10}
+
+\bibitem{AngeliSontag2008}
+David Angeli and Eduardo~D. Sontag.
+\newblock Translation-invariant monotone systems, and a global convergence
+  result for enzymatic futile cycles.
+\newblock {\em Nonlinear Anal. Real World Appl.}, 9(1):128--140, 2008.
+
+\bibitem{BBH2022}
+Murad Banaji, Bal{\'a}zs Boros, and Josef Hofbauer.
+\newblock Adding species to chemical reaction networks: preserving rank
+  preserves nondegenerate behaviours.
+\newblock {\em Appl. Math. Comput.}, 426:127109, 2022.
+
+\bibitem{BBH2025}
+Murad Banaji, Bal{\'a}zs Boros, and Josef Hofbauer.
+\newblock The inheritance of local bifurcations in mass action networks.
+\newblock {\em J. Nonlinear Sci.}, 35(72), 2025.
+\newblock Preprint arXiv:2312.12897.
+
+\bibitem{repo16}
+Drew Carlson.
+\newblock Code, certificates, verifiers and {Lean} developments for the four
+  companion articles on inert decoys and multisite phosphorylation.
+\newblock \url{https://github.com/drew2apps/inert-decoys}, 2026.
+
+\bibitem{CarlsonDecoy}
+Drew Carlson.
+\newblock When does one slow decoy create a purely imaginary eigenvalue pair in
+  a bistable switch? {An} index theorem and regular switches, 2026.
+\newblock Companion paper, December 2026.
+
+\bibitem{CarlsonClass}
+Drew Carlson.
+\newblock Which inert decoys make the dual futile cycle oscillate? {A} {H}opf
+  classification for irreversible and reversible enzyme binding, 2026.
+\newblock Companion paper, December 2026.
+
+\bibitem{ConradiFeliuMincheva2020}
+Carsten Conradi, Elisenda Feliu, and Maya Mincheva.
+\newblock On the existence of {Hopf} bifurcations in the sequential and
+  distributive double phosphorylation cycle.
+\newblock {\em Math. Biosci. Eng.}, 17(1):494--513, 2020.
+
+\bibitem{ConradiMinchevaShiu2019}
+Carsten Conradi, Maya Mincheva, and Anne Shiu.
+\newblock Emergence of oscillations in a mixed-mechanism phosphorylation
+  system.
+\newblock {\em Bull. Math. Biol.}, 81(6):1829--1852, 2019.
+
+\bibitem{FeliuKaihnsa2024}
+Elisenda Feliu and Nidhi Kaihnsa.
+\newblock Network reduction and absence of {Hopf} bifurcations in dual
+  phosphorylation networks with three intermediates, 2024.
+
+\bibitem{KaihnsaTelek2024}
+Nidhi Kaihnsa and M{\'a}t{\'e}~L. Telek.
+\newblock Connectivity of parameter regions of multistationarity for multisite
+  phosphorylation networks.
+\newblock {\em Bull. Math. Biol.}, 86(12):144, 2024.
+\newblock Article 144, doi:10.1007/s11538-024-01368-z.
+
+\bibitem{Kuznetsov}
+Yuri~A. Kuznetsov.
+\newblock {\em Elements of Applied Bifurcation Theory}.
+\newblock Springer, 3 edition, 2004.
+
+\bibitem{Liu1994}
+Wei-Min Liu.
+\newblock Criterion of {Hopf} bifurcations without using eigenvalues.
+\newblock {\em J. Math. Anal. Appl.}, 182(1):250--256, 1994.
+
+\bibitem{Mislan2026}
+Michael Mislan.
+\newblock Attracting oscillations in sequential distributive multisite
+  phosphorylation.
+\newblock Preprint hexagon:2610.00313v1,
+  \url{https://hexagonmath.org/pdf/2610.00313v1}; computational archive,
+  \url{https://doi.org/10.5281/zenodo.23438810}, 2026.
+\newblock 17 October 2026, unrefereed.
+
+\bibitem{Rubinstein2016}
+Boris~Y. Rubinstein, Henry~H. Mattingly, Alexander~M. Berezhkovskii, and
+  Stanislav~Y. Shvartsman.
+\newblock Long-term dynamics of multisite phosphorylation.
+\newblock {\em Mol. Biol. Cell}, 27(14):2331--2340, 2016.
+
+\bibitem{SuwanmajoKrishnan2015}
+Thapanar Suwanmajo and J.~Krishnan.
+\newblock Mixed mechanisms of multi-site phosphorylation.
+\newblock {\em J. R. Soc. Interface}, 12(107):20141405, 2015.
+
+\bibitem{Vassena2026}
+Nicola Vassena.
+\newblock Sequential and distributive dual futile cycle: {Hopf} bifurcation can
+  occur under parameter-rich kinetics but cannot occur under mass action
+  kinetics.
+\newblock arXiv:2608.27081, 2026.
+\newblock v1 27 August 2026, v2 14 September 2026.
+
+\end{thebibliography}

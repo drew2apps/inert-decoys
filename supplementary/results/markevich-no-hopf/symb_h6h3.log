@@ -1,0 +1,12 @@
+charpoly done 0.0s [1, 10, 37, 73, 97, 97, 97, 73, 34]
+H1 terms 10 neg 0 deg 4 (0.0s)
+H2 terms 141 neg 0 deg 11 (0.0s)
+H3 terms 1273 neg 0 deg 20 (0.0s)
+H4 terms 7065 neg 0 deg 30 (0.2s)
+H5 terms 24154 neg 0 deg 40 (5.3s)
+H6 terms 63730 neg 0 deg 50 (70.3s)
+/bin/bash: line 2:  6653 Killed                  timeout 590 python3 -I symb.py sym:h_6 sym:h_3
+
+real	6m50.590s
+user	6m35.109s
+sys	0m11.588s

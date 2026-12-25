@@ -1,0 +1,41 @@
+MAPKK:best_kon RHP (1, 'ok') tot {'ERK': 4903, 'MEK': 127, 'MKP': 450} | fires: ['MAPKK', 'Mp_MAPKK', 'Mp_MKP3', 'M_MKP3'] | none: [] 0.2s
+MAPKK:shortest_period_with_kon_ge_1e4 RHP (1, 'ok') tot {'ERK': 4490, 'MEK': 478, 'MKP': 1911} | fires: ['MAPKK', 'Mp_MAPKK', 'Mp_MKP3', 'M_MKP3'] | none: [] 0.2s
+MKP3:best_kon RHP (1, 'ok') tot {'ERK': 3417, 'MEK': 292, 'MKP': 539} | fires: ['MAPKK', 'MKP3', 'Mp_MAPKK', 'Mp_MKP3', 'M_MKP3'] | none: [] 0.2s
+MKP3:shortest_period_with_kon_ge_1e4 RHP (1, 'ok') tot {'ERK': 1405, 'MEK': 232, 'MKP': 415} | fires: ['MAPKK', 'MKP3', 'Mp_MAPKK', 'Mp_MKP3', 'M_MKP3'] | none: [] 0.2s
+Mpp:best_kon RHP (1, 'ok') tot {'ERK': 3357, 'MEK': 1631, 'MKP': 2643} | fires: ['Mpp', 'MAPKK', 'MKP3', 'Mp_MAPKK', 'Mp_MKP3', 'M_MKP3'] | none: [] 0.2s
+M_MKP3:best_kon RHP (1, 'ok') tot {'ERK': 971, 'MEK': 138, 'MKP': 348} | fires: ['MAPKK', 'Mp_MAPKK', 'Mp_MKP3', 'M_MKP3'] | none: [] 0.2s
+M_MKP3:shortest_period_with_kon_ge_1e4 RHP (1, 'ok') tot {'ERK': 1315, 'MEK': 302, 'MKP': 672} | fires: ['MAPKK', 'Mp_MAPKK', 'Mp_MKP3', 'M_MKP3'] | none: [] 0.2s
+Mp_MAPKK:best_kon RHP (1, 'ok') tot {'ERK': 564, 'MEK': 60, 'MKP': 108} | fires: ['MAPKK', 'MKP3', 'Mp_MAPKK', 'Mp_MKP3', 'M_MKP3'] | none: [] 0.2s
+Mp_MAPKK:shortest_period_with_kon_ge_1e4 RHP (1, 'ok') tot {'ERK': 2187, 'MEK': 675, 'MKP': 1338} | fires: ['MAPKK', 'Mp_MAPKK', 'Mp_MKP3', 'M_MKP3'] | none: [] 0.2s
+Mp_MKP3:best_kon RHP (1, 'ok') tot {'ERK': 971, 'MEK': 138, 'MKP': 348} | fires: ['MAPKK', 'Mp_MAPKK', 'Mp_MKP3', 'M_MKP3'] | none: [] 0.1s
+Mp_MKP3:shortest_period_with_kon_ge_1e4 RHP (1, 'ok') tot {'ERK': 1430, 'MEK': 375, 'MKP': 857} | fires: ['Mpp', 'MAPKK', 'MKP3', 'Mp_MAPKK', 'Mp_MKP3', 'M_MKP3'] | none: [] 0.2s
+saddle663 RHP (1, 'ok') tot {'ERK': 4659, 'MEK': 858, 'MKP': 2679} | fires: ['MAPKK', 'Mp_MAPKK', 'Mp_MKP3', 'M_MKP3'] | none: [] 0.2s
+saddle308 RHP (1, 'ok') tot {'ERK': 697, 'MEK': 137, 'MKP': 282} | fires: ['MAPKK', 'MKP3', 'Mp_MAPKK', 'Mp_MKP3', 'M_MKP3'] | none: [] 0.2s
+saddle808 RHP (1, 'ok') tot {'ERK': 781, 'MEK': 73, 'MKP': 130} | fires: ['MAPKK', 'MKP3', 'Mp_MAPKK', 'Mp_MKP3', 'M_MKP3'] | none: [] 0.2s
+saddle98 RHP (1, 'ok') tot {'ERK': 4659, 'MEK': 327, 'MKP': 1823} | fires: ['Mpp', 'MAPKK', 'MKP3', 'Mp_MAPKK', 'Mp_MKP3', 'M_MKP3'] | none: [] 0.3s
+saddle148 RHP (1, 'ok') tot {'ERK': 203, 'MEK': 14, 'MKP': 23} | fires: ['Mpp', 'MAPKK', 'MKP3', 'Mp_MAPKK', 'Mp_MKP3', 'M_MKP3'] | none: [] 0.3s
+saddle1097 RHP (1, 'ok') tot {'ERK': 4318, 'MEK': 297, 'MKP': 698} | fires: ['MAPKK', 'Mp_MAPKK', 'Mp_MKP3', 'M_MKP3'] | none: [] 0.2s
+saddle192 RHP (1, 'ok') tot {'ERK': 2664, 'MEK': 117, 'MKP': 566} | fires: ['MAPKK', 'Mp_MAPKK', 'Mp_MKP3', 'M_MKP3'] | none: [] 0.2s
+saddle748 RHP (1, 'ok') tot {'ERK': 2661, 'MEK': 451, 'MKP': 1173} | fires: ['MAPKK', 'Mp_MAPKK', 'Mp_MKP3', 'M_MKP3'] | none: [] 0.2s
+saddle118 RHP (1, 'ok') tot {'ERK': 2785, 'MEK': 778, 'MKP': 1980} | fires: ['Mpp', 'MAPKK', 'MKP3', 'Mp_MAPKK', 'Mp_MKP3', 'M_MKP3'] | none: [] 0.2s
+saddle1039 RHP (1, 'ok') tot {'ERK': 1778, 'MEK': 123, 'MKP': 225} | fires: ['MAPKK', 'MKP3', 'Mp_MAPKK', 'Mp_MKP3', 'M_MKP3'] | none: [] 0.3s
+saddle439 RHP (1, 'ok') tot {'ERK': 879, 'MEK': 301, 'MKP': 504} | fires: ['Mpp', 'MAPKK', 'MKP3', 'Mp_MAPKK', 'Mp_MKP3', 'M_MKP3'] | none: [] 0.2s
+saddle76 RHP (1, 'ok') tot {'ERK': 1231, 'MEK': 99, 'MKP': 323} | fires: ['Mpp', 'MAPKK', 'MKP3', 'Mp_MAPKK', 'Mp_MKP3', 'M_MKP3'] | none: [] 0.3s
+saddle176 RHP (1, 'ok') tot {'ERK': 267, 'MEK': 47, 'MKP': 76} | fires: ['Mpp', 'MAPKK', 'MKP3', 'Mp_MAPKK', 'Mp_MKP3', 'M_MKP3'] | none: [] 0.3s
+saddle888 RHP (1, 'ok') tot {'ERK': 1601, 'MEK': 71, 'MKP': 162} | fires: ['MAPKK', 'Mp_MAPKK', 'Mp_MKP3', 'M_MKP3'] | none: [] 0.2s
+saddle856 RHP (1, 'ok') tot {'ERK': 3282, 'MEK': 12, 'MKP': 43} | fires: ['MAPKK', 'Mp_MAPKK', 'Mp_MKP3', 'M_MKP3'] | none: [] 0.3s
+saddle143 RHP (1, 'ok') tot {'ERK': 2116, 'MEK': 15, 'MKP': 72} | fires: ['MAPKK', 'Mp_MAPKK', 'Mp_MKP3', 'M_MKP3'] | none: [] 0.3s
+saddle492 RHP (1, 'ok') tot {'ERK': 1121, 'MEK': 35, 'MKP': 105} | fires: ['MAPKK', 'Mp_MAPKK', 'Mp_MKP3', 'M_MKP3'] | none: [] 0.2s
+saddle185 RHP (1, 'ok') tot {'ERK': 2503, 'MEK': 87, 'MKP': 422} | fires: ['MAPKK', 'Mp_MAPKK', 'Mp_MKP3', 'M_MKP3'] | none: [] 0.2s
+saddle1128 RHP (1, 'ok') tot {'ERK': 2788, 'MEK': 67, 'MKP': 123} | fires: ['MAPKK', 'MKP3', 'Mp_MAPKK', 'Mp_MKP3', 'M_MKP3'] | none: [] 0.3s
+saddle869 RHP (1, 'ok') tot {'ERK': 1068, 'MEK': 22, 'MKP': 43} | fires: ['MAPKK', 'MKP3', 'Mp_MAPKK', 'Mp_MKP3', 'M_MKP3'] | none: [] 0.3s
+saddle121 RHP (1, 'ok') tot {'ERK': 1443, 'MEK': 772, 'MKP': 1145} | fires: ['Mpp', 'MAPKK', 'MKP3', 'Mp_MAPKK', 'Mp_MKP3', 'M_MKP3'] | none: [] 0.2s
+saddle1158 RHP (1, 'ok') tot {'ERK': 4606, 'MEK': 66, 'MKP': 135} | fires: ['MAPKK', 'MKP3', 'Mp_MAPKK', 'Mp_MKP3', 'M_MKP3'] | none: [] 0.4s
+saddle253 RHP (1, 'ok') tot {'ERK': 197, 'MEK': 13, 'MKP': 20} | fires: ['Mpp', 'MAPKK', 'MKP3', 'Mp_MAPKK', 'Mp_MKP3', 'M_MKP3'] | none: [] 0.3s
+saddle457 RHP (1, 'ok') tot {'ERK': 4065, 'MEK': 987, 'MKP': 2719} | fires: ['MAPKK', 'Mp_MAPKK', 'Mp_MKP3', 'M_MKP3'] | none: [] 0.2s
+saddle126 RHP (1, 'ok') tot {'ERK': 1894, 'MEK': 1037, 'MKP': 1538} | fires: ['Mpp', 'MAPKK', 'MKP3', 'Mp_MAPKK', 'Mp_MKP3', 'M_MKP3'] | none: [] 0.2s
+saddle812 RHP (1, 'ok') tot {'ERK': 1326, 'MEK': 99, 'MKP': 219} | fires: ['MAPKK', 'Mp_MAPKK', 'Mp_MKP3', 'M_MKP3'] | none: [] 0.2s
+saddle101 RHP (1, 'ok') tot {'ERK': 1446, 'MEK': 321, 'MKP': 817} | fires: ['Mpp', 'MAPKK', 'MKP3', 'Mp_MAPKK', 'Mp_MKP3', 'M_MKP3'] | none: [] 0.2s
+saddle452 RHP (1, 'ok') tot {'ERK': 4288, 'MEK': 738, 'MKP': 2590} | fires: ['MAPKK', 'Mp_MAPKK', 'Mp_MKP3', 'M_MKP3'] | none: [] 0.2s
+saddle95 RHP (1, 'ok') tot {'ERK': 870, 'MEK': 238, 'MKP': 484} | fires: ['Mpp', 'MAPKK', 'MKP3', 'Mp_MAPKK', 'Mp_MKP3', 'M_MKP3'] | none: [] 0.2s
+saddle1140 RHP (1, 'ok') tot {'ERK': 3417, 'MEK': 292, 'MKP': 539} | fires: ['MAPKK', 'MKP3', 'Mp_MAPKK', 'Mp_MKP3', 'M_MKP3'] | none: [] 0.2s

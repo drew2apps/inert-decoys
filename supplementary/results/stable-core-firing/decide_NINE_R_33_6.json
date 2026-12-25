@@ -1,0 +1,114 @@
+{
+ "M stable r0>0": [
+  30,
+  0
+ ],
+ "Mp stable r0>0": [
+  30,
+  0
+ ],
+ "Mpp stable r0>0": [
+  22,
+  0
+ ],
+ "E stable r0>0": [
+  29,
+  0
+ ],
+ "F stable r0>0": [
+  29,
+  0
+ ],
+ "ME stable r0<=0": [
+  15,
+  0
+ ],
+ "MpE stable r0>0": [
+  30,
+  0
+ ],
+ "MppF stable r0<=0": [
+  24,
+  0
+ ],
+ "MpF stable r0>0": [
+  30,
+  0
+ ],
+ "Mpp stable r0<=0": [
+  8,
+  0
+ ],
+ "ME stable r0>0": [
+  15,
+  0
+ ],
+ "M saddle r0>0": [
+  2,
+  2
+ ],
+ "Mp saddle r0<=0": [
+  18,
+  0
+ ],
+ "Mpp saddle r0<=0": [
+  13,
+  0
+ ],
+ "E saddle r0<=0": [
+  13,
+  0
+ ],
+ "F saddle r0>0": [
+  14,
+  14
+ ],
+ "ME saddle r0<=0": [
+  20,
+  0
+ ],
+ "MpE saddle r0>0": [
+  20,
+  20
+ ],
+ "MppF saddle r0<=0": [
+  20,
+  0
+ ],
+ "MpF saddle r0>0": [
+  20,
+  20
+ ],
+ "M saddle r0<=0": [
+  18,
+  0
+ ],
+ "MppF stable r0>0": [
+  6,
+  0
+ ],
+ "E saddle r0>0": [
+  7,
+  7
+ ],
+ "F saddle r0<=0": [
+  6,
+  0
+ ],
+ "Mpp saddle r0>0": [
+  7,
+  7
+ ],
+ "Mp saddle r0>0": [
+  2,
+  2
+ ],
+ "F stable r0<=0": [
+  1,
+  0
+ ],
+ "E stable r0<=0": [
+  1,
+  0
+ ]
+}

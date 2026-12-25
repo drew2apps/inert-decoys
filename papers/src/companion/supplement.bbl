@@ -1,0 +1,26 @@
+\begin{thebibliography}{1}
+
+\bibitem{repo16}
+Drew Carlson.
+\newblock Code, certificates, verifiers and {Lean} developments for the four
+  companion articles on inert decoys and multisite phosphorylation.
+\newblock \url{https://github.com/drew2apps/inert-decoys}, 2026.
+
+\bibitem{CarlsonClass}
+Drew Carlson.
+\newblock Which inert decoys make the dual futile cycle oscillate? {A} {H}opf
+  classification for irreversible and reversible enzyme binding, 2026.
+\newblock Companion paper, December 2026.
+
+\bibitem{KrupaSzmolyan2001fold}
+Martin Krupa and Peter Szmolyan.
+\newblock Extending geometric singular perturbation theory to nonhyperbolic
+  points---fold and canard points in two dimensions.
+\newblock {\em SIAM J. Math. Anal.}, 33(2):286--314, 2001.
+
+\bibitem{KrupaSzmolyan2001}
+Martin Krupa and Peter Szmolyan.
+\newblock Relaxation oscillation and canard explosion.
+\newblock {\em J. Differential Equations}, 174(2):312--368, 2001.
+
+\end{thebibliography}

@@ -1,0 +1,56 @@
+{
+ "M": {
+  "Q2": 576,
+  "stableF": 0,
+  "b6neg": 0,
+  "d6pos": 0
+ },
+ "Mp": {
+  "Q2": 444,
+  "stableF": 0,
+  "b6neg": 0,
+  "d6pos": 0
+ },
+ "Mpp": {
+  "Q2": 627,
+  "stableF": 0,
+  "b6neg": 0,
+  "d6pos": 0
+ },
+ "E": {
+  "Q2": 1673,
+  "stableF": 0,
+  "b6neg": 0,
+  "d6pos": 0
+ },
+ "F": {
+  "Q2": 1724,
+  "stableF": 0,
+  "b6neg": 0,
+  "d6pos": 0
+ },
+ "ME": {
+  "Q2": 0,
+  "stableF": 0,
+  "b6neg": 0,
+  "d6pos": 0
+ },
+ "MpE": {
+  "Q2": 2404,
+  "stableF": 0,
+  "b6neg": 0,
+  "d6pos": 0
+ },
+ "MppF": {
+  "Q2": 0,
+  "stableF": 0,
+  "b6neg": 0,
+  "d6pos": 0
+ },
+ "MpF": {
+  "Q2": 2389,
+  "stableF": 1,
+  "b6neg": 0,
+  "d6pos": 0
+ }
+}

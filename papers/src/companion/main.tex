@@ -1,0 +1,1173 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array}
+\usepackage{graphicx}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem*{theoremA}{Theorem A}
+\newtheorem*{theoremB}{Theorem B}
+\newtheorem*{theoremC}{Theorem C}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\DFC}{\mathrm{DFC}}
+\newcommand{\DFCR}{\mathrm{DFC}_{\mathrm R}}
+\newcommand{\OSC}{\mathrm{OSC}}
+\newcommand{\OSCR}{\mathrm{OSC}_{\mathrm R}}
+\newcommand{\spc}[1]{\mathrm{#1}}
+\newcommand{\Mp}{\mathrm M_{\mathrm p}}
+\newcommand{\Mpp}{\mathrm M_{\mathrm{pp}}}
+\newcommand{\ME}{\mathrm{ME}}
+\newcommand{\MpE}{\mathrm{M_pE}}
+\newcommand{\MpF}{\mathrm{M_pF}}
+\newcommand{\MppF}{\mathrm{M_{pp}F}}
+\newcommand{\kon}{k_{\mathrm{on}}}
+\newcommand{\koff}{k_{\mathrm{off}}}
+\newcommand{\nR}{n_{\mathrm R}}
+
+\title{When does one slow decoy create a purely imaginary eigenvalue pair in a bistable switch?\\
+An index theorem and regular switches}
+\author{Drew Carlson\thanks{ORCID 0009-0002-2198-2181. Code, certificates and Lean proofs:
+\url{https://github.com/drew2apps/inert-decoys}.}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Add to a mass-action network an inert decoy: a conserved species $Z$ that binds one species $X$ and does nothing
+else. Say $X$ \emph{fires} if some decoy gives a purely imaginary eigenvalue pair. The characteristic polynomial with
+the decoy is an exact rank-one update of that of the core, whose second polynomial is the core with $X$ clamped; this
+gives a frequency-domain criterion with explicit binder parameters. We prove an index theorem: if $X$ lies in a
+conservation law and neither the core nor the core with $X$ clamped has an eigenvalue on the imaginary axis, then $X$
+fires, unless clamping $X$ leaves the number of unstable eigenvalues unchanged or raises it by one. In regular switches
+every conserved species whose clamping removes a saddle fires, through a double zero eigenvalue from which a Hopf curve
+emanates under standard nondegeneracy conditions; an exact counterexample shows that the clamping hypothesis is needed.
+Regularity, a count of folds, two inequalities on the decoy and a landing condition on the fast fibres give a locally
+unique, exponentially attracting relaxation cycle for slow binding. In the Markevich--Hoek--Kholodenko MAPK model, which has no Hopf bifurcation at its
+published rate constants, decoys on three species give purely imaginary pairs at every saddle, and the same
+determinants give a closed condition for where a binder moves the thresholds of the switch. The dual futile cycle is
+used as a worked example; its classification by target species is the subject of a companion paper.
+\end{abstract}
+
+\section{Introduction}
+
+A bistable switch that is slowly pushed back across its middle branch oscillates; this relaxation mechanism is
+classical. In chemistry it is the cross-shaped diagram method of Boissonade and De Kepper, who designed oscillators by
+adding a slow feedback species to a bistable reaction, with a codimension-two point where the Hopf and zero-eigenvalue
+lines meet \cite{BoissonadeDeKepper1980,EpsteinPojman1998}; in biology it is bistability plus slow negative feedback
+\cite{NovakTyson2008,Tsai2008}; for monotone systems it has a general theory \cite{GedeonSontag2007}. In biochemistry the push is
+often a sequestering partner: a slowly activated enzyme, a competing substrate, a scaffold or a decoy binding site.
+Numerical studies have found oscillation in this way around multisite phosphorylation switches
+\cite{SuwanmajoKrishnan2018,Marrone2023,Liu2011} and in the MAPK cascade \cite{Qiao2007}; Hell and Rendall proved
+Hopf bifurcations with periodic orbits in models of the MAPK cascade by geometric singular perturbation
+\cite{HellRendall2016osc}; and
+added decoy sites are known to tune genetic clocks \cite{JayanthiDelVecchio2012}.
+
+We ask the question exactly, for the smallest such addition. Take a mass-action network (the \emph{core}), a
+positive steady state of it, and a species $X$. Add a species $Z$ with its own conserved total and the single
+reversible reaction $X+Z\rightleftharpoons XZ$. The core steady state persists for every choice of the two binder
+parameters
+\[
+\alpha=\kon z,\qquad \beta=\kon x_X+\koff,
+\]
+and every $(\alpha,\beta)\in\mathbb R^2_{>0}$ is realised without changing the core. When does some decoy give a
+purely imaginary pair of eigenvalues, and when is that a Hopf bifurcation?
+
+\paragraph{Main results.} Let $p$ be the characteristic polynomial of the core at the steady state and $r$ that of
+the core with $X$ clamped, both reduced by the conservation laws, and let $\nR(q)$ count roots with positive real
+part.
+
+\begin{theoremA}[Index theorem; Theorem~\ref{thm:index}]
+Let $X$ lie in a conservation law. If $p$ and $r$ have no purely imaginary roots and
+$\nR(r)-\nR(p)\notin\{0,1\}$, then some decoy on $X$ gives a purely imaginary pair $\pm i\omega$, $\omega>0$, with
+explicit $(\alpha,\beta)$. In particular this holds at a steady state with exactly one eigenvalue in the open right
+half-plane and none on the imaginary axis, if the network with $X$ clamped is stable.
+\end{theoremA}
+
+\begin{theoremB}[Regular switches; Theorem~\ref{thm:regular}]
+In a regular network (Definition~\ref{def:regular}: for all rate constants no positive steady state has a nonzero
+purely imaginary eigenvalue and $p_0=0$ implies $p_1>0$, and for some rate constants some positive steady state is stable), at every saddle, a decoy on any conserved species $X$ whose
+clamping removes the saddle (that is, $r_0>0$) gives purely imaginary pairs, and these accumulate at a double zero
+eigenvalue. Regular networks include all sixteen binding variants of the dual futile cycle \cite[Cor.~2.4]{CarlsonClass},
+every rank-one switch, and
+the rank-two networks passing a linear test on the flux cone. An exact regular switch shows that the clamping
+hypothesis cannot be dropped (Proposition~\ref{prop:cex}).
+\end{theoremB}
+
+\begin{theoremC}[Relaxation cycles; Theorem~\ref{thm:genrelax}]
+Let the core be regular and let $X$ lie in a conservation law with $r_0>0$ at every positive steady state. If the
+curve of core steady states parametrised by the bound amount has exactly two simple folds, at positive bound amounts and
+with the usual S-shaped overlap, the decoy satisfies two explicit inequalities on its total and dissociation constant, and the fast fibres
+from the folds land on the opposite attracting arcs, then for all sufficiently slow binding the network with the decoy
+has a locally unique, exponentially attracting relaxation cycle.
+\end{theoremC}
+
+The tools are elementary: the extended characteristic polynomial is an exact rank-one update of $p$
+(Proposition~\ref{prop:rank1}), which gives a necessary and sufficient frequency-domain criterion with rational
+binder parameters (Proposition~\ref{prop:quadrant}); an argument-principle count then gives Theorem~A, and a fold
+identity (Proposition~\ref{prop:fold}) gives the low-frequency route of Theorem~B. A purely imaginary pair is not yet
+a Hopf bifurcation, and we keep the two apart throughout: near the double zero the pairs lie on a Hopf curve under
+standard nondegeneracy conditions (Proposition~\ref{prop:BTHopf}). Theorem~C reduces the hypotheses of the
+relaxation-oscillation theorem of Krupa and Szmolyan, in its form for several fast variables, to regularity, a count
+of folds, two inequalities on the decoy and the landing of the fast fibres.
+
+\paragraph{Is this a known criterion?} The quadrant criterion of Proposition~\ref{prop:quadrant} is the
+boundary-locus (D-decomposition) method of Neimark for the two-parameter family $(\lambda+\beta)p+\alpha r$
+\cite{Neimark1948,GryazinaPolyak2006}, and the winding count in Theorem~\ref{thm:index} is the Mikhailov argument
+principle \cite{Gantmacher}; neither is claimed as new, and Remark~\ref{rem:Ddec} states the dictionary. What this paper adds
+is what the two polynomials are: $r$ is the characteristic polynomial of the \emph{same network with $X$ clamped}
+(Proposition~\ref{prop:rank1}), so the criterion is computable from the core alone, its low-frequency limit is decided
+at a fold state of the core (Proposition~\ref{prop:fold}), and the resulting index condition can be checked
+species by species. The stoichiometric criteria of Blokhuis, Stadler and Vassena \cite{BlokhuisStadlerVassena2025},
+in which $r$ appears as a principal minor, assert that \emph{some} parameters of a network give oscillation under
+parameter-rich kinetics; Theorem~\ref{thm:index} fixes the core, its rate constants and its steady state and produces
+an explicit decoy at \emph{that} state. The two overlap when $p_0r_0>0$ and separate at the index-one saddle, which is
+the case their inertia-change argument cannot reach and the one that matters here
+(Section~\ref{sec:bsv}).
+
+\paragraph{The dual futile cycle.} The running example is the sequential distributive dual futile cycle. Its core has
+no Hopf bifurcation: for reversible enzyme binding this is a theorem of Vassena \cite{Vassena2026}, settling a
+question open for over a decade \cite{ConradiFeliuMincheva2020,FeliuKaihnsa2024}, and the companion paper
+\cite[Thm.~2.1]{CarlsonClass} gives a certificate that also covers the fifteen variants in which some binding steps
+are irreversible. Section~\ref{sec:dfc} works through the index theorem and the fold at one saddle. The classification for the
+dual futile cycle, which uses the theory developed here, is given in \cite{CarlsonClass}: for each target species,
+and for all rate constants, whether a decoy can give a purely imaginary pair at saddles and at stable core states,
+and where the oscillation can be constructed. It is complete for $\DFC$; for $\DFCR$ it is complete except for
+decoys on $\spc M$ and $\Mpp$ at stable states, which \cite[Thm.~4.10]{CarlsonClass} proves under four stated
+polynomial sign conditions that are not yet certified. The facts about the dual futile cycle that this paper uses (no Hopf bifurcation in the
+core, the fold lemma and the regularity of all sixteen binding variants, used in Theorem~B and
+Section~\ref{sec:dfc}) are
+proved there and not repeated here. Where periodic orbits are excluded altogether is studied in
+\cite{CarlsonNonosc}.
+
+\paragraph{Organisation.} Sections~\ref{sec:rank1}--\ref{sec:regular} prove the rank-one formula, the index theorem
+and the results on regular switches, and Section~\ref{sec:relax} the relaxation theorem. Section~\ref{sec:dfc} is the
+worked example. Section~\ref{sec:load} extends the criterion to partners other than an inert decoy and to cascades.
+Section~\ref{sec:models} applies it to published models: the Markevich--Hoek--Kholodenko MAPK model has no Hopf
+bifurcation at its published rate constants for any totals, yet at every saddle decoys on three of its species give
+purely imaginary pairs. Section~\ref{sec:biology} discusses what a decoy has to do, applies the criterion to the
+Markevich model with its own constants, gives a closed condition for the thresholds of a switch with a binder, and
+lists experiments that would test the predictions. Section~\ref{sec:repro} records what each computer-assisted
+statement rests on and Section~\ref{sec:related} relates the results to earlier work. The census of published
+switches, the certificate inventory and the longer proofs are in the supplement \cite{supplement}.
+
+\section{Setting}\label{sec:setting}
+
+A mass-action network has species concentrations $x\in\mathbb R^n_{>0}$, reactions $y_j\to y'_j$ with rate constants
+$k_j>0$, and $\dot x=Nv(x)$ with $v_j=k_jx^{y_j}$, where $N$ is the stoichiometric matrix. At a positive steady
+state write $h=1/x$ componentwise and use convex (flux) parameters: the fluxes $v$ lie in $\ker N\cap\mathbb
+R^m_{>0}$, every positive pair $(v,h)$ with $Nv=0$ is a steady state for the rate constants $k_j=v_j/x^{y_j}$, and the
+Jacobian is
+\[
+J=N\operatorname{diag}(v)\,Y^{\top}\operatorname{diag}(h),
+\]
+where $Y$ holds the reactant stoichiometries. Let $c$ be the number of independent conservation laws and $s=n-c$ the
+rank. Then $\det(\lambda-J)=\lambda^cp(\lambda)$ with $p(\lambda)=\lambda^s+a_1\lambda^{s-1}+\dots+a_s$ the
+\emph{reduced characteristic polynomial}; we write $p_0=a_s$ and $p_1=a_{s-1}$. Every coefficient of $p$ is affine in
+each $h_i$. Since $p_0$ is the product of the negated roots of $p$ (the eigenvalues on the stoichiometric class), $p_0>0$ at a stable state; we call a steady state a
+\emph{saddle} if $p_0<0$, so that an odd number of eigenvalues lie in the right half-plane (exactly one in the regular
+networks of Section~\ref{sec:regular}).
+
+\paragraph{The decoy.} Given $X$, add species $Z$ and $XZ$ and the reactions $X+Z\rightleftharpoons XZ$ with rate
+constants $\kon,\koff$. At a steady state $\kon x_Xz=\koff x_{XZ}$, and $\alpha=\kon z$, $\beta=\kon x_X+\koff$. The
+core rate constants and concentrations are unchanged; the total of every conservation law containing $X$ now
+includes $XZ$. Let $J^X$ be $J$ with the row and column of $X$ deleted and $r_X(\lambda)=\det(\lambda-J^X)$. If $X$
+lies in at least one conservation law, $r_X=\lambda^{c-1}r(\lambda)$ with $r$ monic of degree $s$, and we write
+$r_0,r_1$ for its two lowest coefficients and
+\[
+\Phi(\lambda)=\frac{p(\lambda)}{r(\lambda)},\qquad W=p_1r_0-p_0r_1 .
+\]
+Following the language of \cite{BlokhuisStadlerVassena2025}, $r$ is the polynomial of the network with $X$
+\emph{clamped}: by Proposition~\ref{prop:rank1} it is $p$ with $h_X$ set to $0$, i.e.\ $x_X$ held at an infinite
+reservoir.
+
+\paragraph{The dual futile cycle.} $\DFC$ has the substrate forms $\spc M,\Mp,\Mpp$, the kinase $E$, the
+phosphatase $F$ and the intermediates $\ME,\MpE,\MppF,\MpF$, with the eight reactions
+\begin{gather*}
+\spc M+E\to\ME\to\Mp+E,\qquad \Mp+E\to\MpE\to\Mpp+E,\\
+\Mpp+F\to\MppF\to\Mp+F,\qquad \Mp+F\to\MpF\to\spc M+F.
+\end{gather*}
+$\DFCR$ adds the four unbinding reactions; the remaining fourteen \emph{binding variants} keep some unbinding
+reactions and drop others. $\OSC$ and $\OSCR$ are the one-site cycles $\spc S_0+E\rightleftharpoons
+\spc S_0E\to\spc S_1+E$, $\spc S_1+F\rightleftharpoons\spc S_1F\to\spc S_0+F$ without and with unbinding. All have three
+conservation laws (substrate, kinase, phosphatase) and every species lies in one of them. The relabelling
+$\spc M\leftrightarrow\Mpp$, $E\leftrightarrow F$, $\ME\leftrightarrow\MppF$, $\MpE\leftrightarrow\MpF$ maps each
+variant onto itself, so every statement about one side holds for its mirror.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.6\textwidth]{figs/fig1_schematic.pdf}
+\caption{The dual futile cycle and an inert decoy. The substrate $\spc M$ is phosphorylated twice by the kinase $E$
+(through $\ME$ and $\MpE$) and dephosphorylated twice by the phosphatase $F$ (through $\MppF$ and $\MpF$). An inert
+decoy $Z$ binds one species $X$ reversibly and takes part in no other reaction; shown for $X=\MpE$. Solid blue: at
+every saddle, for all rate constants, a decoy on $\MpE$ or $\MpF$ gives a double zero and purely imaginary pairs at
+all small frequencies. Dashed orange: a decoy on $\ME$ or $\MppF$ never gives a purely imaginary pair at any positive
+steady state. Both statements hold in every binding variant (\cite[Cor.~3.1]{CarlsonClass}, and \cite[Thm.~4.4]{CarlsonClass}
+with the paragraph after its proof); the statements for the other species are in \cite[Thm.~A]{CarlsonClass}, for
+$\DFC$ and $\DFCR$.}
+\label{fig:schematic}
+\end{figure}
+
+\section{The decoy as a rank-one update}\label{sec:rank1}
+
+\begin{proposition}\label{prop:rank1}
+For any mass-action network, any positive steady state and any species $X$, the extended Jacobian has
+characteristic polynomial
+\[
+\chi_{\mathrm{ext}}(\lambda)=\lambda\Big[(\lambda+\beta)\det(\lambda-J)+\alpha\,\lambda\,r_X(\lambda)\Big].
+\]
+Moreover $\det(\lambda-J)=\lambda r_X(\lambda)-h_XD_X(\lambda)$ with $D_X$ independent of $h_X$, so
+$\lambda r_X=\det(\lambda-J)|_{h_X=0}$. Every $(\alpha,\beta)\in\mathbb R^2_{>0}$ is realised without changing the
+core: take any $\kon\in(0,\beta/x_X)$, $\koff=\beta-\kon x_X$ and $z=\alpha/\kon$.
+\end{proposition}
+
+\noindent The proof, a Schur complement and the matrix determinant lemma, is in \cite[\S S3]{supplement}.
+
+When $X$ lies in a conservation law, dividing by $\lambda^{c+1}$ leaves the reduced extended polynomial
+\[
+G_{\alpha,\beta}(\lambda)=(\lambda+\beta)\,p(\lambda)+\alpha\,r(\lambda),
+\]
+of degree $s+1$, whose roots are the eigenvalues of the extended system on its stoichiometric class.
+
+\begin{proposition}[Quadrant criterion]\label{prop:quadrant}
+Let $X$ lie in a conservation law, $\omega>0$ and $r(i\omega)\ne0$. Then $\pm i\omega$ are eigenvalues of the
+extended system for some $\alpha,\beta>0$ if and only if $\Phi(i\omega)$ lies in the open second quadrant, and then
+the binder parameters are unique:
+\[
+\beta=\omega\,\frac{-\operatorname{Re}\Phi(i\omega)}{\operatorname{Im}\Phi(i\omega)},\qquad
+\alpha=\operatorname{Im}\Phi(i\omega)\,\frac{\beta^2+\omega^2}{\omega}.
+\]
+\end{proposition}
+
+\begin{proof}
+$G_{\alpha,\beta}(i\omega)=0$ if and only if $\Phi(i\omega)=-\alpha/(i\omega+\beta)
+=(-\alpha\beta+i\alpha\omega)/(\beta^2+\omega^2)$, and $(\alpha,\beta)\mapsto-\alpha/(i\omega+\beta)$ maps
+$\mathbb R^2_{>0}$ bijectively onto the open second quadrant; inverting gives the formulas.
+\end{proof}
+
+For rational $\omega$ and rational core data the binder parameters are rational, so imaginary pairs of the extended
+system can be written down exactly. Deciding whether \emph{some} decoy on $X$ gives \emph{some} pair at a given core
+state reduces to real-root isolation for the real and imaginary parts of $p(i\omega)\overline{r(i\omega)}$ as
+polynomials in $\omega^2$. The criterion yields an eigenvalue pair; a Hopf bifurcation also needs the other
+eigenvalues off the axis, transversality and a nonzero first Lyapunov coefficient (Proposition~\ref{prop:BTHopf}).
+
+\begin{remark}[Decoys as complex clamping gains]\label{rem:Ddec}
+Put $p_t=r+t(p-r)$; for real $t>0$ this is the core polynomial with $h_X$ replaced by $th_X$, that is, the core at
+another positive steady state. With $t=1/(1-\Phi(i\omega))$, Proposition~\ref{prop:quadrant} says that some decoy gives
+$\pm i\omega$ if and only if $p_t(i\omega)=0$ for some $t$ in the open upper half-disc
+$H=\{|t-\tfrac12|<\tfrac12,\ \operatorname{Im}t>0\}$, and for each $\omega$ the map
+$(\alpha,\beta)\mapsto t=(i\omega+\beta)/(i\omega+\beta+\alpha)$ is a bijection of $\mathbb R^2_{>0}$ onto $H$. The
+curve $t(\omega)=r/(r-p)$ is the boundary of Neimark's D-decomposition of the family $p_t$ in the complex $t$-plane
+\cite{Neimark1948,GryazinaPolyak2006}; what the decoy adds is that it realises exactly the gains in $H$.
+\end{remark}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.46\textwidth]{figs/fig2_quadrant.pdf}\hfill
+\includegraphics[width=0.46\textwidth]{figs/fig3_binder_plane.pdf}
+\caption{Left: the quadrant criterion at the saddle of Example~\ref{ex:dfc}. The curve $\Phi(i\omega)$, $\omega>0$,
+for a decoy on $\MpE$ (solid) and on $\ME$ (dashed); some decoy gives $\pm i\omega$ exactly when $\Phi(i\omega)$ is in
+the shaded open second quadrant. Circles: $\omega\to0$ limits $p_0/r_0$; square: $\omega\to\infty$ limit $1$. The $\MpE$ curve enters the quadrant
+for $0<\omega<0.051$; the $\ME$ curve never does (nor at any other state \cite[Thm.~4.4]{CarlsonClass}).
+Right: the binder plane for the decoy on $\MpE$. Shading counts eigenvalues with positive real part: none (white),
+one real (grey), a complex pair (blue), two real (beige; its boundary with the blue region is where two roots meet,
+not a bifurcation). Dashed: the line $\alpha/\beta=-p_0/r_0=2$ on which an eigenvalue crosses zero. Blue curve: the
+purely imaginary pairs, from the closed formulas, for $0<\omega<0.051$. Dot: the double zero $(\alpha_0,\beta_0)=
+(2/37,1/37)$. All quantities dimensionless.}
+\label{fig:quadrant}
+\end{figure}
+
+\begin{proposition}[Fast binders cannot tip a Hopf-free core]\label{prop:fast}
+Let $X$ lie in a conservation law, and suppose that for all rate constants the core has no nonzero purely
+imaginary eigenvalue at any positive steady state. Fix a steady state and
+$\kappa>0$ with $p_0+\kappa r_0\ne0$. Then there is $\bar\beta$ such that for $\beta\ge\bar\beta$ and
+$\alpha=\kappa\beta$ the extended system has no purely imaginary eigenvalue. As $\beta\to\infty$,
+$G_{\kappa\beta,\beta}/\beta\to p+\kappa r=(1+\kappa)\,p|_{h_X\to h_X/(1+\kappa)}$, the core polynomial at
+another positive steady state.
+\end{proposition}
+
+The proof is in \cite[\S S3]{supplement}. A decoy in rapid equilibrium only rescales the free level of its target,
+so exchange must be slow for oscillation to appear; this matches numerical observations
+\cite{SuwanmajoKrishnan2018,KimForger2012}. The bound $\bar\beta$ depends on the state and tends to infinity as
+$\kappa\to-p_0/r_0$, where the double zero of Lemma~\ref{lem:dz} lies at finite $\beta$.
+
+\section{The index theorem}\label{sec:index}
+
+Say that $X$ \emph{fires} at a steady state if some $\alpha,\beta>0$ give a purely imaginary pair $\pm i\omega$,
+$\omega>0$.
+
+\begin{theorem}[Index theorem]\label{thm:index}
+Let $X$ lie in a conservation law, and suppose neither $p$ nor $r$ has a root on the imaginary axis. If
+$\nR(r)-\nR(p)\notin\{0,1\}$, then $X$ fires. Equivalently, if $X$ does not fire, then $\nR(r)=\nR(p)$ when
+$p_0r_0>0$ and $\nR(r)=\nR(p)+1$ when $p_0r_0<0$.
+\end{theorem}
+
+\begin{proof}
+By Proposition~\ref{prop:quadrant}, $X$ fires if and only if $\Phi(i\omega)$ enters the open second quadrant for some
+$\omega>0$ (points with $r(i\omega)=0$ are excluded by hypothesis). On $[0,\infty)$ the function $\omega\mapsto
+\Phi(i\omega)$ is continuous and never zero, $\Phi(0)=p_0/r_0$ is real and nonzero, and $\Phi(i\omega)\to1$ as
+$\omega\to\infty$ because $p$ and $r$ are monic of the same degree. For a real monic polynomial $q$ with $n_L$ roots
+in the open left and $n_R$ in the open right half-plane, the argument of $q(i\omega)$ increases by
+$\tfrac\pi2(n_L-n_R)$ as $\omega$ runs over $(0,\infty)$. Since $n_L+n_R=s$ for both $p$ and $r$, the argument of
+$\Phi$ changes by $\pi(\nR(r)-\nR(p))$.
+
+Suppose $\Phi(i\omega)$ avoids the open second quadrant. If $p_0/r_0<0$, a continuous argument starting at $\pi$
+cannot decrease below $\pi$ without entering the second quadrant from the negative real axis, so it stays in
+$[\pi,5\pi/2]$; it ends at an argument of $1$, hence at $2\pi$, a change of $\pi$. If $p_0/r_0>0$, starting at $0$
+the argument stays in $[-\pi,\pi/2]$ and ends at $0$, a change of $0$. Hence $\nR(r)-\nR(p)\in\{0,1\}$, with the value
+fixed by the sign of $p_0r_0$; the two formulations agree because $\operatorname{sign}p_0=(-1)^{\nR(p)}$ and
+$\operatorname{sign}r_0=(-1)^{\nR(r)}$.
+\end{proof}
+
+\begin{corollary}[Index-one saddle]\label{cor:saddle}
+Let $X$ lie in a conservation law. At a steady state with exactly one eigenvalue in the open right half-plane and
+none on the imaginary axis (on the stoichiometric class), if the network with $X$ clamped is stable, then a decoy on $X$ gives a purely imaginary pair, with the explicit parameters of
+Proposition~\ref{prop:quadrant}.
+\end{corollary}
+
+\begin{proof}
+Here $\nR(p)=1$ and $\nR(r)=0$, so $p_0r_0<0$ while $\nR(r)\ne\nR(p)+1$.
+\end{proof}
+
+The converse fails: a decoy can fire although the index condition does not force it, for example at stable core
+states of the dual futile cycle \cite[Prop.~3.3]{CarlsonClass}. On 174{,}745 (state, species) pairs from random conservative networks with one to
+three conservation laws, an exact test found no exception to Theorem~\ref{thm:index}; we report this only as a check
+of the implementation.
+
+\subsection{Relation to inertia and homotopy criteria}\label{sec:bsv}
+
+Blokhuis, Stadler and Vassena \cite{BlokhuisStadlerVassena2025} derive periodic orbits from changes of inertia: if
+some invertible principal submatrix $A[\kappa]$ of the Jacobian admits positive diagonal $D_1,D_2$ with
+$\operatorname{In}(A[\kappa]D_1)\ne\operatorname{In}(A[\kappa]D_2)$, then under a nondegeneracy condition the network
+admits periodic orbits for some parameters, by Fiedler's theorem \cite{Fiedler1985} along a path of steady states with
+invertible Jacobian. Their Theorem~2.4 holds for mass action with that condition checked separately
+\cite[Rem.~7.7]{BlokhuisStadlerVassena2025}, while their stoichiometric recipes assume parameter-rich kinetics, which
+mass action is not; they also observe that chemostatting can remove oscillation, the converse of our situation.
+In our setting the core, its rate constants and its steady state are fixed and only $(\alpha,\beta)$ varies, and the two
+approaches separate according to the sign of $p_0r_0$.
+
+When $p_0r_0>0$ the constant term $\beta p_0+\alpha r_0$ of $G_{\alpha,\beta}$ never vanishes, and $\nR(G)\to\nR(p)$
+as $\alpha\to0$ while $\nR(G)\to\nR(r)$ as $\alpha\to\infty$; if $\nR(r)\ne\nR(p)$ (by parity the gap is at least two)
+a path of invertible Jacobians joins states of different inertia and an inertia-change argument applies, with
+Theorem~\ref{thm:index} adding the explicit parameters. When $p_0r_0<0$ the determinant vanishes on the ray
+$\alpha/\beta=-p_0/r_0$, which cuts the quadrant into two sectors. At an index-one saddle of a regular network the
+limiting values of $\nR(G)$ (as $\alpha\to0$, as $\alpha\to\infty$, and as $\beta\to\infty$ with $\alpha/\beta$ fixed,
+by Proposition~\ref{prop:fast}) are all $1$ in the sector $\alpha/\beta<-p_0/r_0$ and all $0$ in the sector
+$\alpha/\beta>-p_0/r_0$ (inside a sector $\nR(G)$ itself can take other values, as in Figure~\ref{fig:quadrant},
+right), so a path inside one sector has equal inertia at its ends, a path between sectors crosses a singular Jacobian, and inside a sector
+$\nR(G)$ can change only by even numbers: an inertia-change argument is inconclusive, while Theorem~\ref{thm:index}
+still forces a pair, because what is constrained is the winding of $\Phi(i\omega)$ and not the inertia at the ends.
+At the saddle of Example~\ref{ex:dfc} with $X=\MpE$ this is explicit: $\nR(p)=1$, $\nR(r)=0$, the four limits above
+are $1,0,1,0$, and the decoy $(\alpha_0,\beta_0)=(2/37,1/37)$ gives a double zero from which a supercritical Hopf
+curve emanates \cite[Prop.~3.2]{CarlsonClass}.
+
+\section{Regular switches and the fold}\label{sec:regular}
+
+\subsection{The low-frequency route}
+
+\begin{lemma}[Double zero]\label{lem:dz}
+Let $X$ lie in a conservation law, $p_0r_0<0$ and $W>0$. Then $\alpha_0=p_0^2/W$, $\beta_0=-p_0r_0/W$ give a double
+zero eigenvalue (algebraic multiplicity at least two) of the extended system on its stoichiometric class, and for all sufficiently small $\omega>0$ there
+are binder parameters near $(\alpha_0,\beta_0)$ giving exactly $\pm i\omega$.
+\end{lemma}
+
+\begin{proof}
+The two lowest coefficients of $G$ are $c_0=\beta p_0+\alpha r_0$ and $c_1=p_0+\beta p_1+\alpha r_1$; both vanish
+exactly at $(\alpha_0,\beta_0)$. Also $\Phi(i\omega)=p_0/r_0+i\omega W/r_0^2+O(\omega^2)$, which lies in the open
+second quadrant for small $\omega>0$ because $p_0/r_0<0$ and $W>0$. Proposition~\ref{prop:quadrant} gives the pairs,
+and its formulas tend to $(\alpha_0,\beta_0)$ as $\omega\to0$.
+\end{proof}
+
+\begin{proposition}[Fold identity]\label{prop:fold}
+Let $X$ lie in a conservation law and $p_0r_0<0$. Put $s^*=r_0/(r_0-p_0)\in(0,1)$. Multiplying $x_X$ by $1/s^*$ and
+keeping all fluxes and all other concentrations gives a positive steady state of the same network, for other rate
+constants, whose reduced determinant vanishes. If $p_1^*$ denotes its next coefficient, then
+\[
+W=(r_0-p_0)\,p_1^* .
+\]
+Hence if every fold state of the core has $p_1^*>0$, every state with $p_0<0<r_0$ admits the double zero of
+Lemma~\ref{lem:dz}.
+\end{proposition}
+
+\begin{proof}
+The coefficients are affine in $h_X$ and $h_X=0$ gives $r$ (Proposition~\ref{prop:rank1}). Along $h_X\mapsto
+sh_X$ one has $p_0(s)=r_0+s(p_0-r_0)$ and $p_1(s)=r_1+s(p_1-r_1)$. Then $p_0(s^*)=0$ and
+$p_1(s^*)=(p_1r_0-p_0r_1)/(r_0-p_0)$.
+\end{proof}
+
+The sign condition has a direct reading. If $\varepsilon$ units of $X$ are injected (raising every conserved total
+that contains $X$), the free level changes along the branch of steady states with $dx_X/d\varepsilon=r_0/p_0$, by Cramer's rule. So
+$p_0r_0<0$ says that \emph{adding $X$ lowers free $X$}: the decoy then acts as a negative feedback on its own target.
+The sign of such a response of a steady state to a change of a total is a sign-sensitivity in the sense of
+\cite{ShinarAlonFeinberg2009,Feliu2019}; here it is read off from the two determinants $p_0$ and $r_0$.
+
+\begin{proposition}[Hopf curve from the double zero]\label{prop:BTHopf}
+Assume the hypotheses of Lemma~\ref{lem:dz} and, at $(\alpha_0,\beta_0)$:
+\begin{enumerate}
+\item[(H1)] the roots of $G_{\alpha_0,\beta_0}(\lambda)/\lambda^2$ have nonzero real part;
+\item[(H2)] the zero eigenvalue of the Jacobian on the stoichiometric class has geometric multiplicity one;
+\item[(H3)] the quadratic coefficients $a,b$ of the normal form at the double zero are nonzero. Here, with $A$ the
+Jacobian on the class, $B$ the symmetric bilinear form of the second derivative of the field, $A\varphi_0=0$,
+$A\varphi_1=\varphi_0$, $\psi_1A=0$, $\psi_0A=\psi_1$, $\psi_0\varphi_0=\psi_1\varphi_1=1$ and
+$\psi_1\varphi_0=\psi_0\varphi_1=0$,
+\[
+a=\tfrac12\,\psi_1B(\varphi_0,\varphi_0),\qquad b=\psi_0B(\varphi_0,\varphi_0)+\psi_1B(\varphi_0,\varphi_1).
+\]
+Rescaling the chain by $c\ne0$ multiplies both by $c$, and replacing $\varphi_1$ by $\varphi_1+d\varphi_0$ (and
+$\psi_0$ by $\psi_0-d\psi_1$) changes neither, so the sign of $ab$ is well defined.
+\end{enumerate}
+Then a curve of nondegenerate Hopf bifurcations of the extended system emanates from $(\alpha_0,\beta_0)$ in the
+binder plane; near $(\alpha_0,\beta_0)$ it is the curve of imaginary pairs $\pm i\omega$, $\omega\to0^+$, of
+Lemma~\ref{lem:dz}. The crossing is transversal along it, and the first Lyapunov coefficient has the sign of $ab$
+nearby. If all roots in (H1) have negative real part and $ab<0$, the bifurcating cycles are orbitally
+asymptotically stable.
+\end{proposition}
+
+\begin{proof}
+The steady state of the extended system persists for all $(\alpha,\beta)$ (Proposition~\ref{prop:rank1}). Near
+$(\alpha_0,\beta_0)$ write $G_{\alpha,\beta}=(\lambda^2-\sigma\lambda+\delta)Q(\lambda)$, with $Q(0)\ne0$ by (H1) and
+$\sigma,\delta$ the trace and determinant of the two-dimensional centre part. Then $c_0=\delta Q(0)$ and
+$c_1=-\sigma Q(0)+\delta Q'(0)$, so $\det\partial(c_0,c_1)/\partial(\sigma,\delta)=Q(0)^2\ne0$ at $\sigma=\delta=0$,
+while $\det\partial(c_0,c_1)/\partial(\alpha,\beta)=p_1r_0-p_0r_1=W\ne0$. Hence $(\alpha,\beta)\mapsto(\sigma,\delta)$ is
+a local diffeomorphism. Because the equilibrium persists, the line $\delta=0$ is a transcritical (not a
+saddle-node) line, so the generic Bogdanov--Takens theorem \cite[Thm~8.4]{Kuznetsov}, whose condition (BT.3) fails
+here, is replaced by a direct argument. By (H2) the double zero is a Jordan block, and by (H1) the other eigenvalues
+stay off the axis nearby. The Hopf set is $\{\sigma=0<\delta\}$, crossed transversally since $\partial\sigma\ne0$; on
+a parameter-dependent centre manifold, with $y_2:=\dot y_1$ as second coordinate, the system is $\dot y_1=y_2$,
+$\dot y_2=-\delta y_1+\sigma y_2+\hat ay_1^2+\hat by_1y_2+ey_2^2+k_1y_1^3+k_2y_1^2y_2+k_3y_1y_2^2+k_4y_2^3+O(|y|^4)$,
+with coefficients that are smooth in the parameters and $\hat a=a$, $\hat b=b$ at the double zero. At $\sigma=0$ put
+$\delta=\omega^2$, $y_1=\xi$, $y_2=-\omega\eta$; the formula \cite[(3.4.11)]{GuckenheimerHolmes} for the first
+Lyapunov coefficient $\ell$ of the resulting system $\dot\xi=-\omega\eta$, $\dot\eta=\omega\xi+\cdots$ gives
+\[
+16\,\ell=\frac{2\hat a\hat b}{\delta}+2\hat be+2k_2+6k_4\delta ,
+\]
+so $\ell$ has the sign of $ab$ for $\delta$ small, by (H3). On the Hopf curve
+$\pm i\sqrt\delta$ is an imaginary pair, and by uniqueness in Proposition~\ref{prop:quadrant} these are the pairs of
+Lemma~\ref{lem:dz}.
+\end{proof}
+
+Hypothesis (H1) can fail: there are exact double-zero points of $\DFC$ with a positive real root among the remaining
+ones. At fixed $(\alpha,\beta)$ the coefficients $a,b$ are affine in $\kon$: with $\eta$ the deviation of $x_{XZ}$ and
+$-\eta$ that of $z$, the decoy flux is $\alpha\xi_X-\beta\eta-\kon\xi_X\eta$, so $\kon$ enters neither $A$ nor the chain
+$\varphi_i,\psi_i$ but only $B$, affinely, and $a,b$ are linear in $B$. So (H3) and the criticality are
+properties of the realisation, not of $(\alpha,\beta)$ alone. Numerically the dependence is real: with
+$\kon=\beta/(2x_X)$, $ab<0$ at 4 and $ab>0$ at 17 of 21 random double-zero points of $\DFC$ and $\DFCR$, and at 5 of
+the 21 the sign of $ab$ changes inside the admissible interval $(0,\beta/x_X)$ of $\kon$, with the first Lyapunov
+coefficient on the nearby Hopf curve (computed with 50-digit arithmetic) changing sign with it.
+
+\subsection{Regular networks}
+
+\begin{definition}\label{def:regular}
+A mass-action network is \emph{regular} if (a) for all positive rate constants, no positive steady state has a nonzero
+purely imaginary eigenvalue, and $p_0=0$ implies $p_1>0$ at every positive steady state; and (b) for at least one choice
+of positive rate constants, some positive steady state is stable.
+\end{definition}
+
+\begin{lemma}\label{lem:index}
+In a regular network every positive steady state has $\nR(p)=1$ if $p_0<0$ and $\nR(p)=0$ if $p_0>0$.
+\end{lemma}
+
+\begin{proof}
+The set of convex parameters $(v,h)$ is connected, and $\nR(p)$ changes only where a root crosses the imaginary
+axis. By regularity a crossing can only happen through $0$, where $p_0=0$ and $p_1>0$, so $0$ is a simple root; near
+such a point exactly one root is near the axis, it is real, and it has the sign of $-p_0/p_1$. Hence the function
+$\nR(p)-[p_0<0]$ is locally constant on the parameter set, and therefore constant; it vanishes at the stable
+state of condition (b), which is one point of the parameter set.
+\end{proof}
+
+\begin{theorem}[Regular switches]\label{thm:regular}
+Suppose $p_0=0\Rightarrow p_1>0$ at every positive steady state, for all rate constants (this holds in
+particular if the network is regular). Then at every saddle every species $X$ in a conservation law with $r_0>0$ fires, through the double
+zero of Lemma~\ref{lem:dz}: $W>0$, and the low-frequency curve of imaginary pairs exists. If moreover the network is
+regular and $r$ has no nonzero imaginary root, the network with $X$ clamped is stable.
+\end{theorem}
+
+\begin{proof}
+At a saddle $p_0<0<r_0$, so the fold state of Proposition~\ref{prop:fold} exists and has $p_1^*>0$ by hypothesis;
+hence $W=(r_0-p_0)p_1^*>0$ and Lemma~\ref{lem:dz} gives the double zero and the pairs at all small $\omega$. For the
+last statement, scaling $h_X\mapsto sh_X$ gives positive steady states of the same network with reduced polynomial
+$r+s(p-r)$. For small $s>0$ its constant term is near $r_0>0$, so it has no unstable root by
+Lemma~\ref{lem:index}; letting $s\to0$, $\nR(r)=0$ since $r$ has no roots on the axis ($r_0\ne0$ and no nonzero
+imaginary roots).
+\end{proof}
+
+\subsection{Which networks are regular}
+
+Write $\Delta_k$ for the Hurwitz determinants of $p$, with $\Delta_0=1$.
+
+\begin{proposition}[A Hurwitz criterion]\label{prop:regH}
+Suppose that, for all positive rate constants and at every positive steady state, $\Delta_{s-1}>0$ and, if $s\ge3$,
+$\Delta_{s-2}>0$. If some positive steady state is stable, the network is regular.
+\end{proposition}
+
+\begin{proof}
+By Orlando's formula \cite[\S XV.7]{Gantmacher} $\Delta_{s-1}=(-1)^{s(s-1)/2}\prod_{i<j}(\lambda_i+\lambda_j)$ over the roots of $p$, so a
+nonzero imaginary pair forces $\Delta_{s-1}=0$; hence there is none. At a fold, $p=\lambda q$ with $q(0)=p_1$. For
+monic $q$ of degree $s-1$, expanding the Hurwitz matrix of $\lambda q$ along its last column gives
+$\Delta_{s-1}(\lambda q)=q(0)\Delta_{s-2}(q)$ and $\Delta_k(\lambda q)=\Delta_k(q)$ for $k\le s-2$. Hence
+$p_1\Delta_{s-2}(p)=\Delta_{s-1}(p)>0$, so $p_1>0$.
+\end{proof}
+
+For $s=1$ the hypotheses are empty, so every rank-one network with a stable positive steady state is regular. For
+$s=2$ they say $-\operatorname{tr}J>0$, which has a stoichiometric form: the diagonal entries are
+$J_{ii}=h_ic_i(v)$ with $c_i(v)=\sum_jN_{ij}y_{ji}v_j$, linear in $v$ and independent of $h$.
+
+\begin{corollary}[Rank two]\label{cor:rank2}
+Let the network have rank two. If $c_i(v)\le0$ for every $i$ on the flux cone $\{v>0:Nv=0\}$, with $\sum_ic_i(v)<0$
+there, and some positive steady state is stable, then the network is regular. This holds in particular when the
+network is non-autocatalytic ($N_{ij}y_{ji}\le0$ for all $i,j$): then each $c_i\le0$, and $\sum_ic_i(v)=0$ on the
+flux cone would force every $N_{ij}y_{ji}v_j=0$, hence $N=0$.
+\end{corollary}
+
+The condition is a finite linear test on the extreme rays of the flux cone. In rank two the picture is complete.
+
+\begin{corollary}[Rank-two dichotomy]\label{prop:rank2}
+Let the network have rank two with $J_{ii}<0$ at every positive steady state, and let $X$ lie in a conservation law.
+At a saddle, a decoy on $X$ fires if and only if $r_0>0$, and then the double zero of Lemma~\ref{lem:dz} exists.
+\end{corollary}
+
+\noindent Indeed $p_1=-\operatorname{tr}J>0$ and $r_1=-\sum_{i\ne X}J_{ii}>0$, so this is the case $s=2$ of
+Proposition~\ref{prop:smallrank}(ii) below.
+
+\begin{example}[Regular networks]\label{ex:regular}
+(i) All sixteen binding variants of the dual futile cycle \cite[Cor.~2.4]{CarlsonClass} (Section~\ref{sec:dfc}). (ii) Every rank-one network with a
+stable positive steady state, for instance $A+2X\to3X$, $X\to A$, $A\to X$, which for suitable rate constants has
+three positive steady states. (iii) The non-autocatalytic rank-two switch
+\[
+X_1+X_2\to2X_3,\quad 2X_1\to X_1+X_2,\quad 2X_2\to2X_3,\quad X_3\to X_1,\quad 2X_3\to X_2+X_3,
+\]
+which conserves $x_1+x_2+x_3$; with rate constants $(\tfrac{163}{3509},\tfrac{51}{77198},\tfrac1{29},\tfrac{39}{77},
+\tfrac{18}{49})$ in the order listed, the class of total $79/6$ has three positive steady states (stable, the saddle
+$(11,1,\tfrac76)$, stable) and no boundary steady state other than the origin, and at its saddle $r_0>0$ for $X_2,X_3$ and $r_0<0$ for
+$X_1$, so by Corollary~\ref{prop:rank2} decoys on $X_2,X_3$ fire and one on $X_1$ does not, with exact witnesses
+\cite{repo16}.
+\end{example}
+
+The sequential distributive three-site cycle and the Markevich--Hoek--Kholodenko model are not regular: both have
+Hopf bifurcations for some rate constants (Section~\ref{sec:models}).
+
+\begin{proposition}[A regular switch that no decoy tips]\label{prop:cex}
+The network $2S_0\to S_0+S_2$, $2S_1\to S_0+S_1$, $S_0+S_1\to2S_0$, $S_0+S_1\to2S_1$, $S_2\to S_1$,
+$S_1+S_2\to2S_0$ with rate constants $(\tfrac{203}{45056},\tfrac{2877}{4180},\tfrac{3}{55},\tfrac{17}{38},
+\tfrac{7}{128},\tfrac{126}{11})$ conserves $S_0+S_1+S_2$, has no boundary steady state other than the origin, and in
+the class of total $8+\tfrac1{12}+\tfrac27$ has three positive steady states (stable, saddle, stable). It is regular.
+At the saddle no inert decoy on any species gives a purely imaginary pair, at any frequency.
+\end{proposition}
+
+\begin{proof}
+On steady-state fluxes, eliminating $v_1=v_5+v_6$ and $v_3=v_4+v_5-v_2-v_6$, the diagonal coefficients are
+$c_{S_0}=-v_2-v_5-3v_6$, $c_{S_1}=-v_2-v_5$, $c_{S_2}=-v_5-v_6$, all negative, so the network is regular by
+Corollary~\ref{cor:rank2} (a stable state exists). At the saddle $r_0<0$ for each species (exact rational values in
+the repository \cite{repo16}), so Corollary~\ref{prop:rank2} shows that no decoy fires. The steady-state count
+comes from a lexicographic Gr\"obner basis.
+\end{proof}
+
+So ``every bistable switch with a conservation law can be tipped by one slow decoy'' is false, and the obstruction is
+not regularity: what fails is the existence of a species whose clamping removes the saddle, which in rank two is also
+necessary (Corollary~\ref{prop:rank2}).
+
+\subsection{Saddles with $r_0<0$, small rank, and the slit}\label{sec:smallrank}
+
+Clamping that does not remove the saddle leaves an unstable real direction that no decoy can repair.
+
+\begin{proposition}[Saddles with $r_0<0$]\label{prop:rneg}
+Let $X$ lie in a conservation law and let the core state have $p_0<0$ and $r_0<0$. Then for all $\alpha,\beta>0$
+the extended system has a positive real eigenvalue. In particular no decoy on $X$ produces a Hopf bifurcation with
+all other eigenvalues stable at such a state.
+\end{proposition}
+
+\begin{proof}
+$G_{\alpha,\beta}$ is monic and $G_{\alpha,\beta}(0)=\beta p_0+\alpha r_0<0$.
+\end{proof}
+
+Purely imaginary pairs can still occur at such saddles, together with the positive real root: in $\DFC$ an exact
+rational saddle with $p_0<0$ and $r_0<0$ for $X=E$ has a decoy giving $\pm i\omega$ at
+$\omega^2=21829414119703/31836760405251$, and the 50-digit spectrum of the 11-species extended system contains
+$\pm0.82805\,i$ and $+0.33341$ \cite{repo16}. So ``at a regular saddle, $X$ fires if and only if $r_0>0$'' is
+false in general, although no decoy-induced Hopf bifurcation with an otherwise stable spectrum occurs when $r_0<0$.
+
+\begin{lemma}[The slit]\label{lem:slit}
+Suppose that none of the states obtained by $h_X\mapsto th_X$, $t>0$, has a nonzero purely imaginary eigenvalue
+(true at every state of a regular network), that $r$ has no nonzero imaginary root and that $p_0r_0\ne0$. Then
+$\Phi(i\omega)\notin(-\infty,1)$ for every $\omega>0$. Consequently $\nR(r)-\nR(p)\in\{-1,0,1\}$, and every entry of $\Phi(i\omega)$ into the open second quadrant at a
+frequency $\omega>0$ is through the positive imaginary axis (the low-frequency route enters from the negative real
+axis as $\omega\to0^+$); if moreover $W\ne0$, the
+firing forced by Theorem~\ref{thm:index} is exactly the low-frequency route of Lemma~\ref{lem:dz}.
+\end{lemma}
+
+\noindent The proof is a continuity argument on the argument of $\Phi(i\omega)$ \cite[\S S3]{supplement}.
+
+In small rank the converse of Theorem~\ref{thm:index} can be decided completely.
+
+\begin{proposition}[Rank one and rank two]\label{prop:smallrank}
+Let $X$ lie in a conservation law. (i) If $s=1$, $X$ fires if and only if $p_0<0<r_0$. (ii) If $s=2$, put
+$u=\omega^2$, $Q(u)=u^2-(p_0+r_0-p_1r_1)u+p_0r_0$ and $L(u)=W+(r_1-p_1)u$; then $X$ fires if and only if $L>0$
+somewhere on $\{u>0:Q(u)<0\}$. In particular, at a saddle with $p_1>0$ and $r_1\ge0$, $X$ fires if and only if
+$r_0>0$.
+\end{proposition}
+
+\noindent Both parts follow by computing $\operatorname{Re}(p\bar r)$ and $\operatorname{Im}(p\bar r)$ at
+$\lambda=i\omega$; the details are in \cite[\S S3]{supplement}.
+
+Part (ii) contains Corollary~\ref{prop:rank2}, whose hypothesis $J_{ii}<0$ gives $p_1,r_1>0$. In rank three the
+same dichotomy holds under hypotheses on the clamping ray.
+
+\begin{proposition}[Rank three]\label{prop:rank3}
+Let $s=3$, let $X$ lie in a conservation law, and let the core state be a saddle. Suppose that along the ray
+$h_X\mapsto th_X$, $t>0$, the reduced polynomial $\lambda^3+A(t)\lambda^2+B(t)\lambda+C(t)$ has $A(t)>0$ and
+$A(t)B(t)-C(t)>0$ (this holds under the hypotheses of Proposition~\ref{prop:regH}, since every point of the ray is a
+positive steady state). Then: (i) if $r_0>0$, $X$ fires through the double zero of Lemma~\ref{lem:dz}; (ii) if
+$r_0\le0$ and either $J_{XX}<0$ or $p_1\ge r_1$, $X$ does not fire at any frequency; (iii) if no reaction is
+autocatalytic in $X$ (that is, no reaction $j$ has $N_{Xj}\,y_{jX}>0$), then $J_{XX}<0$ or $p=r$, so $X$ fires if and
+only if $r_0>0$.
+\end{proposition}
+
+The proof, by a Hurwitz computation on the extended quartic, is in \cite[\S S3]{supplement}. Neither hypothesis of
+(ii) can be dropped: an exact eight-reaction network in which $X$ is produced only autocatalytically has $J_{XX}=0$,
+$r_0<0$, the ray hypotheses at the state, and a decoy giving $\pm i\omega$ with $\omega^2=1/2000$; and an exact pair
+of cubics with no imaginary root along the ray, and with $p_0=0$ implying $p_1>0$ there, but with $AB-C<0$, fires
+with $r_0<0$
+\cite{repo16}. For $s=4$ the ray hypotheses no longer suffice: the quartics
+$p=\lambda^4+5.424\lambda^3+2.775\lambda^2+0.348\lambda-2.037$ and $r=\lambda^4+0.526\lambda^3+2.719\lambda^2+1.41\lambda-0.156$
+(exact decimals) have $a_1,\Delta_2,\Delta_3>0$ along the ray $r+t(p-r)$, $t\ge0$, and $\nR(p)=\nR(r)=1$, and
+$\Phi(i\omega)$ lies in the open second quadrant at $\omega^2\approx2.1208$ (exact sign check at a rational point),
+so this pair fires with $r_0<0$. These last two are examples at the level of
+polynomials; we do not claim that a network realises them. Whether the rank-three dichotomy holds whenever
+Proposition~\ref{prop:regH} applies, without assumptions on $J_{XX}$, is open.
+
+\section{Relaxation cycles from regularity}\label{sec:relax}
+
+Multiply $\kon$ and $\koff$ by $\varepsilon>0$ with $Z_{\mathrm{tot}}$ fixed, writing
+$(\kon,\koff)=\varepsilon(\kon^0,\koff^0)$ and $K_d=\koff^0/\kon^0$; the steady state is unchanged and
+$(\alpha,\beta)\mapsto\varepsilon(\alpha,\beta)$. The bound amount $u=x_{XZ}$ is then the only slow variable: in
+the core coordinates $y$ and $u$ the system reads
+\[
+y'=f(y,u)-\varepsilon w(y,u)\,e_X,\qquad u'=\varepsilon w(y,u),\qquad w=\kon^0x_X(Z_{\mathrm{tot}}-u)-\koff^0u,
+\]
+where $f(\cdot,u)$ is the core with its conserved totals lowered by $u$ times the conservation coefficients of $X$.
+The layer problem is the core on a stoichiometric class of dimension $s$, the critical manifold $\mathcal S$ is the
+curve of core steady states parametrised by $u$, and in slow time $\tau=\varepsilon t$ the reduced flow is
+$du/d\tau=g(u)=w(h(u),u)$.
+
+\begin{proposition}[standard; Krupa--Szmolyan, Wechselberger]\label{prop:relax}
+Suppose: (S1) a compact piece of $\mathcal S$ consists of two normally attracting arcs and an unstable arc joined at
+two fold points; (S2) each fold is a regular jump point (a simple zero eigenvalue with left and right null vectors
+$\psi,v$, the other $s-1$ eigenvalues in the open left half-plane, $\psi\cdot D_y^2f(v,v)\ne0$, $\psi\cdot f_u\ne0$,
+and the reduced flow nonzero at the fold and pointing towards it along the attracting arc); (S3) the reduced flow has
+no zero on the parts of the attracting arcs traversed; (S4) the branch of the one-dimensional centre manifold of the
+layer problem at each fold that leaves the attracting arc converges to a hyperbolic stable equilibrium on the other
+attracting arc. Then there is $\varepsilon_0>0$ such that
+for $0<\varepsilon<\varepsilon_0$ the system has a locally unique periodic orbit near the singular cycle, it is
+exponentially attracting, and $\varepsilon\cdot\mathrm{period}\to T_0$, the slow time spent on the two attracting arcs.
+\end{proposition}
+
+\noindent For one fast variable this is the relaxation-oscillation theorem of Krupa and Szmolyan
+\cite{KrupaSzmolyan2001,KrupaSzmolyan2001fold}. For $s>1$ fast variables, near each fold the layer problem has one simple
+zero eigenvalue with the remaining $s-1$ nontrivial eigenvalues in the open left half-plane, so the centre-manifold
+reduction of \cite[Thm.~4.1]{Wechselberger2020} makes the dynamics near the fold that of a planar slow--fast system
+with a regular jump point, and the passage is \cite[Thm.~4.2]{Wechselberger2020} (equivalently
+\cite[Thm.~2.1]{KrupaSzmolyan2001fold}); away from the folds the outer arcs are normally hyperbolic and attracting
+(Fenichel), and the fast fibres are transversal connections. Composing these maps as in \cite{KrupaSzmolyan2001}
+gives the statement; \cite[Prop.~5.1]{Wechselberger2020} is the same conclusion for a one-dimensional layer problem. We do not claim the proposition as new;
+\cite[\S S4]{supplement} records the steps for the reader's convenience. See also
+\cite{MishchenkoRozov1980,Mishchenko1994}. Regularity supplies part of (S1)--(S2): by Lemma~\ref{lem:index} the branch
+states with $p_0>0$ are attracting and those with $p_0<0$ have one unstable eigenvalue, and $p_1>0$ at folds. In fact
+all of (S1)--(S3) follow from regularity together with a count of folds and two explicit inequalities on the decoy.
+
+\begin{lemma}[The critical set as a curve]\label{lem:critcurve}
+Let $X$ lie in a conservation law and let $r_0\ne0$ at a point of $\mathcal S$. Then near that point $\mathcal S$ is a
+smooth curve on which $\xi=x_X$ is a regular coordinate, $[\,D_yf\ \ f_u\,]$ has rank $s$, and
+\[
+\frac{du}{d\xi}=-\frac{p_0}{r_0},\qquad\text{equivalently}\qquad \frac{dx_X}{du}=-\frac{r_0}{p_0} .
+\]
+If moreover $r_0>0$ along $\mathcal S$, a point of $\mathcal S$ is a fold of $u$ exactly where $p_0=0$; at a simple
+zero of $p_0$ in $\xi$ the fold is quadratic and $\psi\cdot f_u\ne0$, $\psi\cdot D_y^2f(v,v)\ne0$.
+\end{lemma}
+
+\begin{proof}
+Let $A=\binom{N_sJ_v}{L}$ with $N_s$ any $s$ independent rows of $N$ and $L$ the conservation matrix, and let $B$ be
+$A$ bordered by the column $(0;c)$, $c=Le_X$, and the row $e_X^\top$. Differentiating $N_sv(x)=0$ and $Lx=T-uc$ gives
+$A\,dx/du=-(0;c)$. By Cauchy--Binet, $\det A=\kappa\,p_0$ and $\det A|_{h_X=0}=\kappa\,r_0$ with the same
+$\kappa\ne0$ (the identity behind the determinant criteria for multistationarity), and column $X$ of $A$ with
+$(0;c)$ substituted is exactly $A|_{h_X=0}$, so Cramer's rule gives $dx_X/du=-r_0/p_0$ and $\det B=-\kappa r_0\ne0$.
+The implicit function theorem applied to $(x,u)\mapsto(N_sv(x),Lx-T+uc,x_X)$, whose Jacobian is $B$, makes $\xi$ a
+regular coordinate, and Cramer's rule on the $u$-column of $B$ gives $du/d\xi=\det A/\det B=-p_0/r_0$, valid also
+where $p_0=0$. If $\psi[D_yf,f_u]=0$ then $(\psi M,-\eta,0)B=0$ for suitable $\eta$, contradicting $\det B\ne0$; hence
+the rank is $s$ and $\psi\cdot f_u\ne0$. Differentiating $f(y(\xi),u(\xi))=0$ twice at a fold, where $u'=0$ and
+$y'=\mu v$ with $\mu\ne0$, gives $\mu^2\,\psi\cdot D^2_yf(v,v)+\psi\cdot f_u\,u''=0$, so the second fold coefficient is
+nonzero exactly when $u''\ne0$, that is when the zero of $p_0$ is simple.
+\end{proof}
+
+\begin{theorem}[Relaxation cycles from regularity]\label{thm:genrelax}
+Let $X$ lie in a conservation law and assume:
+\begin{enumerate}
+\item[(G1)] $r_0>0$ at every positive steady state of the core, and (G2) the core is regular;
+\item[(G3)] $\mathcal S$ is connected, hence a graph over $\xi\in(\xi_-,\xi_+)$, and $p_0$ has exactly two zeros
+$\xi_1<\xi_2$ on it, both simple, with $p_0>0$ outside $[\xi_1,\xi_2]$;
+\item[(G4)] with $u_1=u(\xi_1)<u_2=u(\xi_2)$, the arc $\xi<\xi_1$ attains $u_2$ and the arc $\xi>\xi_2$ attains $u_1$;
+\item[(G5)] $u_1>0$, $Z_{\mathrm{tot}}>u_2$ and
+$\ \xi_1\dfrac{Z_{\mathrm{tot}}-u_1}{u_1}<K_d<\xi_2\dfrac{Z_{\mathrm{tot}}-u_2}{u_2}$;
+\item[(G6)] in the layer problem at $u=u_1$ (resp.\ $u_2$) the branch of the centre manifold leaving the fold point
+converges to the steady state of the other attracting arc at the same $u$.
+\end{enumerate}
+Then (S1)--(S4) hold, so the conclusion of Proposition~\ref{prop:relax} does: for all sufficiently small
+$\varepsilon$ there is a locally unique, exponentially attracting periodic orbit near the singular cycle, and
+$\varepsilon\cdot\mathrm{period}\to T_0$. Every equilibrium of the full system lies on the middle arc.
+\end{theorem}
+
+\begin{proof}
+(S1): by Lemma~\ref{lem:index} applied along the connected curve $\mathcal S$, $\nR(p)=[p_0<0]$ on $\mathcal S$, so
+the arcs with $p_0>0$ are normally attracting and the middle arc has one unstable eigenvalue; by (G3) and
+Lemma~\ref{lem:critcurve}, $u$ decreases on the outer arcs and increases on the middle one, so $\xi_1,\xi_2$ are a
+local minimum and a local maximum of $u$, and by (G4) the piece $\{u\in[u_1,u_2]\}$ is two attracting arcs and an
+unstable arc joined at two folds. (S2): at a fold $p_0=0<p_1$, so $0$ is a simple eigenvalue, the remaining $s-1$
+eigenvalues are limits from the attracting side and none is on the axis by regularity, and the fold coefficients are
+nonzero by Lemma~\ref{lem:critcurve}. (S2), slow part, and (S3): on $\mathcal S$ write
+$g=\kon^0\big(\xi(Z_{\mathrm{tot}}-u)-K_du\big)$. On the left arc $u'<0$, so where $u<Z_{\mathrm{tot}}$ the derivative
+of $\xi(Z_{\mathrm{tot}}-u)-K_du$ in $\xi$ is $(Z_{\mathrm{tot}}-u)-(\xi+K_d)u'>0$ and the value at $\xi_1$ is negative
+by the first inequality of (G5), while where $u\ge Z_{\mathrm{tot}}$ the value is at most $-K_du<0$; on the right arc
+$u<u_2<Z_{\mathrm{tot}}$ and the same computation with the second inequality gives a positive value. So $g<0$ on the
+whole left arc and $g>0$ on the whole right arc: the reduced flow points towards each fold, is nonzero there, and has
+no zero on the arcs traversed. (S4) is (G6): the steady state reached there lies on an outer arc, where
+$p_0>0$, so by Lemma~\ref{lem:index} it is a hyperbolic sink. Every equilibrium of the full system has $g=0$ on
+$\mathcal S$, hence lies on the middle arc.
+\end{proof}
+
+\noindent The condition $u_1>0$ says that both folds occur at positive amounts of bound decoy; the parametrisation of
+$\mathcal S$ by $u$ is algebraic and can continue to $u\le0$, where it has no chemical meaning. The attraction is local:
+the theorem says nothing about orbits far from the singular cycle. One or three equilibria occur on the middle arc,
+depending on the decoy. Hypotheses (G1)--(G4) and (G6)
+concern the core and the layer problem only, which depend on $u$ but not on $(Z_{\mathrm{tot}},K_d)$; once they are
+verified for one core and one target, the conclusion holds for every decoy in the open wedge of $(Z_{\mathrm{tot}},K_d)$
+cut out by (G5), with an $\varepsilon_0$ that depends on the decoy and is not uniform near the boundary of the wedge,
+where $g$ at a fold tends to $0$. We could not derive (G6) from regularity; for the dual futile cycle the layer problem at
+the example of Section~\ref{sec:dfc} is not orthant-monotone in any of the $39$ coordinate systems obtained by
+eliminating one species per conservation law \cite[Sec.~3.2]{CarlsonClass}, so the monotone-systems route to (G6) is
+unavailable there. For the dual futile cycle,
+(G1)--(G6) are verified with computer assistance at explicit rate constants, for decoys on $\MpE$ and $\MpF$, in
+\cite[Thm.~3.5 and Ex.~3.6]{CarlsonClass}, with a second proof of (G6) from layer Lyapunov certificates in
+\cite[Prop.~4.4]{CarlsonNonosc}, and at one explicit binding rate the periodic orbit itself is enclosed
+\cite[Thm.~3.7]{CarlsonClass}. A slow decoy at a regular switch is thus an instance of slow negative feedback on a
+bistable system \cite{GedeonSontag2007,Gedeon2010}; numerically, oscillations from competitive inhibition of multisite
+phosphorylation were reported in \cite{ChickarmaneKholodenkoSauro2007}.
+
+\section{A worked example: the dual futile cycle}\label{sec:dfc}
+
+We illustrate Sections~\ref{sec:rank1}--\ref{sec:regular} on $\DFC$. Three facts about the decoy-free cycle, proved in
+\cite{CarlsonClass} for all sixteen binding variants, are used: no positive steady state has a nonzero purely
+imaginary eigenvalue (\cite{Vassena2026} for $\DFCR$; \cite[Thm.~2.1]{CarlsonClass}); at every positive steady state
+$a_6=0$ implies $a_5>0$ \cite[Lemma~2.2]{CarlsonClass}; and some positive steady state is stable. So every binding
+variant is regular in the sense of Definition~\ref{def:regular} \cite[Cor.~2.4]{CarlsonClass}, and by
+Lemma~\ref{lem:index} every saddle has exactly one unstable eigenvalue.
+
+\begin{example}\label{ex:dfc}
+We use the saddle of $\DFC$ of \cite[Ex.~2.5]{CarlsonClass}, where the state, the rate constants and a realisation of
+the decoy are given. There $p_0=-19$, and for $X=\MpE$, $r_0=19/2$ and $W=13357/2$, so Lemma~\ref{lem:dz} gives
+$(\alpha_0,\beta_0)=(2/37,1/37)$ \cite[Ex.~2.5]{CarlsonClass}. Figure~\ref{fig:quadrant} uses this example.
+\end{example}
+
+\paragraph{The index theorem at the example.} For $X=\MpE$ we have $\nR(p)=1$, and the clamped polynomial $r$ is
+Hurwitz-stable, so $\nR(r)=0$, $p_0r_0<0$ and $\nR(r)\ne\nR(p)+1$: by Corollary~\ref{cor:saddle} a decoy on $\MpE$
+fires, with the binder parameters of Proposition~\ref{prop:quadrant}. The curve $\Phi(i\omega)$ enters the open
+second quadrant for $0<\omega<0.051$ (Figure~\ref{fig:quadrant}, left). For $X=\ME$ at the same state $r_0<0$, so
+$p_0r_0>0$; by Proposition~\ref{prop:rneg} every decoy on $\ME$ leaves a positive real eigenvalue, and the curve
+$\Phi(i\omega)$ of $\ME$ never enters the quadrant (nor at any other state \cite[Thm.~4.4]{CarlsonClass}).
+
+\paragraph{The fold at the example.} For $X=\MpE$, Proposition~\ref{prop:fold} gives $s^*=r_0/(r_0-p_0)=1/3$: tripling
+$x_{\MpE}$ at fixed fluxes and other concentrations gives a fold state of $\DFC$, at which $p_1^*=W/(r_0-p_0)=703/3>0$,
+as the fold lemma requires. Lemma~\ref{lem:dz} then gives the double zero at $(\alpha_0,\beta_0)=(2/37,1/37)$ and the
+low-frequency curve of imaginary pairs ending there (Figure~\ref{fig:quadrant}, right). More generally, for
+$X=\MpE$ or $\MpF$ one has $r_0>0$ at every positive steady state of every variant \cite[proof of Cor.~3.1]{CarlsonClass}, so
+Theorem~\ref{thm:regular} applies at every saddle; at the example, (H1)--(H3) of Proposition~\ref{prop:BTHopf} hold
+with $ab<0$, so a curve of supercritical Hopf bifurcations emanates from the double zero
+\cite[Prop.~3.2]{CarlsonClass}.
+
+\paragraph{The one-site cycle.} By contrast, one site is not enough.
+
+\begin{proposition}\label{prop:osc}
+For $\OSC$ and $\OSCR$, no inert decoy on any species gives a purely imaginary pair at any positive steady state.
+\end{proposition}
+
+\noindent Write $p=r+h_XD$ and $u=\omega^2$. Then $\operatorname{Im}\big(p(i\omega)\overline{r(i\omega)}\big)=h_X\omega
+K_1(u)$ and $\operatorname{Re}\big(p(i\omega)\overline{r(i\omega)}\big)=|r(i\omega)|^2+h_XG_1(u)$, with $K_1,G_1$
+independent of $h_X$, so $\Phi(i\omega)$ is in the open second quadrant only if $K_1(u)>0$ and
+$|r(i\omega)|^2+h_XG_1(u)<0$. For $S_0$, $S_1$ and the two complexes, $K_1$ has only negative coefficients as a
+polynomial in the convex coordinates and in $u$ ($24$ terms for $\OSC$, $174$ for $\OSCR$); for $E$ and $F$, $G_1$ has only positive coefficients. Either way no decoy fires.
+This was checked in exact arithmetic by two implementations.
+
+\noindent The answer for $\DFC$ and $\DFCR$, target by target, at saddles and at stable core states and for all rate
+constants, together with the construction of the oscillations where they are possible, is the subject of
+\cite{CarlsonClass}. It is complete for $\DFC$; for $\DFCR$ it is complete except for decoys on $\spc M$ and $\Mpp$ at
+stable states, which \cite[Thm.~4.10]{CarlsonClass} proves under four stated polynomial sign conditions.
+
+\section{Loads other than an inert decoy, and cascades}\label{sec:load}
+
+The rank-one formula is a special case of a standard Schur-complement identity. Let a partner network $P$, with
+species $\zeta$, touch the core only through $X$: (i) the partner's reactions involve only $X$ and partner species,
+(ii) no core reaction involves a partner species, (iii) the partner's net $X$-flux vanishes at the state, and
+(iv) the partner is itself at a steady state, so that the core state together with $\zeta$ is a steady state of the
+coupled network. Call the partner \emph{closed} if every partner species lies in a conservation law of the partner
+alone. With
+$A_P$ the partner block of the Jacobian, $\det(\lambda-J)=\det(\lambda-A_P)\,[\chi_c(\lambda)+g(\lambda)\,r_X(\lambda)]$,
+where $\chi_c$ is the core polynomial and $g$ the partner's load transfer function; if $g(0)=0$ (as for every closed
+partner) the reduced form is $q\,[p+(g/\lambda)\,r]$, with $q$ equal to $\det(\lambda-A_P)$ divided by its factors
+$\lambda$, and $i\omega$ with $q(i\omega)r(i\omega)\ne0$ is a root if
+and only if $\Phi(i\omega)=-g(i\omega)/(i\omega)$. For the inert decoy $g=\alpha\lambda/(\lambda+\beta)$ and this is
+Proposition~\ref{prop:quadrant}; in general the open second quadrant is replaced by the range of $-g(i\omega)/(i\omega)$
+over the partner's parameters. Retroactivity theory \cite{DelVecchio2008} treats the same interconnection in the
+time domain.
+
+A downstream one-site layer is such a partner: $N_0+X\to C\to N_1+X$ (optionally $C\to N_0+X$) and
+$N_1+G\to D\to N_0+G$, with $G$ its own phosphatase. Scale the recycling intermediates as $x_{N_1}=\varepsilon\xi_1$,
+$x_D=\varepsilon\xi_D$ at fixed fluxes; as $\varepsilon\to0$ the load tends to $\alpha\lambda/(\lambda+\beta)$,
+uniformly on the closed right half-plane, with $\alpha=v_{\mathrm{bind}}/x_X$,
+$\beta=v_{\mathrm{bind}}/x_{N_0}+v_{\mathrm{bind}}/x_C$, where $v_{\mathrm{bind}}$ is the binding flux of
+$N_0+X\to C$, and every $(\alpha,\beta)$ is realised with positive rates. The layer then acts as an inert decoy with
+no output. Let a pair $\pm i\omega$ of core plus decoy be nondegenerate: simple, nothing else on the axis, and
+$\beta p_0+\alpha r_0\ne0$. Because $\Phi(i\omega)$ is not real, $\operatorname{Re}\lambda$ has a nonzero derivative
+in some direction of the $(\alpha,\beta)$-plane, so by Rouch\'e's theorem and the implicit function theorem the pair
+persists in the cascade for small $\varepsilon$, which depends on the state. The same holds for the double zero of
+Lemma~\ref{lem:dz} when $W\ne0$. Every nondegenerate pair produced by Theorem~\ref{thm:index} therefore transfers
+locally; the converse and criticality do not.
+
+\begin{remark}[A cascade crossing]\label{rem:cascade}
+Take $\DFC$ at an index-one saddle with stable clamped network for $X=\Mpp$ and add a downstream one-site layer with
+kinase $\Mpp$, irreversible binding and $\varepsilon=1/1000$. The resulting 14-species network (five conservation
+laws) has an exact Hurwitz crossing along a rational family: $a_9>0$ and $\Delta_1,\dots,\Delta_7>0$ on the bracket, and
+$\Delta_8$ has one simple root; by Liu's criterion \cite{Liu1994} a simple pair crosses transversally with the other
+seven roots stable, so periodic orbits exist by the Hopf theorem (the vector field is analytic, so a transversal
+simple pair suffices); criticality was not determined. This is the
+configuration, a two-site layer above a one-site layer, for which Hell and Rendall's Routh--Hurwitz argument did not
+produce a Hopf point \cite[\S\S6--7]{HellRendall2016osc}. The witness is far from their Michaelis--Menten regime: it holds
+only near irreversible binding (adding unbinding at $10^{-3}$ of the catalytic flux removes it), the downstream
+substrate holds $98.5\%$ of $\Mpp$, and the period is about $2.6\cdot10^4$ against fast rates near $8$. It does not
+address their conjecture about the reduced cascade.
+\end{remark}
+
+At certified Hopf points of the three-site cycle \cite{CarlsonNsite}, by contrast, the two-site core obtained by deleting the extra
+sites is at a Hurwitz-stable state and no single inert decoy on any of its nine species fires there (exact decision at
+two points); the extra sites load several species at once, so the three-site oscillation is not a one-decoy effect.
+
+\section{Published models}\label{sec:models}
+
+\paragraph{Markevich--Hoek--Kholodenko.} The MAPK model BIOMD0000000026 \cite{Markevich2004} is bistable.
+
+\begin{theorem}\label{thm:mk}
+At the published rate constants of BIOMD0000000026, for every choice of totals, every positive steady state has at
+most one eigenvalue with nonnegative real part on its stoichiometric class, and that eigenvalue is real. The same
+holds for every value of the $\spc M+\spc{MKP3}$ rebinding on-rate with the other constants as published.
+\end{theorem}
+
+\noindent After the substitution $\spc M=mf^2$ the steady-state concentrations are polynomials with positive
+coefficients in $(m,e,f)$, and the Hurwitz determinants $H_1,\dots,H_7$ of the class Jacobian have only positive
+coefficients (6 to 3{,}808 terms; with the rebinding rate symbolic, $H_7$ has 22{,}659 terms). By the Routh--Hurwitz
+sign-change rule, with $H_1,\dots,H_{s-1}>0$ the number of roots in the right half-plane is $1$ if $p_0<0$ and $0$ if
+$p_0>0$, and none is purely imaginary. So the published model
+has no Hopf bifurcation and no unstable focus; periodic orbits not born from a steady-state instability are not
+excluded.
+
+\begin{proposition}\label{prop:mk}
+At the published constants of BIOMD0000000026, at every saddle and for every choice of totals, a decoy on
+$\spc{M\_MKP3}$, $\spc{Mp\_MAPKK}$ or $\spc{Mp\_MKP3}$ (the MKP3$\cdot$ERK, MEK$\cdot$ERK-P and MKP3$\cdot$ERK-P
+complexes) gives a purely imaginary pair.
+\end{proposition}
+
+\begin{proof}
+For each of the three species, the clamped polynomial and its Hurwitz determinants have only positive coefficients in
+the steady-state chart, so the clamped network is stable at every state. At a saddle the core has exactly one
+unstable eigenvalue by Theorem~\ref{thm:mk}, and Corollary~\ref{cor:saddle} applies.
+\end{proof}
+
+\noindent This is an eigenvalue pair, not a Hopf bifurcation; at an exact witness with a decoy on $\spc{M\_MKP3}$ the pair
+is simple, the other roots are stable and the crossing is transversal.
+
+\paragraph{Published switches.} Our census of mass-action BioModels \cite{repo16} contains 30 switches with
+a stored saddle; 22 have no conservation law, so the results above do not apply to them. For each of the remaining
+eight (BIOMD 26, 28, 30, 46, 539, 646, 870, 871) a decoy yields an exact purely imaginary pair at the stored saddle,
+35 (model, species) pairs in all, 34 of them forced by Theorem~\ref{thm:index}; every pair is simple with the other
+roots stable and a transversal crossing at the witness. The smallest required bound fraction ranges from 9.1\% to
+96.7\% (median 67.1\%). Selection criteria, the per-model table and the one excluded model are in
+\cite[\S S1]{supplement}.
+
+\paragraph{The three-site cycle.}
+
+The sequential distributive three-site cycle has Hopf bifurcations for some rate
+constants (certified at exact points with both reversible and irreversible binding), so it is not regular. Still, at 99 of 100 sampled
+saddles the conditions of Lemma~\ref{lem:dz} hold for some species. At the one exact saddle where they hold for none,
+decoys on $E$ and on the phosphatase complex $\spc{M_1F}$ give transversal imaginary pairs with the other roots stable,
+forced by Theorem~\ref{thm:index}; only the low-frequency route fails, because the fold state has $p_1^*<0$.
+For every number of sites $n\ge3$ and every pattern of reversible and irreversible binding, the $n$-site cycle has
+supercritical Hopf bifurcations \cite{CarlsonNsite}.
+
+\section{Slow binders and biological reading}\label{sec:biology}
+
+\subsection{What a decoy has to do}
+
+The local results ask a lot of the decoy, and three constraints are explicit. Since $\koff=\beta-\kon x_X\ge0$,
+\[
+\kon\le\beta/x_X,\qquad \koff\le\beta,\qquad x_{XZ}=\frac{\alpha}{\koff}\,x_X\ge\kappa\,x_X,\quad \kappa=\alpha/\beta,
+\]
+so the binder's kinetics live on the timescale $\beta$ of the instability and the decoy holds at least
+$\kappa/(1+\kappa)$ of its target; on the imaginary-pair set
+\[
+\frac{\alpha}{\beta}=\frac{|\Phi(i\omega)|^2}{|\operatorname{Re}\Phi(i\omega)|},\qquad
+\frac{\beta}{\omega}=\frac{|\operatorname{Re}\Phi(i\omega)|}{\operatorname{Im}\Phi(i\omega)} .
+\]
+In the published switches of \cite[\S S1]{supplement} the smallest required fraction ranges from 9.1\% to 96.7\%
+(median 67.1\%), approached only with long periods and a large excess of free decoy; at the stable-core points of
+the dual futile cycle in \cite[Prop.~3.3]{CarlsonClass} it is above 92\%. By Proposition~\ref{prop:fast} a decoy in rapid equilibrium cannot
+create oscillation.
+
+\paragraph{The Markevich ERK2/MEK1/MKP3 model with its constants.} We applied the criterion to
+BIOMD0000000026 in nM and s. This is the ordered-mechanism model, whose elementary constants are partly fitted and
+partly placeholders (five are exactly $1\,\mathrm s^{-1}$), so it is one parameter set and not a measurement, and
+Markevich et al.\ regard the random mechanism as the more realistic one for MEK. At the published totals (ERK $500$,
+MEK $50$, MKP3 $100$ nM) there are exactly three steady states, two stable and one saddle, and $1{,}178$ grid points
+with totals between $10$ and $5000$ nM are saddles. The species selectivity found in the dual futile cycle
+\cite[Thm.~A]{CarlsonClass} reappears: decoys on the MEK$\cdot$ERK-P, MKP3$\cdot$ERK and MKP3$\cdot$ERK-P complexes fire at every saddle
+(Proposition~\ref{prop:mk}) and a decoy on free MEK at all $41$ saddles decided exactly, while decoys on ERK, on
+MEK$\cdot$ERK and on MKP3$\cdot$ERK-PP fire at none of the $1{,}178$. Two Hopf points have exact existence brackets, for a
+decoy on MEK$\cdot$ERK-P (period about $19$ minutes) and on free MEK; their first Lyapunov coefficients were computed
+only numerically (50-digit arithmetic, not certified; negative for the first, positive for the second). A certified
+window of binder doses bounded by two supercritical Hopf points, for a binder of MEK$\cdot$ERK-P at the model's rate
+constants and other totals, is \cite[Prop.~3.8]{CarlsonClass}; per-species results, the association-rate ceilings
+and the required totals are in \cite[\S S1]{supplement}.
+
+\subsection{What the search found about realistic decoys}\label{sec:impossible}
+
+The following is a numerical finding, not a theorem. With the published constants of the Markevich model, our searches
+found no inert decoy, on any species, that produces an oscillation while all three protein totals stay in a cellular
+range. The searches were direct optimisation (which gives lower bounds on the largest admissible association rates)
+and grid sampling, with $\koff\ge10^{-5}\,\mathrm s^{-1}$, decoy total at most $10\,\mu$M and period at most $6$ h
+\cite[\S S1]{supplement}; a design outside this domain, or one missed by the searches, is not excluded. The
+obstruction that the searches show is not affinity, which the required $K_d$ of $0.01$--$10$ nM puts well inside the
+range of engineered binders, but the combination of three constraints: the association rate must be slow on the
+timescale of the instability, the decoy must hold most of its target, and the target with the widest margin is a
+Michaelis complex whose intrinsic lifetime is tens of milliseconds. The first two push the required totals into the
+micromolar range; the third is a statement about which molecule one would have to build. Decoys that only sequester
+free ERK species, which is what catalytically dead MKP3 and kinase-dead MEK provide, fired in these searches only at
+association rates of at most about $10^4\,\mathrm M^{-1}\mathrm s^{-1}$, and on unphosphorylated ERK not at all.
+
+\subsection{Hysteresis shifts}\label{sec:hyst}
+
+A binder acts on the steady states of a switch only through sequestration. At a steady state of the extended
+system the binding flux vanishes, so $xz=Z_{\rm tot}x_X/(K_d+x_X)$ with $K_d=\koff/\kon$, and the steady states are
+exactly the core steady states whose conserved totals are reduced by this bound amount. The steady-state curve and
+its saddle-node points (the thresholds of the switch) therefore depend on $\kon$ and $\koff$ only through $K_d$; a
+fast and a slow binder of equal $K_d$ and total have the same steady-state curve and the same thresholds. The jumps
+observed in an up- and down-sweep coincide with the thresholds only while both occupied branches stay stable up to
+the folds; a slow binder can destabilise a branch before its fold (Sections~\ref{sec:rank1}--\ref{sec:regular}),
+and by Proposition~\ref{prop:fast} only a sufficiently slow binder can create a purely imaginary pair in a Hopf-free
+core.
+
+\begin{proposition}[Thresholds with a binder]\label{prop:hyst}
+Let $p_0$ and $r_0$ be the reduced determinants of the core and of the $X$-clamped core at a core steady state $x$,
+and $q(s)=Z_{\rm tot}s/(K_d+s)$. The extended system has a zero eigenvalue on its stoichiometric class at the steady
+state with core part $x$ if and only if
+\[
+(K_d+x_X)^2\,p_0+Z_{\rm tot}K_d\,r_0=0,\qquad\text{equivalently}\qquad p_0/r_0=-q'(x_X).
+\]
+Hence a core state is the core part of a threshold for some binder with dissociation constant $K_d$ if and only if
+$p_0r_0<0$, and then for exactly one total, $Z_{\rm tot}=-(K_d+x_X)^2p_0/(K_dr_0)$.
+\end{proposition}
+
+\begin{proof}
+By Proposition~\ref{prop:rank1} the reduced characteristic polynomial of the extended system is
+$G_{\alpha,\beta}=(\lambda+\beta)p+\alpha r$, whose constant term is $\beta p_0+\alpha r_0$. At a steady state
+$z=Z_{\rm tot}K_d/(K_d+x_X)$, so $\beta p_0+\alpha r_0=\kon\,(K_d+x_X)^{-1}\big[(K_d+x_X)^2p_0+Z_{\rm tot}K_dr_0\big]$.
+\end{proof}
+
+\noindent The condition does not depend on which total is varied; under the usual transversality condition it is a
+saddle-node in that control total. By Lemma~\ref{lem:critcurve},
+$dx_X/du=-r_0/p_0$ along the clamp line, so the condition reads $q'(x_X)\,dx_X/du=1$: a threshold is where the
+binding curve of the binder becomes tangent to the response of free $X$ to sequestration. The identity was checked in
+exact arithmetic on $\DFC$ (36 state--species pairs, including species in two conserved pools) and on the Markevich
+model (6 pairs, including $\mathrm{MEK{\cdot}ERK}$, which lies in the ERK and the MEK pool).
+
+\begin{corollary}[Where the thresholds sit]\label{cor:hystsign}
+In every binding variant of the dual futile cycle, every threshold created or moved by a binder on $\MpE$ or $\MpF$
+sits at a core saddle ($r_0>0$ for these targets, \cite[proof of Cor.~3.1]{CarlsonClass}, so $p_0<0$), and every threshold due to a binder on $\ME$ or $\MppF$ sits at a stable
+core state ($r_0<0$ at every saddle by \cite[Prop.~4.3]{CarlsonClass}, so $p_0r_0<0$ forces $r_0<0<p_0$, and $p_0>0$
+means stable by regularity \cite[Cor.~2.4]{CarlsonClass} and Lemma~\ref{lem:index}).
+\end{corollary}
+
+\noindent The same sign that decides the low-frequency route to oscillation thus decides on which branch the
+thresholds lie.
+
+\begin{proposition}[First-order shift]\label{prop:hystshift}
+Let $T_c^f$ be a nondegenerate threshold of the core in the control total $T_c$, at core state $x^f$. Then
+\[
+T_c^f(Z_{\rm tot})=T_c^f(0)+Z_{\rm tot}\,\theta_f\Big(\ell_c+\sum_{j\ne c}\ell_j\,\sigma_{j,f}\Big)+O(Z_{\rm tot}^2),
+\qquad \theta_f=\frac{x^f_X}{K_d+x^f_X},
+\]
+where $\ell_j$ is the coefficient of $X$ in conserved pool $j$ and $\sigma_{j,f}$ the shift of the threshold per unit
+removed from pool $j$. To first order a binder acts like removing $\theta_fZ_{\rm tot}$ units of $X$ from every pool
+that contains $X$; $\theta_f$ is the fraction of the binder that is bound at the threshold.
+\end{proposition}
+
+\begin{proof}
+The thresholds of the extended system solve the core fold system with the totals shifted by $q(x_X)\ell$; at
+$Z_{\rm tot}=0$ this system is regular at a nondegenerate fold, so the implicit function theorem gives a smooth
+branch. Since $T_c$ is stationary along the core's steady-state curve at a fold, to first order only the explicit
+change of the totals, $-\theta_fZ_{\rm tot}\ell_j$ in pools $j\neq c$ and $+\theta_fZ_{\rm tot}\ell_c$ in the control
+pool, moves $T_c^f$.
+\end{proof}
+
+\paragraph{The Markevich switch.} With the model's rate constants and its own totals (ERK 500\,nM, MKP3 100\,nM), the
+switch is bistable in total MEK between 44.4 and 58.3\,nM, a window of 13.9\,nM that contains the model's MEK total of
+50\,nM. Table~\ref{tab:hyst} gives the first-order slopes; computed thresholds at binder totals of 1, 3 and 10\,nM agree
+with them (\cite[\S S5]{supplement}, which also gives the same analysis for a wider loop). A binder of free MEK with
+$K_d=10$\,nM narrows the window by about 0.2\,nM per nM, so about 70\,nM of it would remove bistability; a binder of the
+$\mathrm{MEK{\cdot}ERK}$ complex widens the window; binders of ERK (\cite[\S S5]{supplement}) or of doubly phosphorylated ERK move almost only the
+switch-off threshold.
+
+\begin{table}[ht]
+\centering\small
+\caption{Markevich model at its own totals: shift of the two thresholds in total MEK (nM per nM of binder) and of the
+width $\Delta T=T_{\rm on}-T_{\rm off}$ of the hysteresis window (core thresholds 44.43 and 58.33\,nM). Further targets,
+including free ERK, are in \cite[\S S5]{supplement}. ``Free MEK'' is the active kinase species
+of the model.}\label{tab:hyst}
+\begin{tabular}{lrrrr}
+\hline
+binder target & $K_d$ (nM) & $dT_{\rm off}/dZ$ & $dT_{\rm on}/dZ$ & $d\Delta T/dZ$\\
+\hline
+free MEK & 10 & $+0.695$ & $+0.496$ & $-0.199$\\
+free MEK & 100 & $+0.186$ & $+0.090$ & $-0.096$\\
+free MKP3 & 10 & $-0.187$ & $-0.306$ & $-0.119$\\
+doubly phosphorylated ERK & 10 & $+0.050$ & $+0.009$ & $-0.041$\\
+$\mathrm{MEK{\cdot}ERK}$ & 10 & $+0.714$ & $+0.836$ & $+0.123$\\
+$\mathrm{MKP3{\cdot}ppERK}$ & 10 & $-0.402$ & $-0.479$ & $-0.077$\\
+\hline
+\end{tabular}
+\end{table}
+
+\paragraph{Relation to earlier work.} That sequestration and substrate load shift thresholds and change switching is
+well known \cite{BuchlerLouis2008,DelVecchio2008,Ventura2008,Jiang2011,KimFerrell2007}, and adding or removing
+intermediate complexes has been analysed through determinant criteria for multistationarity
+\cite{SadeghimaneshFeliu2019}. What is specific here is the closed threshold condition in terms of the core and
+clamped determinants, its link to the species signs of the dual futile cycle, and the occupancy-weighted shift
+formula with its numbers.
+
+\subsection{Experiments}
+
+Oscillation is the rarest consequence of a slow binder; the same $(\alpha,\beta)$ framework predicts how a binder moves
+the two saddle-node thresholds of a bistable switch and the width of its hysteresis loop (Section~\ref{sec:hyst}),
+which is both easier to measure and reachable with faster binders. In order of feasibility:
+(1) measure threshold and hysteresis shifts of the reconstituted ERK switch by up- and down-sweeps of total MEK under a
+binder of known $K_d$ titrated at totals small compared with the window (a few to tens of nM; Table~\ref{tab:hyst}),
+with a Phos-tag or phospho-MS readout, and compare a fast and a slow binder of matched $K_d$: they must give the same
+steady states and thresholds, so any difference in the observed jumps or any oscillation isolates the dynamics of
+exchange. The binder must be inert (the complex is not a substrate and does not block other sites of its target); (2) build binders against free MEK1, for which the exact decision above gives firing saddles, or against free MKP3,
+whose status was decided only by sampling, from a scaffold (DARPin, monobody or
+D-motif peptide) whose association rate is tuned at nearly constant dissociation rate by charge-reversal mutations
+outside the interface \cite{Selzer2000}, measuring each by surface plasmon resonance; (3) use natural slowly exchanging
+pools (KSR1, PEA-15, MP1/p14, anchoring of ERK) as decoys; (4) as the sharpest test, compare two binders of matched
+affinity and different association rate, of which only the slow one is predicted to destabilise the steady state;
+(5) avoid readouts that are themselves decoys, since a high-affinity sensor at micromolar concentration changes the
+dynamics it measures. Behind all of these is the species-selective prediction for the dual futile cycle
+\cite[Thm.~A]{CarlsonClass}: at the middle branch a slow binder of the complex of the mono-phosphorylated substrate
+with kinase destabilises through an imaginary pair, while one of the complex of the unphosphorylated substrate with
+kinase never gives an imaginary pair. Realising slow exchange
+and high occupancy at once is the main difficulty, and we do not claim that any natural system operates in this
+regime.
+
+\section{Reproducibility}\label{sec:repro}
+
+Three kinds of verification appear above. Finite computations called kernel-checked are verified by the Lean~4
+kernel: an untrusted generator writes certificate data, a small checker validates it with \texttt{decide +kernel},
+\texttt{native\_decide} is not used, the axioms of every theorem are listed, and forged certificates are kept as
+negative tests. Exact identities and positivity certificates outside Lean are checked in exact integer or rational
+arithmetic by two independent implementations, from separately written reaction lists. The existence brackets of the two Markevich Hopf points of Section~\ref{sec:biology} are exact; their
+first Lyapunov coefficients are computed in 50-digit arithmetic and are not certified. Sampling, searches and observed ranges are reported as numerical evidence
+and never as proof, and every bifurcation-theoretic and Routh--Hurwitz step is proved in the text. Each computer-assisted
+statement is listed in \cite[Table~S2]{supplement} with its check, its data in the repository and the item of the
+verification package that rechecks it, or the reason why there is none; scripts, software versions, SHA-256 digests and
+runtimes are in the repository. The command \texttt{python3 -I verify\_all.py --quick --mem-mb 1500} in the package
+reruns all quick items, those of the companion papers included, and \texttt{--list} prints the time and memory of each
+item. The
+computer-assisted statements about the dual futile cycle quoted in Section~\ref{sec:dfc} are verified in
+\cite{CarlsonClass}. The repository also holds, as supplementary material, the certificates of a clamped fold lemma for
+the dual futile cycle (used in \cite[Rem.~4.12]{CarlsonClass}) and a Lean check of 14 transversal imaginary-pair
+crossings in $\DFC$ and $\DFCR$; no statement of this paper depends on them.
+
+\section{Related work}\label{sec:related}
+
+\paragraph{Mechanism.} Adding a slow feedback species to a bistable chemical system is the classical route to
+chemical oscillators \cite{BoissonadeDeKepper1980,EpsteinPojman1998}, and slow negative feedback on a bistable
+monotone system gives relaxation oscillations \cite{GedeonSontag2007,NovakTyson2008,Gedeon2010};
+Theorem~\ref{thm:genrelax} is an instance in which the feedback species is inert and only binds. Numerically, double
+phosphorylation oscillates with slow linear activation and inactivation of an enzyme
+\cite{SuwanmajoKrishnan2018,Marrone2023} --- after eliminating the binder, a decoy on $E$ or $F$ with $Z$ in excess has
+the same Jacobian form, and Marrone et al.\ report Bogdanov--Takens points numerically --- a competing, degraded
+substrate turns bistable ERK into an oscillator \cite{Liu2011}, competitive inhibition of multisite phosphorylation
+oscillates \cite{ChickarmaneKholodenkoSauro2007}, and cascade oscillations arise from single-stage bistability
+\cite{Qiao2007}, which Hell and Rendall proved by geometric singular perturbation \cite{HellRendall2016osc}. Our
+results add exact criteria for when a single inert binder creates an imaginary pair, and a relaxation theorem whose
+hypotheses come from regularity; the species classification for the dual futile cycle is in \cite{CarlsonClass}.
+
+\paragraph{Retroactivity, decoys and frequency-domain methods.} Retroactivity theory
+\cite{DelVecchio2008,Ventura2008} treats the load of a downstream binder as a perturbation of the upstream dynamics;
+here the load is exactly the rank-one term of Proposition~\ref{prop:rank1}, and the quadrant criterion says when it
+destabilises rather than attenuates. Jayanthi and Del Vecchio \cite{JayanthiDelVecchio2012} use root locus in the
+decoy concentration for genetic clocks that already oscillate; our imaginary-pair curve is that locus, but the core
+here has no oscillation to tune. Molecular titration \cite{BuchlerLouis2008,KimForger2012} gives ultrasensitivity and,
+with delays, oscillation, while Proposition~\ref{prop:fast} shows that titration in rapid equilibrium cannot
+destabilise a Hopf-free core. As noted in the introduction, the criterion itself is Neimark's D-decomposition
+\cite{Neimark1948,GryazinaPolyak2006} and the Mikhailov argument principle \cite{Gantmacher} for the family
+$(\lambda+\beta)p+\alpha r$.
+
+\paragraph{Exact and structural methods.} Convex parameters and Hurwitz positivity are standard for detecting Hopf
+bifurcations \cite{Errami2015,ConradiMinchevaShiu2019,Obatake2019,ConradiFeliuMincheva2020,FeliuKaihnsa2024}, with
+Liu's criterion \cite{Liu1994}; graph-theoretic criteria for instability and oscillation of reaction networks go
+back to \cite{MinchevaRoussel2007}. Banaji's inheritance theorems \cite{Banaji2018,Banaji2020,BBH2025} show that adding
+reactions or species preserves nondegenerate oscillation already present; ours go the other way, creating it in a core
+that has none, so the extended network is not covered by inheritance. Principal-submatrix and inertia criteria
+\cite{VassenaStadler2024,Vassena2024,BlokhuisStadlerVassena2025} are compared with Theorem~\ref{thm:index} in Section~\ref{sec:bsv}.
+For the dual futile cycle and MAPK see \cite{WangSontag2008,FeliuWiuf2012} on multistationarity,
+\cite{HellRendall2015bist} on bistability, \cite{Vassena2026} on the absence of Hopf bifurcations for reversible
+binding, and \cite{Markevich2004}. We
+have not found in the literature the rank-one formula as a criterion for an added binder, the explicit binder
+parameters, the fold identity, Theorem~\ref{thm:index} in the index-one saddle case, Theorem~\ref{thm:regular} or the
+$\kon$ dependence of the Bogdanov--Takens type, and we would be grateful to learn of earlier sources.
+
+\section{Discussion and open problems}
+
+Theorems~A and~B reduce the question ``can one slow decoy tip this switch?'' to the index of the core and of the core
+with one species clamped, and in rank at most two (in rank three under hypotheses on the clamping ray) the answer is
+exactly whether clamping removes the saddle (Propositions~\ref{prop:smallrank} and~\ref{prop:rank3}). Theorem~C turns
+the local picture into a global one, given the landing condition (G6). For the dual futile cycle the classification by
+target species and the construction of the oscillations are carried out in \cite{CarlsonClass}, and periodic orbits are
+excluded in several regimes in \cite{CarlsonNonosc}. Several questions remain. (1) A stoichiometric characterisation of
+regularity beyond rank two, perhaps through oscillatory cores \cite{BlokhuisStadlerVassena2025}, and the rank-three
+dichotomy without hypotheses on $J_{XX}$. (2) Deriving the landing condition (G6) of Theorem~\ref{thm:genrelax} from
+regularity, which would make the relaxation theorem a statement about the core and the decoy alone, and an explicit
+$\varepsilon_0$. (3) Whether the species selectivity seen in the dual futile cycle and in the Markevich model holds
+in cascades; for $n$-site cycles \cite[Thm.~5.2]{CarlsonClass} decides the sign of $r_0$ everywhere for $C_{n-1}$ and $D_1$ and at
+saddles for $C_0$ and $D_n$, and shows that both signs occur at saddles for the other species.
+(4) Parameter regimes reachable with real binders.
+
+\paragraph{Data availability.} Code, certificates, verifiers and Lean developments are at
+\url{https://github.com/drew2apps/inert-decoys} \cite{repo16}.
+
+\appendix
+
+\section{AI assistance}\label{app:ai}
+The literature searches, the computational searches for witnesses and certificates, the certificate-generating and
+verification code, the Lean developments and the drafts of this article were produced with the assistance of Claude
+(Anthropic), a large language model, under the author's direction and on the author's computations. Every statement in
+the article was checked by the author against the computations and the cited sources; where a result rests on a
+computation, the code, data and verifiers are in the repository so that it can be rechecked independently. The author
+designed the project, decided what is claimed and in what form, and is responsible for the content, including any
+error.
+
+{\small
+\bibliographystyle{plain}
+\bibliography{refs}}
+\end{document}

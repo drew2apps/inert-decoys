@@ -1,0 +1,41 @@
+SignLib 2 s peak_kB=196748 exit=0
+Nets 1 s peak_kB=6820 exit=0
+NineLits 24 s peak_kB=466496 exit=0
+NineA6 19 s peak_kB=2598536 exit=0
+NineA5 30 s peak_kB=3727960 exit=0
+S11Clamp 34 s peak_kB=1912960 exit=0
+S11Limit 16 s peak_kB=1423268 exit=0
+S11Forge: forgeries refused
+S11ForgeLimit: forgeries refused
+CheckForge: forgeries refused
+'HSign.clampM_NINE' depends on axioms: [propext]
+'HSign.clampE_NINE' depends on axioms: [propext]
+'HSign.clampMpp_NINE' depends on axioms: [propext]
+'HSign.clampF_NINE' depends on axioms: [propext]
+'HSign.clampME_NINE' depends on axioms: [propext]
+'HSign.clampMppF_NINE' depends on axioms: [propext]
+'HSign.b5Mp_pos_NINE' depends on axioms: [propext]
+'HSign.d5ME_pos_NINE' depends on axioms: [propext]
+'HSign.d5MppF_pos_NINE' depends on axioms: [propext]
+'HSign.a5NINE_eq' depends on axioms: [propext]
+'HSign.a6NINE_eq' depends on axioms: [propext]
+'HSign.limitFoldM_NINE' depends on axioms: [propext]
+'HSign.limitFoldMpp_NINE' depends on axioms: [propext]
+clampM_NINE : clampOK 1 sigM (one 10) (coeffF NINE 5) (coeffF NINE 6) = true
+clampME_NINE : clampOK 6 sigME muME (coeffF NINE 5) (coeffF NINE 6) = true
+limitFoldM_NINE : (allPos sigLimM && allNonneg (sub (mul sigLimM (dvar 1 (coeffF NINE 5))) (dvar 1 (coeffF NINE 6))) &&
+    !List.isEmpty (sub (mul sigLimM (dvar 1 (coeffF NINE 5))) (dvar 1 (coeffF NINE 6)))) =
+  true
+def HSign.clampOK : Nat → Poly → Poly → Poly → Poly → Bool :=
+fun X sigma mu a5 a6 =>
+  have P := sub (mul sigma (at0 X a5)) (mul mu (at0 X a6));
+  allPos sigma && allNonneg P && !List.isEmpty P
+def HSign.NINE : Net :=
+{ nsp := 9, nv := 10, hoff := 1, rx := nineRx,
+  flux := [one 10, one 10, var 10 0, var 10 0, var 10 0, var 10 0, one 10, one 10] }
+'HSign.clampM_NINE' depends on axioms: [propext]
+'HSign.clampMppF_NINE' depends on axioms: [propext]
+'HSign.limitFoldMpp_NINE' depends on axioms: [propext]
+'HSign.d5ME_pos_NINE' depends on axioms: [propext]
+S11Flip rejected (good)
+CheckFlip rejected (good)

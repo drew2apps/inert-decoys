@@ -1,0 +1,6 @@
+ONE+[S0S1] samples 600 saddles 0
+S0+E     crit      0 (saddle     0, corollary 2->0     0); saddles with G0>0     0; w-scan confirmed 0/0
+S1+E     crit      0 (saddle     0, corollary 2->0     0); saddles with G0>0     0; w-scan confirmed 0/0
+S0+F     crit      0 (saddle     0, corollary 2->0     0); saddles with G0>0     0; w-scan confirmed 0/0
+S1+F     crit      0 (saddle     0, corollary 2->0     0); saddles with G0>0     0; w-scan confirmed 0/0
+E+F      crit     15 (saddle     0, corollary 2->0     0); saddles with G0>0     0; w-scan confirmed 15/15

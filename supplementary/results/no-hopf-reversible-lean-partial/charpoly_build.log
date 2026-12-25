@@ -1,0 +1,8 @@
+exit 1 secs 162.7 maxrss MB 5368
+✖ [5/7] Building NineRCert.CharPoly (162s)
+trace: .> LEAN_PATH=./results/no-hopf-reversible-lean-partial/lean/.lake/build/lib/lean lean ./results/no-hopf-reversible-lean-partial/lean/NineRCert/CharPoly.lean -o ./results/no-hopf-reversible-lean-partial/lean/.lake/build/lib/lean/NineRCert/CharPoly.olean -i ./results/no-hopf-reversible-lean-partial/lean/.lake/build/lib/lean/NineRCert/CharPoly.ilean -c ./results/no-hopf-reversible-lean-partial/lean/.lake/build/ir/NineRCert/CharPoly.c --setup ./results/no-hopf-reversible-lean-partial/lean/.lake/build/ir/NineRCert/CharPoly.setup.json --json
+error: Lean exited with code 137
+Some required targets logged failures:
+- NineRCert.CharPoly
+ error: build failed
+

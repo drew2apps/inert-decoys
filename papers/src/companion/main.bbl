@@ -1,0 +1,332 @@
+\begin{thebibliography}{10}
+
+\bibitem{Banaji2018}
+Murad Banaji.
+\newblock Inheritance of oscillation in chemical reaction networks.
+\newblock {\em Appl. Math. Comput.}, 325:191--209, 2018.
+
+\bibitem{Banaji2020}
+Murad Banaji.
+\newblock Building oscillatory chemical reaction networks by adding reversible
+  reactions.
+\newblock {\em SIAM J. Appl. Math.}, 80(4):1751--1777, 2020.
+
+\bibitem{BBH2025}
+Murad Banaji, Bal{\'a}zs Boros, and Josef Hofbauer.
+\newblock The inheritance of local bifurcations in mass action networks.
+\newblock {\em J. Nonlinear Sci.}, 35(72), 2025.
+\newblock Preprint arXiv:2312.12897.
+
+\bibitem{BlokhuisStadlerVassena2025}
+Alexander Blokhuis, Peter~F. Stadler, and Nicola Vassena.
+\newblock Stoichiometric recipes for periodic oscillations in reaction
+  networks, 2025.
+
+\bibitem{BoissonadeDeKepper1980}
+Jacques Boissonade and Patrick De~Kepper.
+\newblock Transitions from bistability to limit cycle oscillations.
+  {Theoretical} analysis and experimental evidence in an open chemical system.
+\newblock {\em J. Phys. Chem.}, 84(5):501, 1980.
+
+\bibitem{BuchlerLouis2008}
+Nicolas~E. Buchler and Matthieu Louis.
+\newblock Molecular titration and ultrasensitivity in regulatory networks.
+\newblock {\em J. Mol. Biol.}, 384:1106--1119, 2008.
+
+\bibitem{repo16}
+Drew Carlson.
+\newblock Code, certificates, verifiers and {Lean} developments for the four
+  companion articles on inert decoys and multisite phosphorylation.
+\newblock \url{https://github.com/drew2apps/inert-decoys}, 2026.
+
+\bibitem{supplement}
+Drew Carlson.
+\newblock Supplementary material for ``when does one slow decoy create a purely
+  imaginary eigenvalue pair in a bistable switch? {An} index theorem and
+  regular switches'', 2026.
+\newblock Census, certificate inventory and proofs.
+
+\bibitem{CarlsonNsite}
+Drew Carlson.
+\newblock Three sites is the threshold for {H}opf bifurcation in sequential
+  distributive phosphorylation, for every binding pattern, 2026.
+\newblock Companion paper, December 2026.
+
+\bibitem{CarlsonNonosc}
+Drew Carlson.
+\newblock Where the dual futile cycle cannot oscillate: scarce enzymes, layer
+  {L}yapunov certificates and slow decoys, 2026.
+\newblock Companion paper, December 2026.
+
+\bibitem{CarlsonClass}
+Drew Carlson.
+\newblock Which inert decoys make the dual futile cycle oscillate? {A} {H}opf
+  classification for irreversible and reversible enzyme binding, 2026.
+\newblock Companion paper, December 2026.
+
+\bibitem{ChickarmaneKholodenkoSauro2007}
+Vijay Chickarmane, Boris~N. Kholodenko, and Herbert~M. Sauro.
+\newblock Oscillatory dynamics arising from competitive inhibition and
+  multisite phosphorylation.
+\newblock {\em J. Theoret. Biol.}, 244(1):68--76, 2007.
+
+\bibitem{ConradiFeliuMincheva2020}
+Carsten Conradi, Elisenda Feliu, and Maya Mincheva.
+\newblock On the existence of {Hopf} bifurcations in the sequential and
+  distributive double phosphorylation cycle.
+\newblock {\em Math. Biosci. Eng.}, 17(1):494--513, 2020.
+
+\bibitem{ConradiMinchevaShiu2019}
+Carsten Conradi, Maya Mincheva, and Anne Shiu.
+\newblock Emergence of oscillations in a mixed-mechanism phosphorylation
+  system.
+\newblock {\em Bull. Math. Biol.}, 81(6):1829--1852, 2019.
+
+\bibitem{DelVecchio2008}
+Domitilla Del~Vecchio, Alexander~J. Ninfa, and Eduardo~D. Sontag.
+\newblock Modular cell biology: retroactivity and insulation.
+\newblock {\em Mol. Syst. Biol.}, 4:161, 2008.
+
+\bibitem{EpsteinPojman1998}
+Irving~R. Epstein and John~A. Pojman.
+\newblock {\em An Introduction to Nonlinear Chemical Dynamics}.
+\newblock Oxford University Press, New York, 1998.
+
+\bibitem{Errami2015}
+Hassan Errami, Markus Eiswirth, Dima Grigoriev, Werner~M. Seiler, Thomas Sturm,
+  and Andreas Weber.
+\newblock Detection of {Hopf} bifurcations in chemical reaction networks using
+  convex coordinates.
+\newblock {\em J. Comput. Phys.}, 291:279--302, 2015.
+
+\bibitem{Feliu2019}
+Elisenda Feliu.
+\newblock Sign-sensitivities for reaction networks: an algebraic approach.
+\newblock {\em Math. Biosci. Eng.}, 16(6):8195--8213, 2019.
+
+\bibitem{FeliuKaihnsa2024}
+Elisenda Feliu and Nidhi Kaihnsa.
+\newblock Network reduction and absence of {Hopf} bifurcations in dual
+  phosphorylation networks with three intermediates, 2024.
+
+\bibitem{FeliuWiuf2012}
+Elisenda Feliu and Carsten Wiuf.
+\newblock Enzyme-sharing as a cause of multi-stationarity in signalling
+  systems.
+\newblock {\em J. R. Soc. Interface}, 9(71):1224--1232, 2012.
+
+\bibitem{Fiedler1985}
+Bernold Fiedler.
+\newblock An index for global {Hopf} bifurcation in parabolic systems.
+\newblock {\em J. Reine Angew. Math.}, 359:1--36, 1985.
+
+\bibitem{Gantmacher}
+F.~R. Gantmacher.
+\newblock {\em The Theory of Matrices, Vol. {II}}.
+\newblock Chelsea, New York, 1959.
+
+\bibitem{Gedeon2010}
+Tom{\'a}{\v s} Gedeon.
+\newblock Oscillations in monotone systems with a negative feedback.
+\newblock {\em SIAM J. Appl. Dyn. Syst.}, 9(1):84--112, 2010.
+
+\bibitem{GedeonSontag2007}
+Tom{\'a}{\v s} Gedeon and Eduardo~D. Sontag.
+\newblock Oscillations in multi-stable monotone systems with slowly varying
+  feedback.
+\newblock {\em J. Differential Equations}, 239:273--295, 2007.
+
+\bibitem{GryazinaPolyak2006}
+Elena~N. Gryazina and Boris~T. Polyak.
+\newblock Stability regions in the parameter space: {$D$}-decomposition
+  revisited.
+\newblock {\em Automatica}, 42(1):13--26, 2006.
+
+\bibitem{GuckenheimerHolmes}
+John Guckenheimer and Philip Holmes.
+\newblock {\em Nonlinear Oscillations, Dynamical Systems, and Bifurcations of
+  Vector Fields}.
+\newblock Springer, New York, 1983.
+
+\bibitem{HellRendall2015bist}
+Juliette Hell and Alan~D. Rendall.
+\newblock A proof of bistability for the dual futile cycle.
+\newblock {\em Nonlinear Anal. Real World Appl.}, 24:175--189, 2015.
+
+\bibitem{HellRendall2016osc}
+Juliette Hell and Alan~D. Rendall.
+\newblock Sustained oscillations in the {MAP} kinase cascade.
+\newblock {\em Math. Biosci.}, 282:162--173, 2016.
+\newblock Preprint arXiv:1509.02667.
+
+\bibitem{JayanthiDelVecchio2012}
+Shridhar Jayanthi and Domitilla Del~Vecchio.
+\newblock Tuning genetic clocks employing {DNA} binding sites.
+\newblock {\em PLoS ONE}, 7:e41019, 2012.
+
+\bibitem{Jiang2011}
+Peng Jiang, Alejandra~C. Ventura, Eduardo~D. Sontag, Sofia~D. Merajver,
+  Alexander~J. Ninfa, and Domitilla Del~Vecchio.
+\newblock Load-induced modulation of signal transduction networks.
+\newblock {\em Sci. Signal.}, 4(194):ra67, 2011.
+
+\bibitem{KimForger2012}
+Jae~Kyoung Kim and Daniel~B. Forger.
+\newblock A mechanism for robust circadian timekeeping via stoichiometric
+  balance.
+\newblock {\em Mol. Syst. Biol.}, 8:630, 2012.
+
+\bibitem{KimFerrell2007}
+Sun~Young Kim and James~E. Ferrell.
+\newblock Substrate competition as a source of ultrasensitivity in the
+  inactivation of {Wee1}.
+\newblock {\em Cell}, 128(6):1133--1145, 2007.
+
+\bibitem{KrupaSzmolyan2001fold}
+Martin Krupa and Peter Szmolyan.
+\newblock Extending geometric singular perturbation theory to nonhyperbolic
+  points---fold and canard points in two dimensions.
+\newblock {\em SIAM J. Math. Anal.}, 33(2):286--314, 2001.
+
+\bibitem{KrupaSzmolyan2001}
+Martin Krupa and Peter Szmolyan.
+\newblock Relaxation oscillation and canard explosion.
+\newblock {\em J. Differential Equations}, 174(2):312--368, 2001.
+
+\bibitem{Kuznetsov}
+Yuri~A. Kuznetsov.
+\newblock {\em Elements of Applied Bifurcation Theory}.
+\newblock Springer, 3 edition, 2004.
+
+\bibitem{Liu2011}
+Ping Liu, Ioannis~G. Kevrekidis, and Stanislav~Y. Shvartsman.
+\newblock Substrate-dependent control of {ERK} phosphorylation can lead to
+  oscillations.
+\newblock {\em Biophys. J.}, 101(11):2572--2581, 2011.
+
+\bibitem{Liu1994}
+Wei-Min Liu.
+\newblock Criterion of {Hopf} bifurcations without using eigenvalues.
+\newblock {\em J. Math. Anal. Appl.}, 182(1):250--256, 1994.
+
+\bibitem{Markevich2004}
+Nick~I. Markevich, Jan~B. Hoek, and Boris~N. Kholodenko.
+\newblock Signaling switches and bistability arising from multisite
+  phosphorylation in protein kinase cascades.
+\newblock {\em J. Cell Biol.}, 164(3):353--359, 2004.
+
+\bibitem{Marrone2023}
+Juan~Ignacio Marrone, Jacques-Alexandre Sepulchre, and Alejandra~C. Ventura.
+\newblock A nested bistable module within a negative feedback loop ensures
+  different types of oscillations in signaling systems.
+\newblock {\em Sci. Rep.}, 13:529, 2023.
+
+\bibitem{MinchevaRoussel2007}
+Maya Mincheva and Marc~R. Roussel.
+\newblock Graph-theoretic methods for the analysis of chemical and biochemical
+  networks. {I}. {M}ultistability and oscillations in ordinary differential
+  equation models.
+\newblock {\em J. Math. Biol.}, 55(1):61--86, 2007.
+
+\bibitem{Mishchenko1994}
+E.~F. Mishchenko, Yu.~S. Kolesov, A.~Yu. Kolesov, and N.~Kh. Rozov.
+\newblock {\em Asymptotic Methods in Singularly Perturbed Systems}.
+\newblock Consultants Bureau, New York, 1994.
+
+\bibitem{MishchenkoRozov1980}
+E.~F. Mishchenko and N.~Kh. Rozov.
+\newblock {\em Differential Equations with Small Parameters and Relaxation
+  Oscillations}.
+\newblock Plenum Press, New York, 1980.
+
+\bibitem{Neimark1948}
+Ju.~I. Neimark.
+\newblock The structure of the {$D$}-decomposition of the space of
+  quasipolynomials and the diagrams of {Vy\v{s}negradski\u{\i}} and {Nyquist}.
+\newblock {\em Dokl. Akad. Nauk SSSR}, 60:1503--1506, 1948.
+
+\bibitem{NovakTyson2008}
+B{\'e}la Nov{\'a}k and John~J. Tyson.
+\newblock Design principles of biochemical oscillators.
+\newblock {\em Nat. Rev. Mol. Cell Biol.}, 9(12):981--991, 2008.
+
+\bibitem{Obatake2019}
+Nida Obatake, Anne Shiu, Xiaoxian Tang, and Angelica Torres.
+\newblock Oscillations and bistability in a model of {ERK} regulation.
+\newblock {\em J. Math. Biol.}, 79(4):1515--1549, 2019.
+
+\bibitem{Qiao2007}
+Liang Qiao, Robert~B. Nachbar, Ioannis~G. Kevrekidis, and Stanislav~Y.
+  Shvartsman.
+\newblock Bistability and oscillations in the {Huang-Ferrell} model of {MAPK}
+  signaling.
+\newblock {\em PLoS Comput. Biol.}, 3:e184, 2007.
+
+\bibitem{SadeghimaneshFeliu2019}
+AmirHosein Sadeghimanesh and Elisenda Feliu.
+\newblock The multistationarity structure of networks with intermediates and a
+  binomial core network.
+\newblock {\em Bull. Math. Biol.}, 81(7):2428--2462, 2019.
+
+\bibitem{Selzer2000}
+Tzvia Selzer, Shira Albeck, and Gideon Schreiber.
+\newblock Rational design of faster associating and tighter binding protein
+  complexes.
+\newblock {\em Nat. Struct. Biol.}, 7(7):537--541, 2000.
+
+\bibitem{ShinarAlonFeinberg2009}
+Guy Shinar, Uri Alon, and Martin Feinberg.
+\newblock Sensitivity and robustness in chemical reaction networks.
+\newblock {\em SIAM J. Appl. Math.}, 69(4):977--998, 2009.
+
+\bibitem{SuwanmajoKrishnan2018}
+Thapanar Suwanmajo and J.~Krishnan.
+\newblock Exploring the intrinsic behaviour of multisite phosphorylation
+  systems as part of signalling pathways.
+\newblock {\em J. R. Soc. Interface}, 15:20180109, 2018.
+
+\bibitem{Tsai2008}
+Tony Yu-Chen Tsai, Yoon~Sup Choi, Wenzhe Ma, Joseph~R. Pomerening, Chao Tang,
+  and James~E. Ferrell, Jr.
+\newblock Robust, tunable biological oscillations from interlinked positive and
+  negative feedback loops.
+\newblock {\em Science}, 321(5885):126--129, 2008.
+
+\bibitem{Vassena2024}
+Nicola Vassena.
+\newblock Mass action systems: two criteria for {Hopf} bifurcation without
+  {Hurwitz}, 2024.
+
+\bibitem{Vassena2026}
+Nicola Vassena.
+\newblock Sequential and distributive dual futile cycle: {Hopf} bifurcation can
+  occur under parameter-rich kinetics but cannot occur under mass action
+  kinetics.
+\newblock arXiv:2608.27081, 2026.
+\newblock v1 27 August 2026, v2 14 September 2026.
+
+\bibitem{VassenaStadler2024}
+Nicola Vassena and Peter~F. Stadler.
+\newblock Unstable cores are the source of instability in chemical reaction
+  networks.
+\newblock {\em Proc. R. Soc. A}, 480(2285):20230694, 2024.
+\newblock Preprint arXiv:2308.11486.
+
+\bibitem{Ventura2008}
+Alejandra~C. Ventura, Jacques-A. Sepulchre, and Sof{\'i}a~D. Merajver.
+\newblock A hidden feedback in signaling cascades is revealed.
+\newblock {\em PLoS Comput. Biol.}, 4:e1000041, 2008.
+
+\bibitem{WangSontag2008}
+Liming Wang and Eduardo~D. Sontag.
+\newblock On the number of steady states in a multiple futile cycle.
+\newblock {\em J. Math. Biol.}, 57(1):29--52, 2008.
+
+\bibitem{Wechselberger2020}
+Martin Wechselberger.
+\newblock {\em Geometric Singular Perturbation Theory Beyond the Standard
+  Form}, volume~6 of {\em Frontiers in Applied Dynamical Systems: Reviews and
+  Tutorials}.
+\newblock Springer, Cham, 2020.
+
+\end{thebibliography}

@@ -1,0 +1,18 @@
+{
+ "name": "ONE",
+ "seed": 2,
+ "span": 3,
+ "states": 300,
+ "unstable_states": 0,
+ "unstable_some_fire": 0,
+ "unstable_some_fire_argument": 0,
+ "unstable_some_thmD": 0,
+ "stable_some_fire": 0,
+ "K1_violations": [],
+ "no_fire_unstable": [],
+ "n_no_fire_unstable": 0,
+ "table": {
+  "nP=0 dR=+0 fires=False": 1800
+ },
+ "secs": 1.2
+}

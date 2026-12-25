@@ -1,0 +1,27 @@
+SPoly          exit 0 secs 0.5 maxrss MB 363
+Kron           exit 0 secs 0.5 maxrss MB 366
+Data           exit 0 secs 3.2 maxrss MB 463
+Small          exit 0 secs 23.9 maxrss MB 2450
+CharPoly       exit 0 secs 0.6 maxrss MB 371
+CharPoly1      exit 0 secs 0.6 maxrss MB 396
+CharPoly2      exit 0 secs 2.6 maxrss MB 688
+CharPoly3      exit 0 secs 10.3 maxrss MB 1761
+CharPoly4      exit 0 secs 22.5 maxrss MB 3367
+CharPoly5      exit 0 secs 31.2 maxrss MB 4046
+CharPoly6      exit 0 secs 45.2 maxrss MB 5663
+CharPoly7_0    exit 0 secs 12.6 maxrss MB 1833
+CharPoly7_1    exit 0 secs 10.1 maxrss MB 1579
+CharPoly7_2    exit 0 secs 13.2 maxrss MB 1978
+CharPoly7_3    exit 0 secs 11.8 maxrss MB 1808
+CharPoly7_4    exit 0 secs 11.1 maxrss MB 1727
+CharPoly7_5    exit 0 secs 12.2 maxrss MB 1807
+CharPoly7      exit 0 secs 0.4 maxrss MB 368
+CharPoly8_0    exit 0 secs 20.7 maxrss MB 2926
+CharPoly8_1    exit 0 secs 15.9 maxrss MB 2313
+CharPoly8_2    exit 0 secs 17.9 maxrss MB 2448
+CharPoly8      exit 0 secs 0.4 maxrss MB 367
+CharPoly9      exit 0 secs 24.0 maxrss MB 3166
+HashD3         exit 0 secs 1.3 maxrss MB 395
+Delta3         exit 0 secs 31.2 maxrss MB 4167
+Build completed successfully (28 jobs).
+total wall 325 s

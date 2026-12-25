@@ -1,0 +1,7 @@
+ONE_R samples 1500 saddles 0
+S0+E     crit      0 (saddle     0, corollary 2->0     0); saddles with G0>0     0; w-scan confirmed 0/0
+S1+E     crit      0 (saddle     0, corollary 2->0     0); saddles with G0>0     0; w-scan confirmed 0/0
+S0+F     crit      0 (saddle     0, corollary 2->0     0); saddles with G0>0     0; w-scan confirmed 0/0
+S1+F     crit      0 (saddle     0, corollary 2->0     0); saddles with G0>0     0; w-scan confirmed 0/0
+E+F      crit      0 (saddle     0, corollary 2->0     0); saddles with G0>0     0; w-scan confirmed 0/0
+S0+S1    crit      0 (saddle     0, corollary 2->0     0); saddles with G0>0     0; w-scan confirmed 0/0

@@ -1,0 +1,20 @@
+P1a Delta 5 substituted ['hE', 'hME'] new ['sig', 'z']
+    boundary sig=0: terms 1094110 negative 0
+    boundary z=0: terms 3593290 negative 0
+  t^(0,): terms 6856820 negative 0 (12.0s, maxrss 975 MB) spot OK
+    boundary sig=0: terms 1083773 negative 0
+    boundary z=0: terms 3496166 negative 0
+  t^(1,): terms 6748878 negative 0 (12.6s, maxrss 975 MB) spot OK
+    boundary sig=0: terms 1049181 negative 0
+    boundary z=0: terms 3275445 negative 0
+  t^(2,): terms 6427351 negative 0 (16.0s, maxrss 975 MB) spot OK
+    boundary sig=0: terms 967223 negative 0
+    boundary z=0: terms 2890752 negative 0
+  t^(3,): terms 5763627 negative 0 (13.9s, maxrss 975 MB) spot OK
+    boundary sig=0: terms 819991 negative 0
+    boundary z=0: terms 2291896 negative 0
+  t^(4,): terms 4682596 negative 0 (10.0s, maxrss 975 MB) spot OK
+    boundary sig=0: terms 355856 negative 0
+    boundary z=0: terms 0 negative 0
+  t^(5,): terms 1669469 negative 0 (5.8s, maxrss 975 MB) spot OK
+P1a Delta 5 TOTAL terms 32148741 negative 0

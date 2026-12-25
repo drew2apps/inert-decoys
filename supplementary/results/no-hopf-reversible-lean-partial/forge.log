@@ -1,0 +1,4 @@
+exit 1 (with ulimit -s unlimited and --tstack=4000000): Flip1 (forged = true) rejected by Lean ("Error pretty printing: maximum recursion depth"), i.e. the decide fails. With the default stack: exit 134 (stack overflow in the error path).
+Forge.lean: exit 0, no output, 41.6 s, 2.4 GB (all 14 refusals hold).
+exit 0 secs 42.6 maxrss MB 2448
+ 

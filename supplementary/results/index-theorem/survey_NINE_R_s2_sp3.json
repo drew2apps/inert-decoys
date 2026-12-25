@@ -1,0 +1,21 @@
+{
+ "name": "NINE_R",
+ "seed": 2,
+ "span": 3,
+ "states": 300,
+ "unstable_states": 79,
+ "unstable_some_fire": 79,
+ "unstable_some_fire_argument": 79,
+ "unstable_some_thmD": 79,
+ "stable_some_fire": 0,
+ "K1_violations": [],
+ "no_fire_unstable": [],
+ "n_no_fire_unstable": 0,
+ "table": {
+  "nP=0 dR=+0 fires=False": 1601,
+  "nP=0 dR=+1 fires=False": 387,
+  "nP=1 dR=-1 fires=True": 313,
+  "nP=1 dR=+0 fires=False": 398
+ },
+ "secs": 7.7
+}

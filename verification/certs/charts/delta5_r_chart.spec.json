@@ -1,0 +1,14 @@
+{
+ "claim": "Delta5(r) > 0 wherever r6 > 0 (DFC); r6-chart hMppF = (A0 + w)/C1, image has no negative coefficient",
+ "target": "Delta5_r",
+ "lhs": "1",
+ "chain": [
+  {
+   "var": "hMppF",
+   "num": "hF*hMpE*hMpF*(hE+hME) + w",
+   "den": "hE*hF*hME + 2*hE*hME*hMpF + hE*hMpE*hMpF + hME*hMpE*hMpF",
+   "deg": 5
+  }
+ ],
+ "image": "delta5_r_chart_image.txt (regenerate: python3 -I checks/chart_images.py gen delta5_r_chart OUTFILE)"
+}

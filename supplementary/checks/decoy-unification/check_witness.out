@@ -1,0 +1,31 @@
+species 14 ['M0', 'E', 'M0E', 'M1', 'M1E', 'M2', 'F', 'M2F', 'M1F', 'N0', 'C', 'N1', 'G', 'D']
+all concentrations > 0: True  all fluxes > 0: True
+steady state: True
+conservation laws 5  s = 9
+rate constants all positive: True
+coefficients affine in t: verified at an extra point
+bracket t in [0.0019171, 0.00195602], relative width 0.0203; realised t=1/x_N0 = 0.00193646
+a_s(lo) > 0, a_s(hi) > 0 (affine => positive on bracket): True True
+ H_1: deg 1, roots in bracket 0, positive at lo True
+ H_2: deg 2, roots in bracket 0, positive at lo True
+ H_3: deg 3, roots in bracket 0, positive at lo True
+ H_4: deg 4, roots in bracket 0, positive at lo True
+ H_5: deg 5, roots in bracket 0, positive at lo True
+ H_6: deg 6, roots in bracket 0, positive at lo True
+ H_7: deg 7, roots in bracket 0, positive at lo True
+H_8: deg 8, distinct roots in (lo,hi]: 1, sign lo -1 hi +1, square-free part gcd deg 0, gcd roots in bracket 0
+LOW MINORS POSITIVE ON BRACKET: True
+t* = 0.00193644118456564  spectrum at t* (reduced, s=9):
+    (0.0 - 0.0002441406841j)
+    (0.0 + 0.0002441406841j)
+    (-0.2163350095 - 0.1556524493j)
+    (-0.2163350095 + 0.1556524493j)
+    -2.173463924
+    -5.357187081
+    -7.786017734
+    -8.294332461
+    -126.3263357
+crossing root (0.0 + 0.000244140684121j)   dRe(lambda)/dt = -0.0036534722
+omega target 1/4096 = 0.000244140625
+C/(M2+M2F+C) = 0.9851 ; C/(M2+C) = 0.99937 ; C/M_total = 0.8160 ; N-phospho fraction (N1+D)/Ntot = 2.90e-06
+k_bG, k_cG (fast phosphatase) = 8.036157019185096 8.036157019185096  slowest core rate const 0.0125

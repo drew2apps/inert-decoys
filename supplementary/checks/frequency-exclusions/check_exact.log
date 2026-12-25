@@ -1,0 +1,73 @@
+NINE reduced degree 6                                      OK 
+NINE E0 a_k == charpoly(J) at 50 random points (3 zero roots) OK 
+NINE E2 clamped fold M: sigma b5 - mu b6 >= 0              OK (57 terms)
+   b6(M) coeff signs: +4 -2
+NINE E2 clamped fold E: sigma b5 - mu b6 >= 0              OK (83 terms)
+   b6(E) coeff signs: +11 -2
+NINE E2 clamped fold Mpp: sigma b5 - mu b6 >= 0            OK (57 terms)
+   b6(Mpp) coeff signs: +4 -2
+NINE E2 clamped fold F: sigma b5 - mu b6 >= 0              OK (83 terms)
+   b6(F) coeff signs: +11 -2
+NINE E2 clamped fold ME: sigma b5 - mu b6 >= 0             OK (122 terms)
+   b6(ME) coeff signs: +2 -6
+NINE E2 clamped fold MppF: sigma b5 - mu b6 >= 0           OK (122 terms)
+   b6(MppF) coeff signs: +2 -6
+   Mp: b6 neg coeffs 1 (of 5), b5 neg coeffs 0
+   MpE: b6 neg coeffs 0 (of 8), b5 neg coeffs 0
+   MpF: b6 neg coeffs 0 (of 8), b5 neg coeffs 0
+NINE E2 b5(Mp) all positive                                OK 
+NINE E2 b6(MpE) all positive                               OK 
+NINE E2 b6(MpF) all positive                               OK 
+NINE E2 d5(ME) all positive                                OK (53 terms)
+NINE E2 d5(MppF) all positive                              OK (53 terms)
+NINE E3 limit fold M: sigma d5 - d6 >= 0                   OK (112)
+   d6(M) signs +14 -5
+NINE E3 limit fold Mpp: sigma d5 - d6 >= 0                 OK (112)
+   d6(Mpp) signs +14 -5
+NINE E4 identity ME: lin*d6 - b6 >= 0                      OK (29)
+NINE E4 identity MppF: lin*d6 - b6 >= 0                    OK (29)
+NINE E6 mirror: reaction set invariant                     OK 
+NINE E6 mirror: a_k invariant                              OK 
+NINE E6 mirror: b_k,d_k(X) -> b_k,d_k(mirror X), all 9 X   OK 
+NINE E1 Lean literal a5NINE == R28 a5(c1=1)                OK (86 terms)
+NINE E1 Lean literal a6NINE == R28 a6(c1=1)                OK (25 terms)
+NINE E5 Lam cert: sigma > 0 coefficientwise, no u          OK (12 terms, mu 457)
+NINE E5 edge lemma M: sigma Lam - mu d6 >= 0               OK (3906 terms)
+NINE E5 edge lemma Mpp: sigma Lam - mu d6 >= 0             OK (3906 terms)
+NINE E7 forgery refused: M clamp sigma without hME         OK (neg 2)
+NINE E7 forgery refused: M clamp mu=3                      OK (neg 4)
+NINE E7 forgery refused: ME cert on MppF                   OK (neg 2)
+NINE E7 forgery refused: Lam cert with d6 sign flipped     OK (neg 601)
+NINE E7 forgery refused: limit M sigma without v5          OK (neg 17)
+NINE_R reduced degree 6                                    OK 
+NINE_R E0 a_k == charpoly(J) at 50 random points (3 zero roots) OK 
+NINE_R E2 clamped fold M: sigma b5 - mu b6 >= 0            OK (1332 terms)
+   b6(M) coeff signs: +64 -32
+NINE_R E2 clamped fold E: sigma b5 - mu b6 >= 0            OK (1740 terms)
+   b6(E) coeff signs: +176 -32
+NINE_R E2 clamped fold Mpp: sigma b5 - mu b6 >= 0          OK (1332 terms)
+   b6(Mpp) coeff signs: +64 -32
+NINE_R E2 clamped fold F: sigma b5 - mu b6 >= 0            OK (1740 terms)
+   b6(F) coeff signs: +176 -32
+NINE_R E2 clamped fold ME: sigma b5 - mu b6 >= 0           OK (4182 terms)
+   b6(ME) coeff signs: +32 -96
+NINE_R E2 clamped fold MppF: sigma b5 - mu b6 >= 0         OK (4182 terms)
+   b6(MppF) coeff signs: +32 -96
+   Mp: b6 neg coeffs 16 (of 80), b5 neg coeffs 0
+   MpE: b6 neg coeffs 0 (of 128), b5 neg coeffs 0
+   MpF: b6 neg coeffs 0 (of 128), b5 neg coeffs 0
+NINE_R E2 b5(Mp) all positive                              OK 
+NINE_R E2 b6(MpE) all positive                             OK 
+NINE_R E2 b6(MpF) all positive                             OK 
+NINE_R E2 d5(ME) all positive                              OK (760 terms)
+NINE_R E2 d5(MppF) all positive                            OK (760 terms)
+NINE_R E3 limit fold M: sigma d5 - d6 >= 0                 OK (2368)
+   d6(M) signs +224 -80
+NINE_R E3 limit fold Mpp: sigma d5 - d6 >= 0               OK (2368)
+   d6(Mpp) signs +224 -80
+NINE_R E4 identity ME: lin*d6 - b6 >= 0                    OK (464)
+NINE_R E4 identity MppF: lin*d6 - b6 >= 0                  OK (464)
+NINE_R E6 mirror: reaction set invariant                   OK 
+NINE_R E6 mirror: a_k invariant                            OK 
+NINE_R E6 mirror: b_k,d_k(X) -> b_k,d_k(mirror X), all 9 X OK 
+R28 EXACT OK (90 s)

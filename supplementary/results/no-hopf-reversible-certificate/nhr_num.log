@@ -1,0 +1,6 @@
+300 states: mismatches/failures 0; c6 > 0 at 203, all with Delta5 > 0: True; min T/(P5 Delta4) = 0.8455
+
+real	9m14.884s
+user	7m11.296s
+sys	0m0.800s
+exit 0

@@ -1,0 +1,94 @@
+[
+ {
+  "example": 1,
+  "decoy_on": "MpE",
+  "cubic_in_q": "q**3*(-256*xi**2 + 1488*xi - 2304) + q**2*(8*xi**2 - 48*xi) + q*(4*xi**3 - 34*xi**2 + 63*xi) - xi**3 + 3*xi**2",
+  "graph_over_xi": true,
+  "critical_points_on_S": [
+   {
+    "xi": 1.0874138158818036,
+    "mult": 1,
+    "N_at_admissible": -9.16036255341349e-30,
+    "on_S": true
+   },
+   {
+    "xi": 2.468406993862849,
+    "mult": 1,
+    "N_at_admissible": -3.62664497816271e-30,
+    "on_S": true
+   }
+  ],
+  "exactly_two_simple": true,
+  "du_dxi_signs_left_mid_right": [
+   -1.0,
+   1.0,
+   -1.0
+  ],
+  "fold1": {
+   "xi": 1.0874138158818,
+   "u": 6.835755359371422
+  },
+  "fold2": {
+   "xi": 2.46840699386285,
+   "u": 8.685742456001014
+  },
+  "extent": {
+   "max_u_left_arc_sampled": 15.43571831739082,
+   "min_u_right_arc_sampled": -28.334301586426303,
+   "ok": true
+  },
+  "landing_from_fold1_xi": 2.8009481526254563,
+  "landing_from_fold2_xi": 0.33530153258563833,
+  "window": {
+   "Kd_lower": "xi1*(Z-u1)/u1",
+   "Kd_upper": "xi2*(Z-u2)/u2",
+   "Z_min_for_nonempty": 11.037938195313876
+  }
+ },
+ {
+  "example": 2,
+  "decoy_on": "MpF",
+  "cubic_in_q": "q**3*(-144*xi**2 + 480*xi - 512) + q**2*(-44*xi**2 + 56*xi) + q*(12*xi**3 - 66*xi**2 + 80*xi) - xi**3 + 2*xi**2",
+  "graph_over_xi": true,
+  "critical_points_on_S": [
+   {
+    "xi": 0.5101932354040065,
+    "mult": 1,
+    "N_at_admissible": 1.210969758200182e-28,
+    "on_S": true
+   },
+   {
+    "xi": 1.5899709585790511,
+    "mult": 1,
+    "N_at_admissible": -1.4869259952346837e-28,
+    "on_S": true
+   }
+  ],
+  "exactly_two_simple": true,
+  "du_dxi_signs_left_mid_right": [
+   -1.0,
+   1.0,
+   -1.0
+  ],
+  "fold1": {
+   "xi": 0.510193235404007,
+   "u": 7.368740158140616
+  },
+  "fold2": {
+   "xi": 1.58997095857905,
+   "u": 10.184029142372081
+  },
+  "extent": {
+   "max_u_left_arc_sampled": 14.431620757719754,
+   "min_u_right_arc_sampled": -52.33881481186329,
+   "ok": true
+  },
+  "landing_from_fold1_xi": 1.8429396730145122,
+  "landing_from_fold2_xi": 0.06502383304417944,
+  "window": {
+   "Kd_lower": "xi1*(Z-u1)/u1",
+   "Kd_upper": "xi2*(Z-u2)/u2",
+   "Z_min_for_nonempty": 12.42745846285318
+  }
+ }
+]

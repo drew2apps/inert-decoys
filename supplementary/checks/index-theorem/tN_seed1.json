@@ -1,0 +1,20 @@
+{
+ "stats": {
+  "nets": 30,
+  "states": 300,
+  "pairs": 1020,
+  "skipped_imag": 0,
+  "fires": 3,
+  "viol": 0,
+  "q1_checked": 0,
+  "q1_ok": 0,
+  "div_ok": 0,
+  "by": {
+   "nP=0 dR=+0 p0r0<0=0 fires=False": 1016,
+   "nP=1 dR=+0 p0r0<0=0 fires=False": 1,
+   "nP=1 dR=-1 p0r0<0=1 fires=True": 3
+  },
+  "secs": 2.8
+ },
+ "violations": []
+}

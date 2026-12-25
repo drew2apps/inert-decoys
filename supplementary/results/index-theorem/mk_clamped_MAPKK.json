@@ -1,0 +1,55 @@
+{
+ "X": "MAPKK",
+ "zero_roots": 2,
+ "degree": 8,
+ "coef_neg": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  1,
+  2
+ ],
+ "H": [
+  {
+   "k": 1,
+   "terms": 6,
+   "neg": 0
+  },
+  {
+   "k": 2,
+   "terms": 33,
+   "neg": 0
+  },
+  {
+   "k": 3,
+   "terms": 129,
+   "neg": 0
+  },
+  {
+   "k": 4,
+   "terms": 362,
+   "neg": 0
+  },
+  {
+   "k": 5,
+   "terms": 757,
+   "neg": 0
+  },
+  {
+   "k": 6,
+   "terms": 1354,
+   "neg": 0
+  },
+  {
+   "k": 7,
+   "terms": 2129,
+   "neg": 0
+  }
+ ],
+ "all_positive": false,
+ "note": "H_n = a_n * H_(n-1); for core, a_n (= p0) changes sign (saddles) so only H_1..H_(n-1) are tested"
+}

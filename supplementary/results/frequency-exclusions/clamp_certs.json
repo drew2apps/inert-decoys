@@ -1,0 +1,62 @@
+{
+ "NINE:M": {
+  "sigma": "hE*c1 + hME*c1",
+  "mu": "1",
+  "Pterms": 57
+ },
+ "NINE:E": {
+  "sigma": "hM*c1 + hME*c1",
+  "mu": "1",
+  "Pterms": 83
+ },
+ "NINE:Mpp": {
+  "sigma": "hF*c2 + hMppF*c2",
+  "mu": "1",
+  "Pterms": 57
+ },
+ "NINE:F": {
+  "sigma": "hMpp*c2 + hMppF*c2",
+  "mu": "1",
+  "Pterms": 83
+ },
+ "NINE:ME": {
+  "sigma": "hM*hMpp*c1*c2 + hMpp*hE*c1*c2 + hM*hF*c1*c2 + hE*hF*c1*c2 + hM*hMppF*c1*c2 + hE*hMppF*c1*c2",
+  "mu": "hM*c1 + hE*c1 + hMpp*c2 + hF*c2 + hMppF*c2",
+  "Pterms": 122
+ },
+ "NINE:MppF": {
+  "sigma": "hM*hMpp*c1*c2 + hMpp*hE*c1*c2 + hM*hF*c1*c2 + hE*hF*c1*c2 + hMpp*hME*c1*c2 + hF*hME*c1*c2",
+  "mu": "hM*c1 + hE*c1 + hME*c1 + hMpp*c2 + hF*c2",
+  "Pterms": 122
+ },
+ "NINE_R:M": {
+  "sigma": "hE*c1 + hME*c1 + hE*c3 + hME*c3",
+  "mu": "1",
+  "Pterms": 1332
+ },
+ "NINE_R:E": {
+  "sigma": "hM*c1 + hME*c1 + hM*c3 + hME*c3",
+  "mu": "1",
+  "Pterms": 1740
+ },
+ "NINE_R:Mpp": {
+  "sigma": "hF*c2 + hMppF*c2 + hF*c5 + hMppF*c5",
+  "mu": "1",
+  "Pterms": 1332
+ },
+ "NINE_R:F": {
+  "sigma": "hMpp*c2 + hMppF*c2 + hMpp*c5 + hMppF*c5",
+  "mu": "1",
+  "Pterms": 1740
+ },
+ "NINE_R:ME": {
+  "sigma": "hM*hMpp*c1*c2 + hMpp*hE*c1*c2 + hM*hF*c1*c2 + hE*hF*c1*c2 + hM*hMppF*c1*c2 + hE*hMppF*c1*c2 + hM*hMpp*c2*c3 + hMpp*hE*c2*c3 + hM*hF*c2*c3 + hE*hF*c2*c3 + hM*hMppF*c2*c3 + hE*hMppF*c2*c3 + hM*hMpp*c1*c5 + hMpp*hE*c1*c5 + hM*hF*c1*c5 + hE*hF*c1*c5 + hM*hMppF*c1*c5 + hE*hMppF*c1*c5 + hM*hMpp*c3*c5 + hMpp*hE*c3*c5 + hM*hF*c3*c5 + hE*hF*c3*c5 + hM*hMppF*c3*c5 + hE*hMppF*c3*c5",
+  "mu": "hM*c1 + hE*c1 + hMpp*c2 + hF*c2 + hMppF*c2 + hM*c3 + hE*c3 + hMpp*c5 + hF*c5 + hMppF*c5",
+  "Pterms": 4182
+ },
+ "NINE_R:MppF": {
+  "sigma": "hM*hMpp*c1*c2 + hMpp*hE*c1*c2 + hM*hF*c1*c2 + hE*hF*c1*c2 + hMpp*hME*c1*c2 + hF*hME*c1*c2 + hM*hMpp*c2*c3 + hMpp*hE*c2*c3 + hM*hF*c2*c3 + hE*hF*c2*c3 + hMpp*hME*c2*c3 + hF*hME*c2*c3 + hM*hMpp*c1*c5 + hMpp*hE*c1*c5 + hM*hF*c1*c5 + hE*hF*c1*c5 + hMpp*hME*c1*c5 + hF*hME*c1*c5 + hM*hMpp*c3*c5 + hMpp*hE*c3*c5 + hM*hF*c3*c5 + hE*hF*c3*c5 + hMpp*hME*c3*c5 + hF*hME*c3*c5",
+  "mu": "hM*c1 + hE*c1 + hME*c1 + hMpp*c2 + hF*c2 + hM*c3 + hE*c3 + hME*c3 + hMpp*c5 + hF*c5",
+  "Pterms": 4182
+ }
+}

@@ -1,0 +1,11 @@
+NINE samples 1500 saddles 415
+M+E      crit      0 (saddle     0, corollary 2->0     0); saddles with G0>0     0; w-scan confirmed 0/0
+Mp+E     crit    414 (saddle   414, corollary 2->0   414); saddles with G0>0   414; w-scan confirmed 20/20
+Mpp+E    crit    415 (saddle   415, corollary 2->0   415); saddles with G0>0   415; w-scan confirmed 20/20
+M+F      crit    415 (saddle   415, corollary 2->0   415); saddles with G0>0   415; w-scan confirmed 20/20
+Mp+F     crit    415 (saddle   415, corollary 2->0   415); saddles with G0>0   415; w-scan confirmed 20/20
+Mpp+F    crit      0 (saddle     0, corollary 2->0     0); saddles with G0>0     0; w-scan confirmed 0/0
+E+F      crit    254 (saddle   180, corollary 2->0   153); saddles with G0>0   156; w-scan confirmed 20/20
+M+Mp     crit    115 (saddle   115, corollary 2->0   115); saddles with G0>0   115; w-scan confirmed 19/20
+M+Mpp    crit    129 (saddle   125, corollary 2->0   114); saddles with G0>0   115; w-scan confirmed 19/20
+Mp+Mpp   crit    108 (saddle   108, corollary 2->0   108); saddles with G0>0   108; w-scan confirmed 20/20

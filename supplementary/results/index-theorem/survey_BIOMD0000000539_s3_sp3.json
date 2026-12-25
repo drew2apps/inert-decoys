@@ -1,0 +1,19 @@
+{
+ "name": "BIOMD0000000539",
+ "seed": 3,
+ "span": 3,
+ "states": 200,
+ "unstable_states": 0,
+ "unstable_some_fire": 0,
+ "unstable_some_fire_argument": 0,
+ "unstable_some_thmD": 0,
+ "stable_some_fire": 0,
+ "K1_violations": [],
+ "no_fire_unstable": [],
+ "n_no_fire_unstable": 0,
+ "table": {
+  "nP=0 dR=+0 fires=False": 399,
+  "nP=0 dR=+1 fires=False": 1
+ },
+ "secs": 1.4
+}

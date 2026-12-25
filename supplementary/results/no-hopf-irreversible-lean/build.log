@@ -1,0 +1,13 @@
+exit 0 secs 272.8 maxrss MB 3290
+c/lean-4.24.0-linux/bin/lean ./results/no-hopf-irreversible-lean/lean/NineCert/Algebra.lean -o ./results/no-hopf-irreversible-lean/lean/.lake/build/lib/lean/NineCert/Algebra.olean -i ./results/no-hopf-irreversible-lean/lean/.lake/build/lib/lean/NineCert/Algebra.ilean -c ./results/no-hopf-irreversible-lean/lean/.lake/build/ir/NineCert/Algebra.c --setup ./results/no-hopf-irreversible-lean/lean/.lake/build/ir/NineCert/Algebra.setup.json --json
+ℹ [7/11] Built NineCert.Delta1 (335ms)
+trace: .> LEAN_PATH=./results/no-hopf-irreversible-lean/lean/.lake/build/lib/lean lean ./results/no-hopf-irreversible-lean/lean/NineCert/Delta1.lean -o ./results/no-hopf-irreversible-lean/lean/.lake/build/lib/lean/NineCert/Delta1.olean -i ./results/no-hopf-irreversible-lean/lean/.lake/build/lib/lean/NineCert/Delta1.ilean -c ./results/no-hopf-irreversible-lean/lean/.lake/build/ir/NineCert/Delta1.c --setup ./results/no-hopf-irreversible-lean/lean/.lake/build/ir/NineCert/Delta1.setup.json --json
+ℹ [8/11] Built NineCert.CharPoly (161s)
+trace: .> LEAN_PATH=./results/no-hopf-irreversible-lean/lean/.lake/build/lib/lean lean ./results/no-hopf-irreversible-lean/lean/NineCert/CharPoly.lean -o ./results/no-hopf-irreversible-lean/lean/.lake/build/lib/lean/NineCert/CharPoly.olean -i ./results/no-hopf-irreversible-lean/lean/.lake/build/lib/lean/NineCert/CharPoly.ilean -c ./results/no-hopf-irreversible-lean/lean/.lake/build/ir/NineCert/CharPoly.c --setup ./results/no-hopf-irreversible-lean/lean/.lake/build/ir/NineCert/CharPoly.setup.json --json
+ℹ [9/11] Built NineCert.Cert (259s)
+trace: .> LEAN_PATH=./results/no-hopf-irreversible-lean/lean/.lake/build/lib/lean lean ./results/no-hopf-irreversible-lean/lean/NineCert/Cert.lean -o ./results/no-hopf-irreversible-lean/lean/.lake/build/lib/lean/NineCert/Cert.olean -i ./results/no-hopf-irreversible-lean/lean/.lake/build/lib/lean/NineCert/Cert.ilean -c ./results/no-hopf-irreversible-lean/lean/.lake/build/ir/NineCert/Cert.c --setup ./results/no-hopf-irreversible-lean/lean/.lake/build/ir/NineCert/Cert.setup.json --json
+ℹ [10/11] Built NineCert (1.3s)
+trace: .> LEAN_PATH=./results/no-hopf-irreversible-lean/lean/.lake/build/lib/lean lean ./results/no-hopf-irreversible-lean/lean/NineCert.lean -o ./results/no-hopf-irreversible-lean/lean/.lake/build/lib/lean/NineCert.olean -i ./results/no-hopf-irreversible-lean/lean/.lake/build/lib/lean/NineCert.ilean -c ./results/no-hopf-irreversible-lean/lean/.lake/build/ir/NineCert.c --setup ./results/no-hopf-irreversible-lean/lean/.lake/build/ir/NineCert.setup.json --json
+✔ [11/11] Ran ninecert/NineCert:default
+Build completed successfully (11 jobs).
+ 

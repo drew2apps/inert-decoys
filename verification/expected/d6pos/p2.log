@@ -1,0 +1,14 @@
+P2 Delta 5 substituted ['hMpp', 'hMppF'] new ['tau', 'w']
+    boundary w=0: terms 395307 negative 0
+  t^(0,): terms 945896 negative 0 (6.3s, maxrss 985 MB) spot OK
+    boundary w=0: terms 391635 negative 0
+  t^(1,): terms 937507 negative 0 (8.8s, maxrss 985 MB) spot OK
+    boundary w=0: terms 379287 negative 0
+  t^(2,): terms 908951 negative 0 (9.8s, maxrss 985 MB) spot OK
+    boundary w=0: terms 352686 negative 0
+  t^(3,): terms 846378 negative 0 (6.5s, maxrss 985 MB) spot OK
+    boundary w=0: terms 305089 negative 0
+  t^(4,): terms 731949 negative 0 (5.0s, maxrss 985 MB) spot OK
+    boundary w=0: terms 192941 negative 0
+  t^(5,): terms 488445 negative 0 (3.8s, maxrss 985 MB) spot OK
+P2 Delta 5 TOTAL terms 4859126 negative 0

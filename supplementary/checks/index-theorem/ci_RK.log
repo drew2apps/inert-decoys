@@ -1,0 +1,3 @@
+NINE {'states': 400, 'saddles': 112, 'lemmaR_viol': 0, 'nR_hist': {'p0<0=0 nR=0': 288, 'p0<0=1 nR=1': 112}, 'G_pairs': 420, 'G_fire': 420, 'G_Wpos': 420, 'G_viol': 0}
+NINE_R {'states': 400, 'saddles': 104, 'lemmaR_viol': 0, 'nR_hist': {'p0<0=0 nR=0': 296, 'p0<0=1 nR=1': 104}, 'G_pairs': 392, 'G_fire': 392, 'G_Wpos': 392, 'G_viol': 0}
+Lemma K {'states': 300, 'ident_ok': 300, 'adj_ok': 300}

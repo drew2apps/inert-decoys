@@ -1,0 +1,11 @@
+NINE_R samples 1500 saddles 408
+M+E      crit      0 (saddle     0, corollary 2->0     0); saddles with G0>0     0; w-scan confirmed 0/0
+Mp+E     crit    408 (saddle   408, corollary 2->0   408); saddles with G0>0   408; w-scan confirmed 19/20
+Mpp+E    crit    408 (saddle   408, corollary 2->0   408); saddles with G0>0   408; w-scan confirmed 20/20
+M+F      crit    408 (saddle   408, corollary 2->0   408); saddles with G0>0   408; w-scan confirmed 20/20
+Mp+F     crit    408 (saddle   408, corollary 2->0   408); saddles with G0>0   408; w-scan confirmed 18/20
+Mpp+F    crit      0 (saddle     0, corollary 2->0     0); saddles with G0>0     0; w-scan confirmed 0/0
+E+F      crit    217 (saddle   180, corollary 2->0   168); saddles with G0>0   170; w-scan confirmed 16/20
+M+Mp     crit     96 (saddle    96, corollary 2->0    96); saddles with G0>0    96; w-scan confirmed 19/20
+M+Mpp    crit    108 (saddle   106, corollary 2->0   101); saddles with G0>0   101; w-scan confirmed 20/20
+Mp+Mpp   crit    111 (saddle   111, corollary 2->0   111); saddles with G0>0   111; w-scan confirmed 20/20

@@ -1,0 +1,25 @@
+{
+"nets": 60,
+"states": 584,
+"pairs": 1956,
+"skipped_imag": 0,
+"fires": 19,
+"viol": 0,
+"q1_checked": 10,
+"q1_ok": 10,
+"div_ok": 10,
+"by": {
+"c=1 nP=0 dR=+0 p0r0<0=0 fires=False": 1392,
+"c=1 nP=0 dR=+1 p0r0<0=1 fires=False": 35,
+"c=2 nP=1 dR=+0 p0r0<0=0 fires=False": 28,
+"c=2 nP=1 dR=-1 p0r0<0=1 fires=True": 4,
+"c=2 nP=1 dR=+1 p0r0<0=1 fires=False": 3,
+"c=2 nP=0 dR=+1 p0r0<0=1 fires=False": 7,
+"c=2 nP=0 dR=+0 p0r0<0=0 fires=False": 425,
+"c=2 nP=0 dR=+1 p0r0<0=1 fires=True": 3,
+"c=1 nP=1 dR=-1 p0r0<0=1 fires=True": 10,
+"c=1 nP=1 dR=+0 p0r0<0=0 fires=False": 47,
+"c=1 nP=0 dR=+1 p0r0<0=1 fires=True": 2
+},
+"secs": 3.9
+}

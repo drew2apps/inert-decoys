@@ -1,0 +1,24 @@
+{
+ "name": "nsite3",
+ "seed": 2,
+ "span": 3,
+ "states": 300,
+ "unstable_states": 118,
+ "unstable_some_fire": 118,
+ "unstable_some_fire_argument": 118,
+ "unstable_some_thmD": 118,
+ "stable_some_fire": 1,
+ "K1_violations": [],
+ "no_fire_unstable": [],
+ "n_no_fire_unstable": 0,
+ "table": {
+  "nP=0 dR=+0 fires=False": 1664,
+  "nP=0 dR=+1 fires=False": 519,
+  "nP=0 dR=+2 fires=True": 1,
+  "nP=1 dR=-1 fires=True": 511,
+  "nP=1 dR=+0 fires=False": 903,
+  "nP=1 dR=+1 fires=False": 1,
+  "nP=1 dR=+1 fires=True": 1
+ },
+ "secs": 16.3
+}

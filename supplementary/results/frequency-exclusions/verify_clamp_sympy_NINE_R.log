@@ -1,0 +1,10 @@
+NINE_R M clamped fold: P terms 1332 negative 0 OK
+NINE_R E clamped fold: P terms 1740 negative 0 OK
+NINE_R Mpp clamped fold: P terms 1332 negative 0 OK
+NINE_R F clamped fold: P terms 1740 negative 0 OK
+NINE_R ME clamped fold: P terms 4182 negative 0 OK
+NINE_R MppF clamped fold: P terms 4182 negative 0 OK
+NINE_R ME d5 terms 760 negative 0 OK
+NINE_R MppF d5 terms 760 negative 0 OK
+NINE_R Mp b5 terms 352 negative 0 OK
+SYMPY CLAMP OK

@@ -1,0 +1,49 @@
+fast 0.13018035888671875 s  cl 3 saddle True
+M0 r0<=0 W<=0 thmD False fires False
+M1 r0<=0 W<=0 thmD False fires False
+M2 r0<=0 W<=0 thmD False fires False
+M3 r0<=0 W<=0 thmD False fires False
+E r0>0 W<=0 thmD False fires True w~2.497 e2e_div True zeros 4
+F r0<=0 W>0 thmD False fires False
+M0E r0<=0 W>0 thmD False fires False
+M1E r0<=0 W>0 thmD False fires True w~0.8462 e2e_div True zeros 4
+M2E r0>0 W<=0 thmD False fires False
+M1F r0>0 W<=0 thmD False fires True w~1.561 e2e_div True zeros 4
+M2F r0<=0 W<=0 thmD False fires False
+M3F r0<=0 W>0 thmD False fires False
+nR(p)= 1
+M0 {'nR': 1, 'r0pos': False, 'Wpos': False, 'fires': False}
+M1 {'nR': 1, 'r0pos': False, 'Wpos': False, 'fires': False}
+M2 {'nR': 1, 'r0pos': False, 'Wpos': False, 'fires': False}
+M3 {'nR': 1, 'r0pos': False, 'Wpos': False, 'fires': False}
+E {'nR': 0, 'r0pos': True, 'Wpos': False, 'fires': True, 'divides': True, 're_dl_dalpha_sign': -1, 'rest_stable': True}
+F {'nR': 1, 'r0pos': False, 'Wpos': True, 'fires': False}
+M0E {'nR': 1, 'r0pos': False, 'Wpos': True, 'fires': False}
+M1E {'nR': 1, 'r0pos': False, 'Wpos': True, 'fires': True, 'divides': True, 're_dl_dalpha_sign': -1, 'rest_stable': False}
+M2E {'nR': 2, 'r0pos': True, 'Wpos': False, 'fires': False}
+M1F {'nR': 0, 'r0pos': True, 'Wpos': False, 'fires': True, 'divides': True, 're_dl_dalpha_sign': -1, 'rest_stable': True}
+M2F {'nR': 1, 'r0pos': False, 'Wpos': False, 'fires': False}
+M3F {'nR': 1, 'r0pos': False, 'Wpos': True, 'fires': False}
+reactions [('S0+S0', 'S0+S2'), ('S1+S1', 'S0+S1'), ('S0+S1', 'S0+S0'), ('S0+S1', 'S1+S1'), ('S2', 'S1'), ('S1+S2', 'S0+S0')] 
+weights l [2, 2, 2]
+fast: cl 1 p0 -3185693149/1130004480 nR(p) 1 {'S0': False, 'S1': False, 'S2': False}
+slow (R25 Sturm):  {'S0': False, 'S1': False, 'S2': False} r0>0: {'S0': False, 'S1': False, 'S2': False}
+dim ker J 1 kernel vector [63512666/2106571, 35969773/101115408, 1] signs [1, 1, 1]
+univariate degree 4
+positive steady states in class: 3
+[5.365586, 2.999693, 0.003769] eigs [ -0.     +0.j  -3.13936+0.j -34.56683+0.j]
+[8.0, 0.083333, 0.285714] eigs [-2.49077+0.j -0.     +0.j  1.13185+0.j]
+[6.665313, 0.005516, 1.698219] eigs [-16.85627+0.j  -0.     +0.j  -0.16546+0.j]
+BIOMD0000000026 x nP 1 conserved 11 fire 6 forced 6 Hopf(rest stable, transversal) 6 K1ok True
+BIOMD0000000028 x2 nP 1 conserved 16 fire 8 forced 8 Hopf(rest stable, transversal) 8 K1ok True
+BIOMD0000000030 x2 nP 1 conserved 18 fire 10 forced 10 Hopf(rest stable, transversal) 10 K1ok True
+BIOMD0000000046 x nP 1 conserved 7 fire 4 forced 3 Hopf(rest stable, transversal) 4 K1ok True
+BIOMD0000000539 x nP 1 conserved 2 fire 1 forced 1 Hopf(rest stable, transversal) 1 K1ok True
+BIOMD0000000646 x2 nP 1 conserved 4 fire 2 forced 2 Hopf(rest stable, transversal) 2 K1ok True
+BIOMD0000000870 x2 nP 1 conserved 3 fire 2 forced 2 Hopf(rest stable, transversal) 2 K1ok True
+BIOMD0000000871 x nP 1 conserved 3 fire 2 forced 2 Hopf(rest stable, transversal) 2 K1ok True
+{"X": "core", "zero_roots": 3, "degree": 8, "coef_neg": [0, 0, 0, 0, 0, 0, 0, 2, 6], "H": [{"k": 1, "terms": 6, "neg": 0}, {"k": 2, "terms": 39, "neg": 0}, {"k": 3, "terms": 175, "neg": 0}, {"k": 4, "terms": 557, "neg": 0}, {"k": 5, "terms": 1257, "neg": 0}, {"k": 6, "terms": 2368, "neg": 0}, {"k": 7, "terms": 3808, "neg": 0}], "all_positive": false, "note": "H_n = a_n * H_(n-1); for core, a_n (= p0) changes sign (saddles) so only H_1..H_(n-1) are tested"}
+{"X": "M_MKP3", "zero_roots": 2, "degree": 8, "coef_neg": [0, 0, 0, 0, 0, 0, 0, 0, 0], "H": [{"k": 1, "terms": 6, "neg": 0}, {"k": 2, "terms": 39, "neg": 0}, {"k": 3, "terms": 175, "neg": 0}, {"k": 4, "terms": 557, "neg": 0}, {"k": 5, "terms": 1257, "neg": 0}, {"k": 6, "terms": 2356, "neg": 0}, {"k": 7, "terms": 3759, "neg": 0}], "all_positive": true, "note": "H_n = a_n * H_(n-1); for core, a_n (= p0) changes sign (saddles) so only H_1..H_(n-1) are tested"}
+{"name": "NINE", "seed": 9, "span": 3, "states": 60, "unstable_states": 11, "unstable_some_fire": 11, "unstable_some_fire_argument": 11, "unstable_some_thmD": 11, "stable_some_fire": 0, "n_no_fire_unstable": 0, "secs": 1.0} K1 0
+{"nP=0 dR=+0 fires=False": 362, "nP=0 dR=+1 fires=False": 79, "nP=1 dR=-1 fires=True": 46, "nP=1 dR=+0 fires=False": 53}
+CI OK

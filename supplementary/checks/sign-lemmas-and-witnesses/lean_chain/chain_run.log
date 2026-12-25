@@ -1,0 +1,119 @@
+RChain00 peak_kB=1143600 exit=0
+RChain01 peak_kB=1270228 exit=0
+RChain02 peak_kB=1356408 exit=0
+RChain03 peak_kB=1178208 exit=0
+RChain05 peak_kB=1371088 exit=0
+RChain06 peak_kB=1274072 exit=0
+RChain07 peak_kB=1131412 exit=0
+RChain08 peak_kB=1120616 exit=0
+RChain09 peak_kB=1451652 exit=0
+RChain10 peak_kB=1478288 exit=0
+RChain11 peak_kB=1550436 exit=0
+RChain12 peak_kB=1314144 exit=0
+RChain13 peak_kB=1633760 exit=0
+RChain14 peak_kB=1107620 exit=0
+RChain15 peak_kB=1159248 exit=0
+RChain16 peak_kB=1135556 exit=0
+RChain17 peak_kB=1353996 exit=0
+RChain18 peak_kB=1446984 exit=0
+RChain19 peak_kB=1506212 exit=0
+RChain20 peak_kB=1355796 exit=0
+RChain21 peak_kB=1604460 exit=0
+RChain22 peak_kB=1288796 exit=0
+RChain23 peak_kB=1555484 exit=0
+RChain24 peak_kB=1212404 exit=0
+RChain25 peak_kB=1034360 exit=0
+RChain26 peak_kB=1012496 exit=0
+RChain27 peak_kB=1466568 exit=0
+RChain28 peak_kB=2011404 exit=0
+RChain29 peak_kB=1211616 exit=0
+RChain30 peak_kB=1161204 exit=0
+RChain31 peak_kB=1478184 exit=0
+RChain32 peak_kB=1699776 exit=0
+RChain33 peak_kB=1488768 exit=0
+RChain34 peak_kB=1113428 exit=0
+RChain35 peak_kB=1173852 exit=0
+RChain36 peak_kB=1390960 exit=0
+RChain37 peak_kB=1826960 exit=0
+RChain38 peak_kB=1635248 exit=0
+RChain39 peak_kB=1634976 exit=0
+RChain40 peak_kB=1464412 exit=0
+RChain41 peak_kB=1518416 exit=0
+main peak_kB=21572 exit=1
+RChainMain.lean:51:25: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  List.foldl stR [] chR0
+in the target expression
+  List.foldl (stepB (colN NINE_R) (colY NINE_R) NINE_R.flux NINE_R.nv NINE_R.hoff 6 (subsets NINE_R.rx.length 6))
+      (List.foldl (stepB (colN NINE_R) (colY NINE_R) NINE_R.flux NINE_R.nv NINE_R.hoff 6 (subsets NINE_R.rx.length 6))
+        []
+        (chR0 ++ chR1 ++ chR2 ++ chR3 ++ chR4 ++ chR5 ++ chR6 ++ chR7 ++ chR8 ++ chR9 ++ chR10 ++ chR11 ++ chR12 ++
+                                                                chR13 ++
+                                                              chR14 ++
+                                                            chR15 ++
+                                                          chR16 ++
+                                                        chR17 ++
+                                                      chR18 ++
+                                                    chR19 ++
+                                                  chR20 ++
+                                                chR21 ++
+                                              chR22 ++
+                                            chR23 ++
+                                          chR24 ++
+                                        chR25 ++
+                                      chR26 ++
+                                    chR27 ++
+                                  chR28 ++
+                                chR29 ++
+                              chR30 ++
+                            chR31 ++
+                          chR32 ++
+                        chR33 ++
+                      chR34 ++
+                    chR35 ++
+                  chR36 ++
+                chR37 ++
+              chR38 ++
+            chR39 ++
+          chR40))
+      chR41 =
+    a6NINER
+
+⊢ List.foldl (stepB (colN NINE_R) (colY NINE_R) NINE_R.flux NINE_R.nv NINE_R.hoff 6 (subsets NINE_R.rx.length 6))
+      (List.foldl (stepB (colN NINE_R) (colY NINE_R) NINE_R.flux NINE_R.nv NINE_R.hoff 6 (subsets NINE_R.rx.length 6))
+        []
+        (chR0 ++ chR1 ++ chR2 ++ chR3 ++ chR4 ++ chR5 ++ chR6 ++ chR7 ++ chR8 ++ chR9 ++ chR10 ++ chR11 ++ chR12 ++
+                                                                chR13 ++
+                                                              chR14 ++
+                                                            chR15 ++
+                                                          chR16 ++
+                                                        chR17 ++
+                                                      chR18 ++
+                                                    chR19 ++
+                                                  chR20 ++
+                                                chR21 ++
+                                              chR22 ++
+                                            chR23 ++
+                                          chR24 ++
+                                        chR25 ++
+                                      chR26 ++
+                                    chR27 ++
+                                  chR28 ++
+                                chR29 ++
+                              chR30 ++
+                            chR31 ++
+                          chR32 ++
+                        chR33 ++
+                      chR34 ++
+                    chR35 ++
+                  chR36 ++
+                chR37 ++
+              chR38 ++
+            chR39 ++
+          chR40))
+      chR41 =
+    a6NINER
+peak_kB=21572 exit=1
+
+real	6m22.934s
+user	5m41.100s
+sys	0m13.944s

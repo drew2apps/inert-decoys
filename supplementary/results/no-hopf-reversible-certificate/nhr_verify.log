@@ -1,0 +1,43 @@
+[   0.2s    64MB] PASS Hurwitz minors H2..H5 equal the (4.4) expansions
+[   0.2s    64MB] PASS identity (4.11): P6 D5 = (N6P5 - N5P6) D4 + c6 (T + N5 B2+), c5 = P5-N5, c6 = P6-N6, c0 free
+[   0.2s    64MB] PASS Prop 4.1 (4.5)
+[   0.2s    64MB] PASS Lemma 5.7: Delta3 W = c5 Delta2 - c1^2 c6 at an imaginary root
+[   0.2s    64MB] PASS Orlando: Delta5 = 0 at an imaginary root
+[   0.3s    72MB] vars ('a', 'b4', 'b10', 'c', 's', 'r', 'u3', 'v6', 'x9', 'y12', 'R1', 'R2', 'R3', 'R4')
+[   0.3s    72MB] PASS c0 == 1
+[   0.3s    72MB] PASS P5, P6 are the positive parts of c5, c6 in p (Vassena split)
+[   0.3s    72MB] PASS N5: 4 terms, 0 negative, has a term free of R1..R4
+[   0.3s    72MB] PASS N6: 24 terms, 0 negative, has a term free of R1..R4
+[   0.3s    72MB] PASS P5: 372 terms, 0 negative, has a term free of R1..R4
+[   0.3s    72MB] PASS P6: 58 terms, 0 negative, has a term free of R1..R4
+[   0.3s    72MB] PASS c1: 20 terms, 0 negative, has a term free of R1..R4
+[   0.3s    72MB] PASS c2: 140 terms, 0 negative, has a term free of R1..R4
+[   0.3s    72MB] PASS c3: 438 terms, 0 negative, has a term free of R1..R4
+[   0.3s    72MB] PASS c4: 629 terms, 0 negative, has a term free of R1..R4
+[   0.3s    72MB] PASS N6P5 - N5P6: 4812 terms, 0 negative, has a term free of R1..R4
+[   0.3s    72MB] PASS Delta2: 1266 terms, 0 negative, has a term free of R1..R4
+[   0.3s    76MB] PASS Delta3: 88721 terms, 0 negative, has a term free of R1..R4
+[   2.9s   389MB] PASS Delta4: 3961080 terms, 0 negative, has a term free of R1..R4
+[   4.8s   389MB] PASS B2+: 1851346 terms, 0 negative, has a term free of R1..R4
+[   6.3s   896MB] slicing T in b4: degree <= 9
+[   8.8s  1203MB]   slice b4^0: 5987277 terms; negatives so far 0
+[  17.4s  1923MB]   slice b4^1: 12083001 terms; negatives so far 0
+[  30.6s  2430MB]   slice b4^2: 16167062 terms; negatives so far 24
+[  43.6s  2430MB]   slice b4^3: 16477587 terms; negatives so far 168
+[  53.8s  2430MB]   slice b4^4: 13430139 terms; negatives so far 437
+[  59.8s  2430MB]   slice b4^5: 8806256 terms; negatives so far 626
+[  62.4s  2430MB]   slice b4^6: 4534667 terms; negatives so far 666
+[  63.2s  2430MB]   slice b4^7: 1806933 terms; negatives so far 666
+[  63.4s  2430MB]   slice b4^8: 491545 terms; negatives so far 666
+[  63.4s  2430MB]   slice b4^9: 62913 terms; negatives so far 666
+[  63.4s  2430MB] T expanded: 79847380 terms; 666 negative; 851372 terms at R1=..=R4=0 (NINE; session 7 R18 found 851,372)
+[  63.4s  2430MB] PASS T at R = 0 has 851,372 terms (matches R18 NINE expansion count)
+[  63.4s  2430MB] PASS every negative term of T is a monomial of the certificate (666 negatives, 666 rows)
+[  63.4s  2430MB] PASS R = 2T - S has no negative coefficient (checked on the 1942 monomials of S; elsewhere R = 2T and T has no other negative term)
+[  63.4s  2430MB] PASS R has a positive term free of R1..R4 (so T > 0 for all R_i >= 0): (5, 0, 4, 3, 0, 4, 2, 1, 0, 0, 0, 0, 0, 0)
+[  63.4s  2430MB] ALL PASS
+
+real	1m3.889s
+user	0m53.740s
+sys	0m9.301s
+exit 0

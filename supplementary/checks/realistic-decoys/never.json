@@ -1,0 +1,17 @@
+{
+ "n": 400,
+ "fires": {
+  "M": 0,
+  "Mp": 1,
+  "M_MAPKK": 0,
+  "Mpp_MKP3": 0,
+  "Mp_MKP3_dep": 1
+ },
+ "errors": {
+  "M": 0,
+  "Mp": 0,
+  "M_MAPKK": 0,
+  "Mpp_MKP3": 0,
+  "Mp_MKP3_dep": 0
+ }
+}

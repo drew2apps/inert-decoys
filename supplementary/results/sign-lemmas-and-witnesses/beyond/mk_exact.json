@@ -1,0 +1,40 @@
+{
+ "p0": {
+  "terms": 30,
+  "negative": 9
+ },
+ "p1": {
+  "terms": 47,
+  "negative": 2
+ },
+ "M_MKP3": {
+  "r0": {
+   "terms": 19,
+   "negative": 0
+  },
+  "W": {
+   "terms": 162,
+   "negative": 107
+  }
+ },
+ "Mp_MAPKK": {
+  "r0": {
+   "terms": 18,
+   "negative": 0
+  },
+  "W": {
+   "terms": 175,
+   "negative": 131
+  }
+ },
+ "Mp_MKP3": {
+  "r0": {
+   "terms": 16,
+   "negative": 0
+  },
+  "W": {
+   "terms": 174,
+   "negative": 116
+  }
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "stats": {
+  "nets": 400,
+  "states": 7880,
+  "pairs": 26940,
+  "skipped_imag": 0,
+  "fires": 200,
+  "viol": 0,
+  "q1_checked": 70,
+  "q1_ok": 70,
+  "div_ok": 70,
+  "by": {
+   "nP=0 dR=+0 p0r0<0=0 fires=False": 26143,
+   "nP=0 dR=+1 p0r0<0=1 fires=False": 300,
+   "nP=1 dR=+0 p0r0<0=0 fires=False": 284,
+   "nP=1 dR=-1 p0r0<0=1 fires=True": 162,
+   "nP=0 dR=+2 p0r0<0=0 fires=True": 20,
+   "nP=2 dR=-2 p0r0<0=0 fires=True": 9,
+   "nP=2 dR=+0 p0r0<0=0 fires=True": 3,
+   "nP=2 dR=+0 p0r0<0=0 fires=False": 8,
+   "nP=2 dR=-1 p0r0<0=1 fires=True": 1,
+   "nP=0 dR=+1 p0r0<0=1 fires=True": 1,
+   "nP=1 dR=+1 p0r0<0=1 fires=False": 5,
+   "nP=1 dR=+1 p0r0<0=1 fires=True": 4
+  },
+  "secs": 77.6
+ },
+ "violations": []
+}

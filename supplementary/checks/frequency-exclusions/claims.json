@@ -1,0 +1,48 @@
+{
+ "NINE L1": {
+  "lines": 294,
+  "unstable_lines": 1,
+  "example": {
+   "x": [
+    0.016201531462538693,
+    4.233881373486943,
+    0.003141340748732994,
+    8.275992649400514,
+    154.5875606193962,
+    0.007083566481221124,
+    0.031020156956245677,
+    0.6002270376545689,
+    0.13767530421389493,
+    1.0,
+    2.295189500722896
+   ],
+   "hX": 55221851300.74148,
+   "d6n": -5.069446625583671e-17
+  }
+ },
+ "NINE L2": {
+  "states_d6pos": 1087,
+  "D_not_Hurwitz": 0,
+  "P_unstable_at_large_hX": 0
+ },
+ "NINE L3": {
+  "folds": 1019,
+  "a5_nonpositive": 0,
+  "min_normalised_a5": 0.06223964031958662
+ },
+ "NINE_R L1": {
+  "lines": 103,
+  "unstable_lines": 0,
+  "example": null
+ },
+ "NINE_R L2": {
+  "states_d6pos": 510,
+  "D_not_Hurwitz": 0,
+  "P_unstable_at_large_hX": 0
+ },
+ "NINE_R L3": {
+  "folds": 992,
+  "a5_nonpositive": 0,
+  "min_normalised_a5": 0.11953540039993955
+ }
+}

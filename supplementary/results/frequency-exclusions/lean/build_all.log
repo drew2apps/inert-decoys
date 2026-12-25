@@ -1,0 +1,23 @@
+SignLib 1 s peak_kB=23860 exit=0
+Nets 1 s peak_kB=21760 exit=0
+NineLits 23 s peak_kB=444488 exit=0
+NineA6 19 s peak_kB=2598600 exit=0
+NineA5 30 s peak_kB=3727696 exit=0
+S11Clamp 33 s peak_kB=1912968 exit=0
+S11Limit 15 s peak_kB=1423316 exit=0
+S11 clamp forgeries refused
+S11 limit forgeries refused
+'HSign.clampM_NINE' depends on axioms: [propext]
+'HSign.clampE_NINE' depends on axioms: [propext]
+'HSign.clampMpp_NINE' depends on axioms: [propext]
+'HSign.clampF_NINE' depends on axioms: [propext]
+'HSign.clampME_NINE' depends on axioms: [propext]
+'HSign.clampMppF_NINE' depends on axioms: [propext]
+'HSign.b5Mp_pos_NINE' depends on axioms: [propext]
+'HSign.d5ME_pos_NINE' depends on axioms: [propext]
+'HSign.d5MppF_pos_NINE' depends on axioms: [propext]
+'HSign.a5NINE_eq' depends on axioms: [propext]
+'HSign.a6NINE_eq' depends on axioms: [propext]
+'HSign.limitFoldM_NINE' depends on axioms: [propext]
+'HSign.limitFoldMpp_NINE' depends on axioms: [propext]
+flip rejected (good)

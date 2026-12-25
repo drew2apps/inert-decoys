@@ -1,0 +1,179 @@
+\begin{thebibliography}{10}
+
+\bibitem{AlRadhawiAngeliSontag2020}
+M.~Ali Al-Radhawi, David Angeli, and Eduardo~D. Sontag.
+\newblock A computational framework for a {Lyapunov}-enabled analysis of
+  biochemical reaction networks.
+\newblock {\em PLoS Comput. Biol.}, 16(2):e1007681, 2020.
+
+\bibitem{AngeliSontag2008}
+David Angeli and Eduardo~D. Sontag.
+\newblock Translation-invariant monotone systems, and a global convergence
+  result for enzymatic futile cycles.
+\newblock {\em Nonlinear Anal. Real World Appl.}, 9(1):128--140, 2008.
+
+\bibitem{BozemanMorales2017}
+Luna Bozeman and Adriana Morales.
+\newblock No oscillations in the {Michaelis--Menten} approximation of the dual
+  futile cycle under a sequential and distributive mechanism.
+\newblock {\em SIAM Undergrad. Res. Online}, 10:21--28, 2017.
+
+\bibitem{BuragoBuragoIvanov2001}
+Dmitri Burago, Yuri Burago, and Sergei Ivanov.
+\newblock {\em A Course in Metric Geometry}, volume~33 of {\em Graduate Studies
+  in Mathematics}.
+\newblock American Mathematical Society, Providence, RI, 2001.
+
+\bibitem{repo16}
+Drew Carlson.
+\newblock Code, certificates, verifiers and {Lean} developments for the four
+  companion articles on inert decoys and multisite phosphorylation.
+\newblock \url{https://github.com/drew2apps/inert-decoys}, 2026.
+
+\bibitem{CarlsonDecoy}
+Drew Carlson.
+\newblock When does one slow decoy create a purely imaginary eigenvalue pair in
+  a bistable switch? {An} index theorem and regular switches, 2026.
+\newblock Companion paper, December 2026.
+
+\bibitem{CarlsonClass}
+Drew Carlson.
+\newblock Which inert decoys make the dual futile cycle oscillate? {A} {H}opf
+  classification for irreversible and reversible enzyme binding, 2026.
+\newblock Companion paper, December 2026.
+
+\bibitem{Fenichel1979}
+Neil Fenichel.
+\newblock Geometric singular perturbation theory for ordinary differential
+  equations.
+\newblock {\em J. Differential Equations}, 31(1):53--98, 1979.
+
+\bibitem{GKMO2006}
+Tom{\'a}{\v s} Gedeon, Hiroshi Kokubu, Konstantin Mischaikow, and Hiroe Oka.
+\newblock The {Conley} index for fast-slow systems {II}: multidimensional slow
+  variable.
+\newblock {\em J. Differential Equations}, 225(1):242--307, 2006.
+
+\bibitem{GKMOR1999}
+Tom{\'a}{\v s} Gedeon, Hiroshi Kokubu, Konstantin Mischaikow, Hiroe Oka, and
+  James~F. Reineck.
+\newblock The {Conley} index for fast-slow systems {I}: one-dimensional slow
+  variable.
+\newblock {\em J. Dynam. Differential Equations}, 11(3):427--470, 1999.
+
+\bibitem{GedeonSontag2007}
+Tom{\'a}{\v s} Gedeon and Eduardo~D. Sontag.
+\newblock Oscillations in multi-stable monotone systems with slowly varying
+  feedback.
+\newblock {\em J. Differential Equations}, 239:273--295, 2007.
+
+\bibitem{Hartman2002}
+Philip Hartman.
+\newblock {\em Ordinary Differential Equations}, volume~38 of {\em Classics in
+  Applied Mathematics}.
+\newblock SIAM, Philadelphia, 2 edition, 2002.
+
+\bibitem{Hirsch1985}
+Morris~W. Hirsch.
+\newblock Systems of differential equations that are competitive or cooperative
+  {II}: convergence almost everywhere.
+\newblock {\em SIAM J. Math. Anal.}, 16(3):423--439, 1985.
+
+\bibitem{Johansson2017}
+Fredrik Johansson.
+\newblock Arb: efficient arbitrary-precision midpoint-radius interval
+  arithmetic.
+\newblock {\em IEEE Trans. Comput.}, 66(8):1281--1292, 2017.
+
+\bibitem{Jones1995}
+Christopher K. R.~T. Jones.
+\newblock Geometric singular perturbation theory.
+\newblock In {\em Dynamical Systems (Montecatini Terme, 1994)}, volume 1609 of
+  {\em Lecture Notes in Mathematics}, pages 44--118. Springer, Berlin, 1995.
+
+\bibitem{KKO1986}
+Petar~V. Kokotovi{\'c}, Hassan~K. Khalil, and John O'Reilly.
+\newblock {\em Singular Perturbation Methods in Control: Analysis and Design}.
+\newblock Academic Press, London, 1986.
+
+\bibitem{LiMuldowney1993}
+Yong Li and James~S. Muldowney.
+\newblock On {Bendixson}'s criterion.
+\newblock {\em J. Differential Equations}, 106(1):27--39, 1993.
+
+\bibitem{Muldowney1990}
+James~S. Muldowney.
+\newblock Compound matrices and ordinary differential equations.
+\newblock {\em Rocky Mountain J. Math.}, 20(4):857--872, 1990.
+
+\bibitem{PapachristodoulouPrajna2002}
+Antonis Papachristodoulou and Stephen Prajna.
+\newblock On the construction of {Lyapunov} functions using the sum of squares
+  decomposition.
+\newblock In {\em Proceedings of the 41st IEEE Conference on Decision and
+  Control}, volume~3, pages 3482--3487, 2002.
+
+\bibitem{Parker2024}
+Jeremy~P. Parker.
+\newblock The {Lorenz} system as a gradient-like system.
+\newblock arXiv:2401.10649, 2024.
+
+\bibitem{Parrilo2003}
+Pablo~A. Parrilo.
+\newblock Semidefinite programming relaxations for semialgebraic problems.
+\newblock {\em Math. Program., Ser. B}, 96(2):293--320, 2003.
+
+\bibitem{PeyrlParrilo2008}
+Helfried Peyrl and Pablo~A. Parrilo.
+\newblock Computing sum of squares decompositions with rational coefficients.
+\newblock {\em Theoret. Comput. Sci.}, 409(2):269--281, 2008.
+
+\bibitem{SaberiKhalil1984}
+Ali Saberi and Hassan Khalil.
+\newblock Quadratic-type {Lyapunov} functions for singularly perturbed systems.
+\newblock {\em IEEE Trans. Automat. Control}, 29(6):542--550, 1984.
+
+\bibitem{SchneiderVidyasagar1970}
+Hans Schneider and Mathukumalli Vidyasagar.
+\newblock Cross-positive matrices.
+\newblock {\em SIAM J. Numer. Anal.}, 7(4):508--519, 1970.
+
+\bibitem{Smith1995}
+Hal~L. Smith.
+\newblock {\em Monotone Dynamical Systems: An Introduction to the Theory of
+  Competitive and Cooperative Systems}, volume~41 of {\em Mathematical Surveys
+  and Monographs}.
+\newblock American Mathematical Society, Providence, RI, 1995.
+
+\bibitem{TobascoGoluskinDoering2018}
+Ian Tobasco, David Goluskin, and Charles~R. Doering.
+\newblock Optimal bounds and extremal trajectories for time averages in
+  nonlinear dynamical systems.
+\newblock {\em Phys. Lett. A}, 382:382--386, 2018.
+
+\bibitem{Tung2018}
+Hwai-Ray Tung.
+\newblock Precluding oscillations in {Michaelis--Menten} approximations of
+  dual-site phosphorylation systems.
+\newblock arXiv:1712.03594v2, 2018.
+
+\bibitem{Vassena2026}
+Nicola Vassena.
+\newblock Sequential and distributive dual futile cycle: {Hopf} bifurcation can
+  occur under parameter-rich kinetics but cannot occur under mass action
+  kinetics.
+\newblock arXiv:2608.27081, 2026.
+\newblock v1 27 August 2026, v2 14 September 2026.
+
+\bibitem{WangSontag2008}
+Liming Wang and Eduardo~D. Sontag.
+\newblock On the number of steady states in a multiple futile cycle.
+\newblock {\em J. Math. Biol.}, 57(1):29--52, 2008.
+
+\bibitem{WangSontag2008JNS}
+Liming Wang and Eduardo~D. Sontag.
+\newblock Singularly perturbed monotone systems and an application to double
+  phosphorylation cycles.
+\newblock {\em J. Nonlinear Sci.}, 18(5):527--550, 2008.
+
+\end{thebibliography}

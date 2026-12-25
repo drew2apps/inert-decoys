@@ -1,0 +1,23 @@
+{
+ "saddle_pairs": 1077,
+ "hyp_a>0": [
+  579,
+  0,
+  0,
+  355
+ ],
+ "a=0_fire_r0<=0": [
+  0,
+  []
+ ],
+ "a>0_defonly_fire_r0<=0": [
+  0,
+  []
+ ],
+ "violations": [
+  0,
+  []
+ ],
+ "twolaw_hyp": 169,
+ "nearfold_hyp": 511
+}

@@ -1,0 +1,19 @@
+NINE L1 294 1  L2 {'states_d6pos': 1087, 'D_not_Hurwitz': 0, 'P_unstable_at_large_hX': 0}
+NINE L3 {'folds': 1019, 'a5_nonpositive': 0, 'min_normalised_a5': 0.06223964031958662}
+NINE_R L1 103 0  L2 {'states_d6pos': 510, 'D_not_Hurwitz': 0, 'P_unstable_at_large_hX': 0}
+NINE_R L3 {'folds': 992, 'a5_nonpositive': 0, 'min_normalised_a5': 0.11953540039993955}
+  "lines": 294,
+  "unstable_lines": 1,
+  "D_not_Hurwitz": 0,
+  "P_unstable_at_large_hX": 0
+  "folds": 1019,
+  "a5_nonpositive": 0,
+  "min_normalised_a5": 0.06223964031958662
+  "lines": 103,
+  "unstable_lines": 0,
+  "D_not_Hurwitz": 0,
+  "P_unstable_at_large_hX": 0
+  "folds": 992,
+  "a5_nonpositive": 0,
+  "min_normalised_a5": 0.11953540039993955
+secs 81

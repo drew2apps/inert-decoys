@@ -1,0 +1,4 @@
+T7.lean:1:122: error: [Error pretty printing: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information]
+peak_kB=416048 exit=1

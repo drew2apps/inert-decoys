@@ -1,0 +1,69 @@
+% Shared preamble and notation for the two papers on inert decoys in the dual futile cycle.
+% build.sh copies this file next to each main.tex.
+\usepackage[margin=1in,marginparwidth=0.8in,marginparsep=0.08in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array,longtable}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{refcount}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem*{theoremA}{Theorem A}
+\newtheorem*{theoremB}{Theorem B}
+\newtheorem*{theoremC}{Theorem C}
+\newtheorem*{theoremD}{Theorem D}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{problem}[theorem]{Open problem}
+% ---------------------------------------------------------------- notation
+\newcommand{\DFC}{\mathrm{DFC}}
+\newcommand{\DFCR}{\mathrm{DFC}_{\mathrm R}}
+\newcommand{\spc}[1]{\mathrm{#1}}
+\newcommand{\Mp}{\mathrm M_{\mathrm p}}
+\newcommand{\Mpp}{\mathrm M_{\mathrm{pp}}}
+\newcommand{\ME}{\mathrm{ME}}
+\newcommand{\MpE}{\mathrm{M_pE}}
+\newcommand{\MpF}{\mathrm{M_pF}}
+\newcommand{\MppF}{\mathrm{M_{pp}F}}
+\newcommand{\kon}{k_{\mathrm{on}}}
+\newcommand{\koff}{k_{\mathrm{off}}}
+\newcommand{\nR}{n_{\mathrm R}}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\Rz}{\mathcal R_0}
+\newcommand{\tot}{\mathrm{tot}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\cE}{\mathcal E}
+% ---------------------------------------------------------------- the reversible network: complete or conditional
+% \ifRcomplete selects the wording of every statement about decoys on M and Mpp at stable states of DFC_R. With
+% \Rcompletefalse (the default) these statements are conditional on the four open conditions (OC1)-(OC4) of the
+% classification paper (Section 4.3) and say so; with \Rcompletetrue they read as the full statements (to be used only
+% once every condition is certified). To build the complete version without editing this file, compile with
+%   pdflatex "\def\RCOMPLETE{1}\input{main}"   (build.sh does this, job name main_Rcomplete).
+\newif\ifRcomplete
+\Rcompletefalse
+\ifdefined\RCOMPLETE\Rcompletetrue\fi
+% ---------------------------------------------------------------- cross-paper references
+% Numbers of theorems in the other papers are frozen printed numbers; no aux file is read.
+% ---------------------------------------------------------------- pending pieces of proofs
+% \pending{id}{one-line description} marks a piece of a proof that is not yet complete. It typesets a red tag in the
+% text and, outside floats and mathematics, a red margin note; every use is written to \jobname.pnd, from which
+% gen_pending.py builds PENDING.md. Remove all uses (and this macro) before submission.
+\makeatletter
+\newwrite\pnd@file
+\immediate\openout\pnd@file=\jobname.pnd\relax
+\newif\ifshowpending \showpendingfalse % red tags are for internal drafts only: \showpendingtrue prints them
+\newcommand{\pending}[2]{%
+  \ifshowpending\textcolor{red}{\textsuperscript{\textsf{\scriptsize[pending:\,#1]}}}%
+  \ifx\@captype\@undefined\ifmmode\else
+    \marginpar{\raggedright\scriptsize\textcolor{red}{\textsf{pending:\\#1}}}\fi\fi\fi
+  \protected@write\pnd@file{}{\string\pendingentry{#1}{\detokenize{#2}}{\thepage}}%
+}
+\makeatother
+\emergencystretch=3em

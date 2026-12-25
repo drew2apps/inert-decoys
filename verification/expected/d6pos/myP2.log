@@ -1,0 +1,8 @@
+P2 Delta5 terms 1226774 0.6 s
+  slice (0,): terms 945896 negative 0 check True bnd [('w', 395307, 0)] (3.6s, rss 880 MB)
+  slice (1,): terms 937507 negative 0 check True bnd [('w', 391635, 0)] (3.7s, rss 880 MB)
+  slice (2,): terms 908951 negative 0 check True bnd [('w', 379287, 0)] (3.8s, rss 880 MB)
+  slice (3,): terms 846378 negative 0 check True bnd [('w', 352686, 0)] (3.5s, rss 880 MB)
+  slice (4,): terms 731949 negative 0 check True bnd [('w', 305089, 0)] (3.0s, rss 880 MB)
+  slice (5,): terms 488445 negative 0 check True bnd [('w', 192941, 0)] (2.1s, rss 880 MB)
+P2 TOTAL 4859126 negative 0 bad []

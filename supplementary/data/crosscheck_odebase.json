@@ -1,0 +1,742 @@
+{
+"BIOMD0000000002": {
+"ok": true
+},
+"BIOMD0000000006": {
+"ok": null,
+"why": "parse/eval error IndexError('list index out of range')"
+},
+"BIOMD0000000011": {
+"ok": true
+},
+"BIOMD0000000014": {
+"ok": true
+},
+"BIOMD0000000026": {
+"ok": true
+},
+"BIOMD0000000028": {
+"ok": true
+},
+"BIOMD0000000030": {
+"ok": true
+},
+"BIOMD0000000035": {
+"ok": true,
+"note": "1 species constant in SBML, variables in ODEbase"
+},
+"BIOMD0000000038": {
+"ok": true,
+"note": "4 species constant in SBML, variables in ODEbase"
+},
+"BIOMD0000000040": {
+"ok": true,
+"note": "2 species constant in SBML, variables in ODEbase"
+},
+"BIOMD0000000046": {
+"ok": true,
+"note": "4 species constant in SBML, variables in ODEbase"
+},
+"BIOMD0000000050": {
+"ok": true
+},
+"BIOMD0000000052": {
+"ok": true
+},
+"BIOMD0000000057": {
+"ok": true
+},
+"BIOMD0000000069": {
+"ok": true
+},
+"BIOMD0000000072": {
+"ok": true
+},
+"BIOMD0000000080": {
+"ok": true
+},
+"BIOMD0000000082": {
+"ok": true
+},
+"BIOMD0000000085": {
+"ok": true
+},
+"BIOMD0000000086": {
+"ok": true
+},
+"BIOMD0000000091": {
+"ok": null,
+"why": "parse/eval error SyntaxError(\"'[' was never closed\", ('<unknown>', 1, 1, '[((-1)*k3*x4*x1 + 1*k4*x5 + 1*k5*x5*x14 + (-1)*k8*x1*x3 + 1*k9*"
+},
+"BIOMD0000000092": {
+"ok": true
+},
+"BIOMD0000000099": {
+"ok": true
+},
+"BIOMD0000000102": {
+"ok": true
+},
+"BIOMD0000000103": {
+"ok": true
+},
+"BIOMD0000000105": {
+"ok": true,
+"note": "4 species constant in SBML, variables in ODEbase"
+},
+"BIOMD0000000108": {
+"ok": true,
+"note": "2 species constant in SBML, variables in ODEbase"
+},
+"BIOMD0000000123": {
+"ok": true
+},
+"BIOMD0000000147": {
+"ok": true
+},
+"BIOMD0000000156": {
+"ok": true
+},
+"BIOMD0000000159": {
+"ok": true
+},
+"BIOMD0000000163": {
+"ok": true
+},
+"BIOMD0000000178": {
+"ok": false,
+"why": "extra species without value",
+"only_theirs": [
+"BoNT"
+]
+},
+"BIOMD0000000198": {
+"ok": true,
+"note": "3 species constant in SBML, variables in ODEbase"
+},
+"BIOMD0000000199": {
+"ok": false,
+"why": "extra species without value",
+"only_theirs": [
+"NADPH",
+"O2",
+"citrulline",
+"NO3"
+]
+},
+"BIOMD0000000200": {
+"ok": true,
+"note": "1 species constant in SBML, variables in ODEbase"
+},
+"BIOMD0000000205": {
+"ok": true
+},
+"BIOMD0000000220": {
+"ok": false,
+"why": "rhs differs",
+"species": [
+"Baxm",
+"Bax2"
+],
+"n_bad": 2,
+"ratio": [
+"7289447/7538397",
+"42353865/83855417"
+],
+"n_extra": 0
+},
+"BIOMD0000000226": {
+"ok": true,
+"note": "10 species constant in SBML, variables in ODEbase"
+},
+"BIOMD0000000229": {
+"ok": true
+},
+"BIOMD0000000230": {
+"ok": true,
+"note": "2 species constant in SBML, variables in ODEbase"
+},
+"BIOMD0000000233": {
+"ok": true,
+"note": "2 species constant in SBML, variables in ODEbase"
+},
+"BIOMD0000000243": {
+"ok": false,
+"why": "rhs differs",
+"species": [
+"p43_p41"
+],
+"n_bad": 1,
+"ratio": [
+"943722237127/965422104254"
+],
+"n_extra": 0
+},
+"BIOMD0000000252": {
+"ok": true
+},
+"BIOMD0000000257": {
+"ok": true,
+"note": "3 species constant in SBML, variables in ODEbase"
+},
+"BIOMD0000000259": {
+"ok": true
+},
+"BIOMD0000000260": {
+"ok": true
+},
+"BIOMD0000000261": {
+"ok": true
+},
+"BIOMD0000000267": {
+"ok": true
+},
+"BIOMD0000000270": {
+"ok": true,
+"note": "1 species constant in SBML, variables in ODEbase"
+},
+"BIOMD0000000271": {
+"ok": true
+},
+"BIOMD0000000272": {
+"ok": true
+},
+"BIOMD0000000282": {
+"ok": true,
+"note": "1 species constant in SBML, variables in ODEbase"
+},
+"BIOMD0000000283": {
+"ok": true
+},
+"BIOMD0000000289": {
+"ok": true,
+"note": "1 species constant in SBML, variables in ODEbase"
+},
+"BIOMD0000000292": {
+"ok": false,
+"why": "rhs differs",
+"species": [
+"NADPH",
+"ATP",
+"X"
+],
+"n_bad": 3,
+"ratio": [
+"162720/196183",
+"-16639/9046",
+"0"
+],
+"n_extra": 3
+},
+"BIOMD0000000314": {
+"ok": false,
+"why": "extra species without value",
+"only_theirs": [
+"SHP1",
+"IL13"
+]
+},
+"BIOMD0000000315": {
+"ok": true,
+"note": "1 species constant in SBML, variables in ODEbase"
+},
+"BIOMD0000000321": {
+"ok": true
+},
+"BIOMD0000000332": {
+"ok": true,
+"note": "1 species constant in SBML, variables in ODEbase"
+},
+"BIOMD0000000333": {
+"ok": true
+},
+"BIOMD0000000334": {
+"ok": true,
+"note": "1 species constant in SBML, variables in ODEbase"
+},
+"BIOMD0000000335": {
+"ok": true
+},
+"BIOMD0000000346": {
+"ok": true
+},
+"BIOMD0000000357": {
+"ok": true
+},
+"BIOMD0000000359": {
+"ok": true
+},
+"BIOMD0000000360": {
+"ok": true
+},
+"BIOMD0000000361": {
+"ok": true
+},
+"BIOMD0000000362": {
+"ok": true
+},
+"BIOMD0000000363": {
+"ok": true
+},
+"BIOMD0000000364": {
+"ok": true,
+"note": "1 species constant in SBML, variables in ODEbase"
+},
+"BIOMD0000000365": {
+"ok": true
+},
+"BIOMD0000000368": {
+"ok": true
+},
+"BIOMD0000000369": {
+"ok": true
+},
+"BIOMD0000000389": {
+"ok": true,
+"note": "3 species constant in SBML, variables in ODEbase"
+},
+"BIOMD0000000405": {
+"ok": true,
+"note": "1 species constant in SBML, variables in ODEbase"
+},
+"BIOMD0000000407": {
+"ok": false,
+"why": "rhs differs",
+"species": [
+"TNFR_E",
+"TNF_E",
+"TNF_TNFR_E",
+"TNFR"
+],
+"n_bad": 47,
+"ratio": [
+"1/1344",
+"1/1344",
+"1/1344",
+"5/16"
+],
+"n_extra": 0
+},
+"BIOMD0000000413": {
+"ok": true
+},
+"BIOMD0000000430": {
+"ok": true
+},
+"BIOMD0000000431": {
+"ok": true
+},
+"BIOMD0000000447": {
+"ok": true
+},
+"BIOMD0000000459": {
+"ok": true,
+"note": "1 species constant in SBML, variables in ODEbase"
+},
+"BIOMD0000000460": {
+"ok": true,
+"note": "1 species constant in SBML, variables in ODEbase"
+},
+"BIOMD0000000475": {
+"ok": true
+},
+"BIOMD0000000478": {
+"ok": true,
+"note": "3 species constant in SBML, variables in ODEbase"
+},
+"BIOMD0000000483": {
+"ok": true
+},
+"BIOMD0000000484": {
+"ok": true
+},
+"BIOMD0000000485": {
+"ok": true
+},
+"BIOMD0000000486": {
+"ok": true
+},
+"BIOMD0000000487": {
+"ok": true
+},
+"BIOMD0000000491": {
+"ok": true
+},
+"BIOMD0000000492": {
+"ok": true
+},
+"BIOMD0000000500": {
+"ok": true
+},
+"BIOMD0000000501": {
+"ok": true
+},
+"BIOMD0000000504": {
+"ok": true,
+"note": "3 species constant in SBML, variables in ODEbase"
+},
+"BIOMD0000000519": {
+"ok": true
+},
+"BIOMD0000000521": {
+"ok": true
+},
+"BIOMD0000000530": {
+"ok": true,
+"note": "3 species constant in SBML, variables in ODEbase"
+},
+"BIOMD0000000539": {
+"ok": true
+},
+"BIOMD0000000552": {
+"ok": true,
+"note": "1 species constant in SBML, variables in ODEbase"
+},
+"BIOMD0000000553": {
+"ok": true,
+"note": "1 species constant in SBML, variables in ODEbase"
+},
+"BIOMD0000000559": {
+"ok": true,
+"note": "1 species constant in SBML, variables in ODEbase"
+},
+"BIOMD0000000581": {
+"ok": true,
+"note": "3 species constant in SBML, variables in ODEbase"
+},
+"BIOMD0000000599": {
+"ok": true
+},
+"BIOMD0000000609": {
+"ok": true
+},
+"BIOMD0000000629": {
+"ok": true
+},
+"BIOMD0000000637": {
+"ok": true
+},
+"BIOMD0000000638": {
+"ok": true
+},
+"BIOMD0000000646": {
+"ok": null,
+"why": "parse/eval error IndexError('list index out of range')"
+},
+"BIOMD0000000647": {
+"ok": true
+},
+"BIOMD0000000651": {
+"ok": true
+},
+"BIOMD0000000661": {
+"ok": true
+},
+"BIOMD0000000663": {
+"ok": true
+},
+"BIOMD0000000667": {
+"ok": true,
+"note": "1 species constant in SBML, variables in ODEbase"
+},
+"BIOMD0000000676": {
+"ok": true,
+"note": "2 species constant in SBML, variables in ODEbase"
+},
+"BIOMD0000000679": {
+"ok": null,
+"why": "parse/eval error IndexError('list index out of range')"
+},
+"BIOMD0000000680": {
+"ok": null,
+"why": "parse/eval error IndexError('list index out of range')"
+},
+"BIOMD0000000687": {
+"ok": true
+},
+"BIOMD0000000688": {
+"ok": true
+},
+"BIOMD0000000692": {
+"ok": true
+},
+"BIOMD0000000705": {
+"ok": false,
+"why": "rhs differs",
+"species": [
+"nucleus_RNA_Inr",
+"cytoplasm_RNA_Inr",
+"cytoplasm_Inr",
+"nucleus_RNA_Sod2"
+],
+"n_bad": 6,
+"ratio": [
+"0",
+"0",
+"0",
+"0"
+],
+"n_extra": 25
+},
+"BIOMD0000000707": {
+"ok": true
+},
+"BIOMD0000000708": {
+"ok": true
+},
+"BIOMD0000000709": {
+"ok": true
+},
+"BIOMD0000000710": {
+"ok": true
+},
+"BIOMD0000000716": {
+"ok": true
+},
+"BIOMD0000000726": {
+"ok": true
+},
+"BIOMD0000000742": {
+"ok": true
+},
+"BIOMD0000000745": {
+"ok": true
+},
+"BIOMD0000000747": {
+"ok": true
+},
+"BIOMD0000000748": {
+"ok": true
+},
+"BIOMD0000000755": {
+"ok": true
+},
+"BIOMD0000000758": {
+"ok": true
+},
+"BIOMD0000000759": {
+"ok": true
+},
+"BIOMD0000000765": {
+"ok": true
+},
+"BIOMD0000000769": {
+"ok": true
+},
+"BIOMD0000000770": {
+"ok": true
+},
+"BIOMD0000000777": {
+"ok": true
+},
+"BIOMD0000000780": {
+"ok": true
+},
+"BIOMD0000000781": {
+"ok": true
+},
+"BIOMD0000000782": {
+"ok": true
+},
+"BIOMD0000000783": {
+"ok": true
+},
+"BIOMD0000000785": {
+"ok": true
+},
+"BIOMD0000000788": {
+"ok": true
+},
+"BIOMD0000000793": {
+"ok": true
+},
+"BIOMD0000000795": {
+"ok": true
+},
+"BIOMD0000000796": {
+"ok": true
+},
+"BIOMD0000000815": {
+"ok": true
+},
+"BIOMD0000000827": {
+"ok": true
+},
+"BIOMD0000000836": {
+"ok": false,
+"why": "rhs differs",
+"species": [
+"S",
+"P"
+],
+"n_bad": 2,
+"ratio": [
+"5559/9274",
+"-13/5"
+],
+"n_extra": 0
+},
+"BIOMD0000000842": {
+"ok": true,
+"note": "3 species constant in SBML, variables in ODEbase"
+},
+"BIOMD0000000851": {
+"ok": true
+},
+"BIOMD0000000854": {
+"ok": true
+},
+"BIOMD0000000868": {
+"ok": true,
+"note": "1 species constant in SBML, variables in ODEbase"
+},
+"BIOMD0000000870": {
+"ok": true,
+"note": "1 species constant in SBML, variables in ODEbase"
+},
+"BIOMD0000000871": {
+"ok": true
+},
+"BIOMD0000000874": {
+"ok": false,
+"why": "rhs differs",
+"species": [
+"V"
+],
+"n_bad": 1,
+"ratio": [
+"741249937/1041249937"
+],
+"n_extra": 0
+},
+"BIOMD0000000875": {
+"ok": false,
+"why": "rhs differs",
+"species": [
+"V_I",
+"V_NI"
+],
+"n_bad": 2,
+"ratio": [
+"11/20",
+"1625/281"
+],
+"n_extra": 0
+},
+"BIOMD0000000880": {
+"ok": true
+},
+"BIOMD0000000882": {
+"ok": false,
+"why": "our species missing in ODEbase",
+"only_ours": [
+"S",
+"I",
+"Z",
+"R"
+]
+},
+"BIOMD0000000885": {
+"ok": true
+},
+"BIOMD0000000886": {
+"ok": true
+},
+"BIOMD0000000887": {
+"ok": true
+},
+"BIOMD0000000892": {
+"ok": true
+},
+"BIOMD0000000894": {
+"ok": true
+},
+"BIOMD0000000905": {
+"ok": true
+},
+"BIOMD0000000906": {
+"ok": true
+},
+"BIOMD0000000911": {
+"ok": true
+},
+"BIOMD0000000916": {
+"ok": true
+},
+"BIOMD0000000922": {
+"ok": true
+},
+"BIOMD0000000932": {
+"ok": true
+},
+"BIOMD0000000940": {
+"ok": true
+},
+"BIOMD0000000945": {
+"ok": true
+},
+"BIOMD0000000946": {
+"ok": true
+},
+"BIOMD0000000951": {
+"ok": true
+},
+"BIOMD0000000957": {
+"ok": true
+},
+"BIOMD0000000958": {
+"ok": true
+},
+"BIOMD0000000962": {
+"ok": true,
+"note": "1 species constant in SBML, variables in ODEbase"
+},
+"BIOMD0000000968": {
+"ok": true,
+"note": "1 species constant in SBML, variables in ODEbase"
+},
+"BIOMD0000000970": {
+"ok": true,
+"note": "1 species constant in SBML, variables in ODEbase"
+},
+"BIOMD0000000987": {
+"ok": true
+},
+"BIOMD0000001004": {
+"ok": false,
+"why": "rhs differs",
+"species": [
+"RORgtmRNA"
+],
+"n_bad": 1,
+"ratio": [
+"48840290767/48840316075"
+],
+"n_extra": 0
+},
+"BIOMD0000001011": {
+"ok": true
+},
+"BIOMD0000001021": {
+"ok": true,
+"note": "1 species constant in SBML, variables in ODEbase"
+},
+"BIOMD0000001024": {
+"ok": true
+},
+"BIOMD0000001031": {
+"ok": true
+},
+"BIOMD0000001034": {
+"ok": true
+},
+"BIOMD0000001035": {
+"ok": true
+},
+"BIOMD0000001037": {
+"ok": true
+},
+"BIOMD0000001038": {
+"ok": true
+}
+}

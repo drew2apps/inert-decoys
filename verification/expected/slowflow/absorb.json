@@ -1,0 +1,24 @@
+{
+ "ME_roots": [
+  "17 - sqrt(33)",
+  "sqrt(33) + 17"
+ ],
+ "ME_Ustar": "17 - sqrt(33)",
+ "ME_Ustar_float": 11.255437353461971,
+ "ME_negative_on": [
+  "17 - sqrt(33)",
+  "16"
+ ],
+ "ME_check": true,
+ "MppF_roots": [
+  "12 - 4*sqrt(3)",
+  "4*sqrt(3) + 12"
+ ],
+ "MppF_Ustar": "12 - 4*sqrt(3)",
+ "MppF_Ustar_float": 5.071796769724491,
+ "MppF_check": true,
+ "MppF_Ustar_below_51over10": true,
+ "MppF_max_u": 6,
+ "MppF_bigger_root_gt_6": true,
+ "ME_bigger_root_gt_16": true
+}

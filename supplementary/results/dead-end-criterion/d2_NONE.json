@@ -1,0 +1,32 @@
+[
+ {
+  "kappa": 1.5,
+  "kon": 0.045,
+  "Kd": 1.0,
+  "konD": 1.0,
+  "n_states": 10648,
+  "n_bistable_like": 2616,
+  "n_two_rhp": 0,
+  "hopf_edges": 0
+ },
+ {
+  "kappa": 10.0,
+  "kon": 0.3,
+  "Kd": 1.0,
+  "konD": 1.0,
+  "n_states": 10648,
+  "n_bistable_like": 2606,
+  "n_two_rhp": 0,
+  "hopf_edges": 0
+ },
+ {
+  "kappa": 30.0,
+  "kon": 0.8999999999999999,
+  "Kd": 1.0,
+  "konD": 1.0,
+  "n_states": 10648,
+  "n_bistable_like": 2599,
+  "n_two_rhp": 0,
+  "hopf_edges": 0
+ }
+]

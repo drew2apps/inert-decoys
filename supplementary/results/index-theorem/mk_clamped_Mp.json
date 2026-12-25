@@ -1,0 +1,55 @@
+{
+ "X": "Mp",
+ "zero_roots": 2,
+ "degree": 8,
+ "coef_neg": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  1,
+  1
+ ],
+ "H": [
+  {
+   "k": 1,
+   "terms": 6,
+   "neg": 0
+  },
+  {
+   "k": 2,
+   "terms": 38,
+   "neg": 0
+  },
+  {
+   "k": 3,
+   "terms": 159,
+   "neg": 0
+  },
+  {
+   "k": 4,
+   "terms": 462,
+   "neg": 0
+  },
+  {
+   "k": 5,
+   "terms": 982,
+   "neg": 0
+  },
+  {
+   "k": 6,
+   "terms": 1774,
+   "neg": 0
+  },
+  {
+   "k": 7,
+   "terms": 2718,
+   "neg": 0
+  }
+ ],
+ "all_positive": false,
+ "note": "H_n = a_n * H_(n-1); for core, a_n (= p0) changes sign (saddles) so only H_1..H_(n-1) are tested"
+}

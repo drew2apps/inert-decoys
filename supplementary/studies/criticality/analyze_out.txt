@@ -1,0 +1,27 @@
+models 20; sigma 0.5; non-ok or ambiguous counts: 94
+id   npub Ppub  | null(all): n  P>=.. median  frac_npos>=1 frac_npos>=2 | null(npos>=1): n median pct
+0026 3 0.67 | 12 med 0.00 pct 1.00 f1 1.00 f2 0.00 | 12 med 0.00 pct 1.00
+0035 1 0.00 | 12 med 0.00 pct 0.50 f1 1.00 f2 0.00 | 12 med 0.00 pct 0.50
+0233 2 0.58 | 12 med 0.04 pct 1.00 f1 0.25 f2 0.25 |  3 med 0.33 pct 1.00
+0249 1 0.00 | 12 med 0.00 pct 0.38 f1 0.17 f2 0.00 |  2 med 0.42 pct 0.25
+0252 1 0.42 | 12 med 0.00 pct 1.00 f1 0.58 f2 0.08 |  7 med 0.00 pct 1.00
+0257 2 0.50 | 12 med 0.00 pct 0.92 f1 0.17 f2 0.17 |  2 med 0.33 pct 0.50
+0294 1 0.00 | 12 med 0.00 pct 0.42 f1 0.08 f2 0.00 |  1 med 0.09 pct 0.00
+0539 1 0.00 | 12 med 0.00 pct 0.46 f1 1.00 f2 0.08 | 12 med 0.00 pct 0.46
+0630 3 0.58 | 12 med 0.00 pct 1.00 f1 1.00 f2 0.00 | 12 med 0.00 pct 1.00
+0663 1 0.67 | 12 med 0.00 pct 1.00 f1 0.00 f2 0.00 |  0 -
+0742 1 0.00 | 12 med 0.00 pct 0.38 f1 0.58 f2 0.25 |  7 med 0.00 pct 0.29
+0748 2 1.00 | 12 med 0.00 pct 1.00 f1 0.00 f2 0.00 |  0 -
+0770 published count ambiguous or failed: excluded
+0796 2 0.42 | 12 med 0.00 pct 1.00 f1 0.00 f2 0.00 |  0 -
+0870 1 0.00 | 12 med 0.00 pct 0.50 f1 1.00 f2 0.00 | 12 med 0.00 pct 0.50
+0871 published count ambiguous or failed: excluded
+0905 1 0.08 | 12 med 0.08 pct 0.54 f1 0.58 f2 0.08 |  7 med 0.08 pct 0.50
+0906 1 0.00 | 12 med 0.00 pct 0.29 f1 0.75 f2 0.00 |  9 med 0.00 pct 0.33
+0919 3 0.67 | 12 med 0.00 pct 0.96 f1 0.50 f2 0.08 |  6 med 0.00 pct 1.00
+1034 2 0.33 | 12 med 0.00 pct 0.92 f1 0.75 f2 0.00 |  9 med 0.00 pct 0.89
+all null bases: 18 models, mean percentile of published 0.736 (0.5 = typical); perm p(closer) 0.0001, p(farther) 1.0000; pub above null median in 11, below in 5
+null bases with n_pos>=1: 15 models, mean percentile of published 0.614 (0.5 = typical); perm p(closer) 0.0635, p(farther) 0.9371; pub above null median in 6, below in 5
+count: published n_pos>=2 in 8/18; expected under null (all) 1.00, under null conditioned on n_pos>=1 2.96
+  P(>= 8 | null all) = 0.0000; P(<= 8) = 1.0000
+  P(>= 8 | null cond) = 0.0000; P(<= 8) = 1.0000

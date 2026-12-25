@@ -1,0 +1,6 @@
+'CHopf.CHopf.n3Siteirreversible_lo_ok' does not depend on any axioms
+'CHopf.CHopf.n3Siteirreversible_hi_ok' does not depend on any axioms
+'CHopf.CHopf.n3Siteirreversible_family' does not depend on any axioms
+Flip.lean:123:59: error: Tactic `decide` proved that the proposition
+  checkEnd hi_n3Siteirreversible (-1) = true
+is false

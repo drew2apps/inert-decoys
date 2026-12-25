@@ -1,0 +1,702 @@
+{
+ "BIOMD0000000026": {
+  "laws": 3,
+  "pts": [
+   {
+    "pt": "x",
+    "zero_mult": 3,
+    "p0_neg": true,
+    "fired": [
+     "Mpp",
+     "MKP3",
+     "Mp_MAPKK",
+     "Mp_MKP3_dep",
+     "Mp_MKP3",
+     "M_MKP3"
+    ],
+    "lane_fired_same": true,
+    "witness": {
+     "X": "Mpp",
+     "c": 3,
+     "X_in_law": true,
+     "fires": true,
+     "omega": "1/1000",
+     "ext_zero_mult": 4,
+     "Q1_exact": true,
+     "divisible": true,
+     "rest_stable": true,
+     "G0_nonzero": true,
+     "Re_dlam_dalpha_sign": -1,
+     "ok": true
+    }
+   },
+   {
+    "pt": "x2",
+    "zero_mult": 3,
+    "p0_neg": false
+   }
+  ]
+ },
+ "BIOMD0000000028": {
+  "laws": 3,
+  "pts": [
+   {
+    "pt": "x",
+    "zero_mult": 3,
+    "p0_neg": false
+   },
+   {
+    "pt": "x2",
+    "zero_mult": 3,
+    "p0_neg": true,
+    "fired": [
+     "M",
+     "MpY",
+     "MEK",
+     "MKP3",
+     "MpY_MEK",
+     "MpT_MEK",
+     "MpY_MKP3",
+     "M_MKP3_Y"
+    ],
+    "lane_fired_same": true,
+    "witness": {
+     "X": "M",
+     "c": 3,
+     "X_in_law": true,
+     "fires": true,
+     "omega": "1/100",
+     "ext_zero_mult": 4,
+     "Q1_exact": true,
+     "divisible": true,
+     "rest_stable": true,
+     "G0_nonzero": true,
+     "Re_dlam_dalpha_sign": -1,
+     "ok": true
+    }
+   }
+  ]
+ },
+ "BIOMD0000000030": {
+  "laws": 3,
+  "pts": [
+   {
+    "pt": "x",
+    "zero_mult": 3,
+    "p0_neg": false
+   },
+   {
+    "pt": "x2",
+    "zero_mult": 3,
+    "p0_neg": true,
+    "fired": [
+     "MAPKK",
+     "MKP",
+     "MpY_MAPKK",
+     "MpT_MAPKK",
+     "MpY_MKP_Y",
+     "MpY_MKP_T",
+     "MpT_MKP_Y",
+     "MpT_MKP_T",
+     "M_MKP_T",
+     "M_MKP_Y"
+    ],
+    "lane_fired_same": true,
+    "witness": {
+     "X": "MAPKK",
+     "c": 3,
+     "X_in_law": true,
+     "fires": true,
+     "omega": "1/100",
+     "ext_zero_mult": 4,
+     "Q1_exact": true,
+     "divisible": true,
+     "rest_stable": true,
+     "G0_nonzero": true,
+     "Re_dlam_dalpha_sign": -1,
+     "ok": true
+    }
+   }
+  ]
+ },
+ "BIOMD0000000035": {
+  "laws": 2,
+  "pts": [
+   {
+    "pt": "x",
+    "zero_mult": 2,
+    "p0_neg": false
+   },
+   {
+    "pt": "x2",
+    "zero_mult": 2,
+    "p0_neg": false
+   }
+  ]
+ },
+ "BIOMD0000000046": {
+  "laws": 2,
+  "pts": [
+   {
+    "pt": "x",
+    "zero_mult": 2,
+    "p0_neg": true,
+    "fired": [
+     "per3",
+     "ArH",
+     "coIII",
+     "per2"
+    ],
+    "lane_fired_same": true,
+    "witness": {
+     "X": "per3",
+     "c": 2,
+     "X_in_law": true,
+     "fires": true,
+     "omega": "1/100",
+     "ext_zero_mult": 3,
+     "Q1_exact": true,
+     "divisible": true,
+     "rest_stable": true,
+     "G0_nonzero": true,
+     "Re_dlam_dalpha_sign": -1,
+     "ok": true
+    }
+   },
+   {
+    "pt": "x2",
+    "zero_mult": 2,
+    "p0_neg": false
+   }
+  ]
+ },
+ "BIOMD0000000102": {
+  "laws": 0,
+  "pts": [
+   {
+    "pt": "x",
+    "zero_mult": 0,
+    "p0_neg": true,
+    "fired": [],
+    "lane_fired_same": true
+   },
+   {
+    "pt": "x2",
+    "zero_mult": 0,
+    "p0_neg": false
+   }
+  ]
+ },
+ "BIOMD0000000233": {
+  "laws": 0,
+  "pts": [
+   {
+    "pt": "x",
+    "zero_mult": 0,
+    "p0_neg": false
+   },
+   {
+    "pt": "x2",
+    "zero_mult": 0,
+    "p0_neg": true,
+    "fired": [],
+    "lane_fired_same": true
+   }
+  ]
+ },
+ "BIOMD0000000249": {
+  "laws": 0,
+  "pts": [
+   {
+    "pt": "x",
+    "zero_mult": 0,
+    "p0_neg": false
+   },
+   {
+    "pt": "x2",
+    "zero_mult": 0,
+    "p0_neg": true,
+    "fired": [],
+    "lane_fired_same": true
+   }
+  ]
+ },
+ "BIOMD0000000252": {
+  "laws": 0,
+  "pts": [
+   {
+    "pt": "x",
+    "zero_mult": 0,
+    "p0_neg": true,
+    "fired": [],
+    "lane_fired_same": true
+   },
+   {
+    "pt": "x2",
+    "zero_mult": 0,
+    "p0_neg": false
+   }
+  ]
+ },
+ "BIOMD0000000257": {
+  "laws": 0,
+  "pts": [
+   {
+    "pt": "x",
+    "zero_mult": 0,
+    "p0_neg": false
+   },
+   {
+    "pt": "x2",
+    "zero_mult": 0,
+    "p0_neg": true,
+    "fired": [],
+    "lane_fired_same": true
+   }
+  ]
+ },
+ "BIOMD0000000294": {
+  "laws": 0,
+  "pts": [
+   {
+    "pt": "x",
+    "zero_mult": 0,
+    "p0_neg": false
+   },
+   {
+    "pt": "x2",
+    "zero_mult": 0,
+    "p0_neg": true,
+    "fired": [],
+    "lane_fired_same": true
+   }
+  ]
+ },
+ "BIOMD0000000367": {
+  "laws": 0,
+  "pts": [
+   {
+    "pt": "x",
+    "zero_mult": 0,
+    "p0_neg": true,
+    "fired": [],
+    "lane_fired_same": true
+   },
+   {
+    "pt": "x2",
+    "zero_mult": 0,
+    "p0_neg": false
+   }
+  ]
+ },
+ "BIOMD0000000447": {
+  "laws": 0,
+  "pts": [
+   {
+    "pt": "x",
+    "zero_mult": 0,
+    "p0_neg": true,
+    "fired": [],
+    "lane_fired_same": true
+   },
+   {
+    "pt": "x2",
+    "zero_mult": 0,
+    "p0_neg": false
+   }
+  ]
+ },
+ "BIOMD0000000539": {
+  "laws": 1,
+  "pts": [
+   {
+    "pt": "x",
+    "zero_mult": 1,
+    "p0_neg": true,
+    "fired": [
+     "gB"
+    ],
+    "lane_fired_same": true,
+    "witness": {
+     "X": "gB",
+     "c": 1,
+     "X_in_law": true,
+     "fires": true,
+     "omega": "1/100",
+     "ext_zero_mult": 2,
+     "Q1_exact": true,
+     "divisible": true,
+     "rest_stable": true,
+     "G0_nonzero": true,
+     "Re_dlam_dalpha_sign": -1,
+     "ok": true
+    }
+   },
+   {
+    "pt": "x2",
+    "zero_mult": 1,
+    "p0_neg": false
+   }
+  ]
+ },
+ "BIOMD0000000630": {
+  "laws": 0,
+  "pts": [
+   {
+    "pt": "x",
+    "zero_mult": 0,
+    "p0_neg": true,
+    "fired": [],
+    "lane_fired_same": true
+   },
+   {
+    "pt": "x2",
+    "zero_mult": 0,
+    "p0_neg": false
+   }
+  ]
+ },
+ "BIOMD0000000646": {
+  "laws": 1,
+  "pts": [
+   {
+    "pt": "x",
+    "zero_mult": 1,
+    "p0_neg": false
+   },
+   {
+    "pt": "x2",
+    "zero_mult": 1,
+    "p0_neg": true,
+    "fired": [
+     "Cdh1",
+     "Emi1Cdh1"
+    ],
+    "lane_fired_same": true,
+    "witness": {
+     "X": "Cdh1",
+     "c": 1,
+     "X_in_law": true,
+     "fires": true,
+     "omega": "1/10000",
+     "ext_zero_mult": 2,
+     "Q1_exact": true,
+     "divisible": true,
+     "rest_stable": true,
+     "G0_nonzero": true,
+     "Re_dlam_dalpha_sign": -1,
+     "ok": true
+    }
+   }
+  ]
+ },
+ "BIOMD0000000663": {
+  "laws": 0,
+  "pts": [
+   {
+    "pt": "x",
+    "zero_mult": 0,
+    "p0_neg": false
+   },
+   {
+    "pt": "x2",
+    "zero_mult": 0,
+    "p0_neg": true,
+    "fired": [],
+    "lane_fired_same": true
+   }
+  ]
+ },
+ "BIOMD0000000742": {
+  "laws": 0,
+  "pts": [
+   {
+    "pt": "x",
+    "zero_mult": 0,
+    "p0_neg": false
+   },
+   {
+    "pt": "x2",
+    "zero_mult": 0,
+    "p0_neg": true,
+    "fired": [],
+    "lane_fired_same": true
+   }
+  ]
+ },
+ "BIOMD0000000748": {
+  "laws": 0,
+  "pts": [
+   {
+    "pt": "x",
+    "zero_mult": 0,
+    "p0_neg": true,
+    "fired": [],
+    "lane_fired_same": true
+   },
+   {
+    "pt": "x2",
+    "zero_mult": 0,
+    "p0_neg": false
+   }
+  ]
+ },
+ "BIOMD0000000759": {
+  "laws": 0,
+  "pts": [
+   {
+    "pt": "x",
+    "zero_mult": 0,
+    "p0_neg": false
+   },
+   {
+    "pt": "x2",
+    "zero_mult": 0,
+    "p0_neg": true,
+    "fired": [],
+    "lane_fired_same": true
+   }
+  ]
+ },
+ "BIOMD0000000769": {
+  "laws": 0,
+  "pts": [
+   {
+    "pt": "x",
+    "zero_mult": 0,
+    "p0_neg": false
+   },
+   {
+    "pt": "x2",
+    "zero_mult": 0,
+    "p0_neg": true,
+    "fired": [],
+    "lane_fired_same": true
+   }
+  ]
+ },
+ "BIOMD0000000770": {
+  "laws": 0,
+  "pts": [
+   {
+    "pt": "x",
+    "zero_mult": 0,
+    "p0_neg": true,
+    "fired": [],
+    "lane_fired_same": true
+   },
+   {
+    "pt": "x2",
+    "zero_mult": 0,
+    "p0_neg": false
+   }
+  ]
+ },
+ "BIOMD0000000796": {
+  "laws": 0,
+  "pts": [
+   {
+    "pt": "x",
+    "zero_mult": 0,
+    "p0_neg": true,
+    "fired": [],
+    "lane_fired_same": true
+   },
+   {
+    "pt": "x2",
+    "zero_mult": 0,
+    "p0_neg": false
+   }
+  ]
+ },
+ "BIOMD0000000846": {
+  "laws": 0,
+  "pts": [
+   {
+    "pt": "x",
+    "zero_mult": 0,
+    "p0_neg": false
+   },
+   {
+    "pt": "x2",
+    "zero_mult": 0,
+    "p0_neg": true,
+    "fired": [],
+    "lane_fired_same": true
+   }
+  ]
+ },
+ "BIOMD0000000870": {
+  "laws": 1,
+  "pts": [
+   {
+    "pt": "x",
+    "zero_mult": 1,
+    "p0_neg": false
+   },
+   {
+    "pt": "x2",
+    "zero_mult": 1,
+    "p0_neg": true,
+    "fired": [
+     "NIK",
+     "p100_NIK"
+    ],
+    "lane_fired_same": true,
+    "witness": {
+     "X": "NIK",
+     "c": 1,
+     "X_in_law": true,
+     "fires": true,
+     "omega": "1/1000",
+     "ext_zero_mult": 2,
+     "Q1_exact": true,
+     "divisible": true,
+     "rest_stable": true,
+     "G0_nonzero": true,
+     "Re_dlam_dalpha_sign": -1,
+     "ok": true
+    }
+   }
+  ]
+ },
+ "BIOMD0000000871": {
+  "laws": 1,
+  "pts": [
+   {
+    "pt": "x",
+    "zero_mult": 1,
+    "p0_neg": true,
+    "fired": [
+     "NIK",
+     "p100_NIK"
+    ],
+    "lane_fired_same": true,
+    "witness": {
+     "X": "NIK",
+     "c": 1,
+     "X_in_law": true,
+     "fires": true,
+     "omega": "1/100",
+     "ext_zero_mult": 2,
+     "Q1_exact": true,
+     "divisible": true,
+     "rest_stable": true,
+     "G0_nonzero": true,
+     "Re_dlam_dalpha_sign": -1,
+     "ok": true
+    }
+   },
+   {
+    "pt": "x2",
+    "zero_mult": 1,
+    "p0_neg": false
+   }
+  ]
+ },
+ "BIOMD0000000880": "k length 15 vs 13 reactions",
+ "BIOMD0000000905": {
+  "laws": 0,
+  "pts": [
+   {
+    "pt": "x",
+    "zero_mult": 0,
+    "p0_neg": true,
+    "fired": [],
+    "lane_fired_same": true
+   },
+   {
+    "pt": "x2",
+    "zero_mult": 0,
+    "p0_neg": false
+   }
+  ]
+ },
+ "BIOMD0000000906": {
+  "laws": 0,
+  "pts": [
+   {
+    "pt": "x",
+    "zero_mult": 0,
+    "p0_neg": true,
+    "fired": [],
+    "lane_fired_same": true
+   },
+   {
+    "pt": "x2",
+    "zero_mult": 0,
+    "p0_neg": false
+   }
+  ]
+ },
+ "BIOMD0000000919": {
+  "laws": 0,
+  "pts": [
+   {
+    "pt": "x",
+    "zero_mult": 0,
+    "p0_neg": true,
+    "fired": [],
+    "lane_fired_same": true
+   },
+   {
+    "pt": "x2",
+    "zero_mult": 0,
+    "p0_neg": false
+   }
+  ]
+ },
+ "BIOMD0000001034": {
+  "laws": 0,
+  "pts": [
+   {
+    "pt": "x",
+    "zero_mult": 0,
+    "p0_neg": false
+   },
+   {
+    "pt": "x2",
+    "zero_mult": 0,
+    "p0_neg": true,
+    "fired": [],
+    "lane_fired_same": true
+   }
+  ]
+ },
+ "BIOMD0000001035": {
+  "laws": 0,
+  "pts": [
+   {
+    "pt": "x",
+    "zero_mult": 0,
+    "p0_neg": false
+   },
+   {
+    "pt": "x2",
+    "zero_mult": 0,
+    "p0_neg": true,
+    "fired": [],
+    "lane_fired_same": true
+   }
+  ]
+ },
+ "pub26_M_MKP3": {
+  "X": "M_MKP3",
+  "c": 3,
+  "X_in_law": true,
+  "p0": "-1580820456122873856/311309814453125",
+  "r0": "902291218916548608/1556549072265625",
+  "W": "768150370096284074561244235401421790380032/278627176652662456035614013671875",
+  "fires": true,
+  "omega": "1/1000",
+  "alpha": "1545315126681964322780722161509145464468496982712438948363374168057/151000906955167625441765207786396104837365139077465304418227708050000",
+  "beta": "128554503911122453106916078131581552557720470875967308089871673483/151000906955167625441765207786396104837365139077465304418227708050000",
+  "ext_zero_mult": 4,
+  "Q1_exact": true,
+  "divisible": true,
+  "rest_stable": true,
+  "G0_nonzero": true,
+  "Re_dlam_dalpha_sign": -1,
+  "ok": true
+ }
+}

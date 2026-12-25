@@ -1,0 +1,248 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Three sites is the threshold for Hopf bifurcation in sequential\\ distributive phosphorylation, for every binding pattern}
+\author{Drew Carlson\thanks{ORCID 0009-0002-2198-2181. Code, certificates and Lean proofs:
+\url{https://github.com/drew2apps/inert-decoys}.}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In the sequential distributive $n$-site phosphorylation cycle under mass action, each enzyme--substrate complex may
+or may not dissociate back, giving $2^{2n}$ binding patterns. We give a computer-assisted proof of a supercritical
+Hopf bifurcation for $n=3$ with no dissociation at all, and combine it with two perturbation lemmas: adding
+dissociation reactions, an instance of an inheritance theorem of Banaji, Boros and Hofbauer, and adding a site,
+Mislan's argument extended to a new site with irreversible binding. This gives a supercritical Hopf bifurcation, hence
+orbitally stable periodic orbits, for every $n\ge3$ and every pattern. With the one-site exclusion and a certificate of a
+companion paper for all sixteen two-site patterns (Vassena's theorem in the reversible case), three sites is the threshold
+for a purely imaginary eigenvalue pair at a positive steady state, for every pattern. For reversible binding this
+threshold is due to Mislan; the content here is the irreversible and mixed patterns.
+\end{abstract}
+
+\section{The networks}
+
+Fix $n\ge1$. The substrate has forms $M_0,\dots,M_n$, and there are a kinase $E$ and a phosphatase $F$. For each
+site $i=0,\dots,n-1$,
+\[
+M_i+E\to M_iE\to M_{i+1}+E,\qquad M_{i+1}+F\to M_{i+1}F\to M_i+F,
+\]
+and for each complex in a chosen set $R$ of the $2n$ complexes also the dissociation $M_iE\to M_i+E$ or
+$M_{i+1}F\to M_{i+1}+F$. Write $C_n^R$ for the resulting mass-action network; all rate constants of the reactions
+present are positive. There are three conservation laws (substrate, kinase, phosphatase), so the stoichiometric
+subspace has dimension $s=3n$. The pattern $R=\emptyset$ is the \emph{strongly irreversible} network in the
+terminology of Kaihnsa and Telek \cite{KaihnsaTelek2024}; $R$ the full set is the usual reversible model.
+
+For $n=1$ no positive steady state has a nonzero purely imaginary eigenvalue, for any of the four patterns: in convex
+parameters the reduced cubic has coefficients $a_1,a_2,a_3$ and Hurwitz determinant $a_1a_2-a_3$ with only positive
+coefficients (an exact expansion for each of the four patterns, repeated by item \texttt{ns-base} of the verification
+package), so by Orlando's formula there is no imaginary pair (this is consistent with the global convergence
+result of Angeli and Sontag \cite{AngeliSontag2008} and with \cite[Lem.~4.5]{Mislan2026}). For $n=2$ the reversible
+network has no Hopf bifurcation by a theorem of Vassena \cite{Vassena2026}. The companion paper
+\cite[Thm.~2.1]{CarlsonClass} proves the exclusion for all sixteen patterns, the reversible one included, by one
+certificate, with the data and verifier in \cite{repo16}, so the two-site input rests on that theorem alone. Neither
+source is refereed; for partial exclusions in reduced two-site networks see
+\cite{ConradiFeliuMincheva2020,FeliuKaihnsa2024}.
+
+Oscillations in multisite phosphorylation are known numerically for other mechanisms: mixed processive and
+distributive mechanisms \cite{SuwanmajoKrishnan2015,Rubinstein2016}, for which Conradi, Mincheva and Shiu proved the
+emergence of oscillations \cite{ConradiMinchevaShiu2019}. For the sequential distributive mechanism with reversible
+binding, Mislan \cite{Mislan2026} gives a three-site Hopf point, a site-addition argument and the threshold $n\ge3$
+\cite[Thms.~3.1, 4.1 and~4.6]{Mislan2026}; that preprint is unrefereed, and it reports a Lean proof that attracting periodic
+orbits exist for every $n\ge3$ \cite[App.~A]{Mislan2026}. Its theorems assume positive dissociation
+constants, and it remarks that the limit of a dissociation constant to zero is regular \cite[\S7.2]{Mislan2026}. That
+remark does not by itself give a Hopf point on a face where some dissociation constants vanish, since nondegeneracy
+would have to persist along the whole path to the face. To our knowledge the irreversible network and the mixed
+patterns have not been treated. We therefore start from the irreversible network and add dissociations.
+
+\section{Results}
+
+\begin{theorem}[Base case]\label{thm:base}
+There is a one-parameter family of positive rate constants and substrate totals for $C_3^{\emptyset}$, along which a
+positive steady state
+crosses the imaginary axis transversally at a parameter value $t^*$, with all other eigenvalues on the
+stoichiometric class in the open left half-plane, and with negative first Lyapunov coefficient. Hence $C_3^{\emptyset}$
+has a supercritical Hopf bifurcation, with orbitally asymptotically stable periodic orbits within the class.
+\end{theorem}
+
+The family fixes rational steady-state fluxes and concentrations (convex parameters) and varies $t=1/x_{M_0}$, so only
+the rate constants of the reactions consuming $M_0$ move, linearly in $t$, and all stay positive (the substrate total
+changes with $t$; the kinase and phosphatase totals do not). The data are
+\begin{gather*}
+(x_{M_1},x_{M_2},x_{M_3})=\big(\tfrac{31697}{25000},\tfrac{253323}{1000},\tfrac{95891}{250}\big),\qquad
+(x_E,x_F)=\big(\tfrac{1519}{80000},\tfrac{15509}{40000}\big),\\
+(x_{M_0E},x_{M_1E},x_{M_2E})=\big(\tfrac{107641}{100000000},\tfrac{861431}{10000000},\tfrac{108711}{1250}\big),\\
+(x_{M_1F},x_{M_2F},x_{M_3F})=\big(\tfrac{254629}{100000},\tfrac{9887}{6250000},\tfrac{26559}{1250000}\big),\\
+(\phi_0,\phi_1,\phi_2)=\big(\tfrac{29757}{2500000},\tfrac{31171}{20000000},\tfrac{813027}{10000000}\big),
+\end{gather*}
+where $\phi_i$ is the common flux of the four reactions $M_i+E\to M_iE\to M_{i+1}+E$ and
+$M_{i+1}+F\to M_{i+1}F\to M_i+F$; each rate constant is the flux divided by the product of the reactant concentrations.
+At $t^*$, $x_{M_0}\approx25.489$ and the totals are approximately $(S_T,E_T,F_T)=(753.27,87.075,2.9568)$. On the rational
+bracket $[19616607103/500000000000,\,39233214207/1000000000000]$ exact Sturm counts give $a_9>0$ and Hurwitz
+determinants $\Delta_1,\dots,\Delta_7>0$ throughout, while $\Delta_8$ has exactly one simple root
+$t^*=0.0392332142065305603857\ldots$; Liu's criterion \cite{Liu1994} then gives one simple imaginary pair, the rest
+stable, and transversality. The first Lyapunov coefficient is computed from Kuznetsov's formula
+\cite[(3.20)]{Kuznetsov} in reduced coordinates on the stoichiometric class (with $E$, $F$ and $M_0$ eliminated),
+in ball arithmetic at 1200 bits on a ball containing $t^*$. That ball is not the bracket displayed above: the root is
+first isolated, exactly, in a rational interval of width below $10^{-90}$. All reactions are at most bimolecular, so the vector
+field is quadratic and the trilinear term of (3.20) vanishes. With the eigenvector normalised
+by $q_{M_1}=1$ it lies in a $1200$-bit ball of radius below $10^{-59}$ whose centre is $-0.5649194972\ldots$; only its
+sign is independent of the normalisation.
+An independent recomputation in 90-digit floating point, in full coordinates with a bordered solve, agrees to 40
+digits, and simulation on the unstable side shows the square-root growth of the amplitude. At both bracket endpoints
+the steady state, the conservation laws, the reduced characteristic polynomial, the positivity of its coefficients
+and of $\Delta_1,\dots,\Delta_7$, and the opposite signs of $\Delta_8$ are checked by the Lean kernel with
+\texttt{decide +kernel} and no axioms; positivity on the interior of the bracket, simplicity of the root, Liu's
+criterion and the Lyapunov coefficient are not formalised \cite{repo16}. The verification package in the repository
+rebuilds $C_3^{\emptyset}$ from its reaction list and rechecks the Sturm counts on the bracket, Liu's criterion and the
+ball enclosure of $l_1$, with planted controls, for the base case and for every row of the table in Section~3
+(item \texttt{ns-base}, quick mode), and regenerates and kernel-checks the four Lean endpoint files (item
+\texttt{ns-lean}, full mode).
+
+\begin{theorem}[Adding dissociation]\label{thm:unbind}
+Let $C_n^R$ have a nondegenerate Hopf point: a simple pair $\pm i\omega$, the rest of the reduced spectrum in the open
+left half-plane, transversal in a $C^1$ parameter $\mu$, and $l_1\ne0$ (mass action makes the field polynomial in the state, so
+$l_1$ is defined). Then for every $R'\supseteq R$ there are
+positive dissociation constants for which $C_n^{R'}$ has a nondegenerate Hopf point, transversal in the same parameter
+$\mu$, with the same sign of $l_1$.
+\end{theorem}
+
+\begin{proof}
+Give each added dissociation reaction the rate constant $\delta>0$. No species and no conservation law changes, and
+the vector field depends smoothly on $\delta$ and $C^1$ on $\mu$, reducing at $\delta=0$ to the old one. The totals may vary with $\mu$, and with them the class; we use the same reduced
+coordinates on every class (one species eliminated per conservation law), so that the field lives on a fixed space of
+dimension $s$ and the totals enter as parameters. The steady state is a
+nondegenerate zero of the field restricted to the class, so it continues (in the class $C^1$) in $(\mu,\delta)$ and stays
+positive; the simple pair continues as $\lambda(\mu,\delta)$, and $\operatorname{Re}\lambda(\mu_0,0)=0$ with
+$\partial_\mu\operatorname{Re}\lambda\ne0$ gives $\mu(\delta)$ with $\operatorname{Re}\lambda=0$ and
+$\operatorname{Im}\lambda\ne0$. The other eigenvalues stay in the open left half-plane, and $l_1$ and the
+transversality derivative are continuous, so their signs persist for small $\delta$.
+\end{proof}
+
+A dissociation reaction is the negative of its association reaction, so Theorem~\ref{thm:unbind} is the enlargement
+E1 of Banaji, Boros and Hofbauer \cite[Thm.~3.2]{BBH2025}, which preserves nondegenerate local bifurcations; we state
+the special case for completeness.
+
+\begin{theorem}[Adding a site]\label{thm:site}
+Let $C_n^R$ have a nondegenerate Hopf point in a one-parameter family of rate constants and totals. Then for every
+pattern $R_{\mathrm{new}}$ of the two new complexes, $C_{n+1}^{R\cup R_{\mathrm{new}}}$ has a nondegenerate Hopf point
+in the sense of Theorem~\ref{thm:unbind}, transversal in the same parameter, with the same sign of $l_1$.
+\end{theorem}
+
+\begin{proof}
+The new species are $M_nE$, $M_{n+1}$, $M_{n+1}F$, with reactions $M_n+E\to M_nE$ (constant $\varepsilon a$),
+$M_nE\to M_{n+1}+E$ ($c$), $M_{n+1}+F\to M_{n+1}F$ ($b$), $M_{n+1}F\to M_n+F$ ($d$), and dissociations $M_nE\to M_n+E$
+($u$), $M_{n+1}F\to M_{n+1}+F$ ($u'$) as $R_{\mathrm{new}}$ prescribes, with $a,b,c,d>0$ and $u,u'\ge0$; the old totals
+are kept, the new species joining the existing ones, so no conservation law is added. At $\varepsilon=0$ the point
+$(x(\mu),0,0,0)$ is a steady state in the class, and the Jacobian there is block upper triangular, because the new
+equations depend on old species only through $\varepsilon a\,x_{M_n}x_E$ and $-b\,x_{M_{n+1}}x_F$, whose derivatives in
+the old species vanish at $\varepsilon=0$, $x_{M_{n+1}}=0$. The new block, in the order $(M_nE,M_{n+1},M_{n+1}F)$, is
+\[
+\begin{pmatrix}-(c+u)&0&0\\ c&-bx_F&u'\\ 0&bx_F&-(d+u')\end{pmatrix},
+\]
+with eigenvalues $-(c+u)$ and those of a $2\times2$ block of negative trace and determinant $b\,x_F\,d>0$: all in the
+open left half-plane. Since the Jacobian maps into the stoichiometric subspace and the number of conservation laws is
+unchanged, the spectrum on the class is the old reduced spectrum together with these three, so the steady state is
+nondegenerate on the class and continues to $\varepsilon>0$ by the implicit function theorem, the old coordinates
+staying positive. The new steady-state equations give $(c+u)x_{M_nE}=\varepsilon a\,x_{M_n}x_E$,
+$(d+u')x_{M_{n+1}F}=b\,x_F\,x_{M_{n+1}}$ and $c\,x_{M_nE}+u'x_{M_{n+1}F}=b\,x_F\,x_{M_{n+1}}$, whence
+$x_{M_{n+1}}=c(d+u')x_{M_nE}/(b\,x_F\,d)$, so all three new coordinates are positive for $\varepsilon>0$. The simple
+pair continues, and the transversality argument of Theorem~\ref{thm:unbind} gives $\mu(\varepsilon)$. At
+$\varepsilon=0$ the critical eigenvector is $(q_{\mathrm{old}},0)$; the quadratic terms send old directions to old
+components only, so (with $A$ the Jacobian on the stoichiometric subspace, where it is invertible) the vectors
+$A^{-1}B(q,\bar q)$ and $(2i\omega-A)^{-1}B(q,q)$ have vanishing new parts, and $B$ of
+two such vectors again has vanishing new components; all reactions are at most bimolecular, so the trilinear term
+of $l_1$ is zero and only the bilinear term $B$ has to be followed. The old block row of the adjoint equation is the old adjoint
+equation; the adjoint vector may have a nonzero new part, but it is paired only with vectors whose new part vanishes,
+so the normalisation is unchanged. Hence $l_1$ at $\varepsilon=0$ equals the old $l_1$, and its sign persists for small
+$\varepsilon>0$.
+\end{proof}
+
+This is the argument of \cite[Thm.~4.1]{Mislan2026}; the version above also allows $u=0$ or $u'=0$, that is, a new
+site with irreversible binding. We were not able to deduce it
+from the enlargements of \cite{BBH2025}, nor from the result of Banaji, Boros and Hofbauer that adding species while
+preserving the rank preserves nondegenerate behaviours \cite{BBH2022}: adding a site adds three species and raises the
+rank by three. The argument is the standard one for an added block that is stable at $\varepsilon=0$ and coupled
+only at order $\varepsilon$.
+
+\begin{corollary}\label{cor:all}
+For every $n\ge3$ and every one of the $2^{2n}$ binding patterns $R$, the network $C_n^R$ has positive rate constants
+and totals at which it undergoes a supercritical Hopf bifurcation, and hence has orbitally asymptotically stable
+periodic orbits within the stoichiometric class.
+\end{corollary}
+
+\begin{proof}
+The conclusions of Theorems~\ref{thm:unbind} and~\ref{thm:site} are again their hypotheses, so they can be iterated.
+Start from Theorem~\ref{thm:base}, add sites by Theorem~\ref{thm:site}, choosing for each new pair of complexes the
+dissociations prescribed by $R$, and then add the remaining dissociations of the first three sites by
+Theorem~\ref{thm:unbind}.
+\end{proof}
+
+Because the reversible case follows from the irreversible base point through Theorem~\ref{thm:unbind}, this also gives
+a route to the reversible statement of \cite{Mislan2026} that is independent of its three-site certificate.
+Combining Corollary~\ref{cor:all} with the one-site and two-site exclusions quoted in Section~1: three sites is the
+exact threshold for a purely imaginary eigenvalue pair at a positive steady state, for every binding pattern,
+where the case $n=2$ rests on the
+unrefereed computer-assisted theorem \cite[Thm.~2.1]{CarlsonClass} (and, for reversible binding, independently on
+\cite{Vassena2026}).
+
+\section{Explicit instances}
+
+Each row is an exact crossing certificate with a ball-arithmetic first Lyapunov coefficient; the four marked rows are
+also checked by the Lean kernel at both bracket endpoints \cite{repo16}.
+
+\begin{center}
+\small
+\begin{tabular}{lccrr}
+\toprule
+case & $n$ & dissociation & $t^*$ & $l_1$ (sign intrinsic)\\
+\midrule
+irreversible & 3 & none & $0.0392332142$ & $-0.5649194973$\quad(Lean)\\
+reversible, flux $10^{-6}$ & 3 & all & $0.0392329555$ & $-0.5649250228$\\
+reversible, flux $1/100$ & 3 & all & $0.0388610085$ & $-0.5726633004$\quad(Lean)\\
+mixed, kinase only & 3 & kinase complexes & $0.0392100760$ & $-0.5654293458$\\
+irreversible & 4 & none & $0.0392332908$ & $-0.5649191340$\quad(Lean)\\
+reversible, flux $10^{-6}$ & 4 & all & $0.0392330321$ & $-0.5649246595$\quad(Lean)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Here the \emph{dissociation flux} is the steady-state flux of each dissociation reaction present; the flux of the matching
+association reaction is raised by the same amount, so the net fluxes $\phi_i$ are unchanged. The dissociation flux
+$1/100$ is comparable to the site fluxes ($0.0016$ to $0.081$), so the reversible three-site
+instance is well outside the small-$\delta$ regime of Theorem~\ref{thm:unbind}. The enclosures have radius below $10^{-59}$, the table gives their centres rounded to ten digits,
+and the values are stated for the normalisation $q_{M_1}=1$.
+
+\begin{remark}
+The point is extreme: $\omega=3.56\cdot10^{-4}$, a period of about $1.8\cdot10^4$ time units, and the kinase is
+$99.88\%$ held in the last site's complex ($x_{M_2E}/E_{\mathrm{tot}}=0.9988$), with $86\%$ of the phosphatase in
+$M_1F$. Existence is proved; the parameters are not biologically typical. The shared enzymes are heavily sequestered. At these points,
+however, the two-site core obtained by deleting the extra sites is at a Hurwitz-stable state at which no single inert
+binder on any of its nine species gives an imaginary pair (an exact decision at two points,
+\cite[Sec.~8]{CarlsonDecoy}), so the three-site crossing is not a one-binder effect on that core. Which
+species of the $n$-site cycle an inert binder can tip is discussed in \cite[Thm.~5.2]{CarlsonClass}.
+\end{remark}
+
+\paragraph{Data availability.} Networks, certificates, the Lean development, forgery tests and verifiers are at
+\url{https://github.com/drew2apps/inert-decoys} \cite{repo16}.
+
+\appendix
+\section{AI assistance}
+The searches, certificates, Lean proofs and drafts were developed with the assistance of Claude (Anthropic), an AI
+system, under the author's direction. The author is responsible for the content.
+
+{\small
+\bibliographystyle{plain}
+\bibliography{refs}}
+
+\end{document}

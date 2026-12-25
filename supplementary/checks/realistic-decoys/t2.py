@@ -1,0 +1,20 @@
+import sys; sys.path.insert(0,__file__.rpartition("/")[0] or ".")
+import sympy as sp, exact_core as E, mymodel as MM
+free=[160.37187437513293]*2+[88.86238162743398]
+x=E.state(free); X='Mp_MAPKK'
+P,R=E.PR(x,X)
+print('degP',len(P)-1,'degR',len(R)-1)
+print('P trailing',[sp.nsimplify(c)==0 for c in P][-5:])
+print('R trailing',[sp.nsimplify(c)==0 for c in R][-5:])
+w0=sp.Rational(545,100000)
+Pv=sum(c*(sp.I*w0)**(len(P)-1-j) for j,c in enumerate(P))
+Rv=sum(c*(sp.I*w0)**(len(R)-1-j) for j,c in enumerate(R))
+Phi=sp.simplify(Pv/(sp.I*w0*Rv)); print('Phi', sp.N(Phi,20))
+pr,pi=E._eval_iw(P); rr,ri=E._eval_iw(R)
+dr,di=sp.expand(-E.w*ri), sp.expand(E.w*rr)
+A=sp.expand(pr*dr+pi*di); B=sp.expand(pi*dr-pr*di)
+print('A(w0)',sp.N(A.subs(E.w,w0),10),'B(w0)',sp.N(B.subs(E.w,w0),10))
+PA,PB=sp.Poly(A,E.w),sp.Poly(B,E.w)
+print('PA deg',PA.degree(),'PB deg',PB.degree())
+iv=sp.polys.polytools.intervals([PA,PB],inf=0)
+print('n intervals',len(iv), [ (float(a),float(b)) for (a,b),_ in iv][:10])

@@ -1,0 +1,17 @@
+theta = 1/100  reactions 18
+roots of H_8 in [t0/100,100t0]: 0
+theta = 1/10000  reactions 18
+roots of H_8 in [t0/100,100t0]: 1
+  t* in [0.00155542573, 0.00155542582] (t*/t_realised = 0.803230): a_s>0 True, H_1..H_7>0 True, simple True => certified True
+theta = 1/1000000  reactions 18
+roots of H_8 in [t0/100,100t0]: 1
+  t* in [0.00193263072, 0.0019326309] (t*/t_realised = 0.998021): a_s>0 True, H_1..H_7>0 True, simple True => certified True
+theta = 1/100000000  reactions 18
+roots of H_8 in [t0/100,100t0]: 1
+  t* in [0.00193640302, 0.0019364032] (t*/t_realised = 0.999969): a_s>0 True, H_1..H_7>0 True, simple True => certified True
+theta = 1  reactions 18
+roots of H_8 in [t0/100,100t0]: 0
+theta = 10  reactions 18
+roots of H_8 in [t0/100,100t0]: 0
+theta = 1/1000  reactions 18
+roots of H_8 in [t0/100,100t0]: 0

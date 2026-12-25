@@ -1,0 +1,55 @@
+{
+ "X": "Mpp_MKP3",
+ "zero_roots": 2,
+ "degree": 8,
+ "coef_neg": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  2,
+  6
+ ],
+ "H": [
+  {
+   "k": 1,
+   "terms": 6,
+   "neg": 0
+  },
+  {
+   "k": 2,
+   "terms": 39,
+   "neg": 0
+  },
+  {
+   "k": 3,
+   "terms": 175,
+   "neg": 0
+  },
+  {
+   "k": 4,
+   "terms": 557,
+   "neg": 0
+  },
+  {
+   "k": 5,
+   "terms": 1257,
+   "neg": 0
+  },
+  {
+   "k": 6,
+   "terms": 2345,
+   "neg": 0
+  },
+  {
+   "k": 7,
+   "terms": 3725,
+   "neg": 0
+  }
+ ],
+ "all_positive": false,
+ "note": "H_n = a_n * H_(n-1); for core, a_n (= p0) changes sign (saddles) so only H_1..H_(n-1) are tested"
+}

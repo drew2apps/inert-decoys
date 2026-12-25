@@ -1,0 +1,94 @@
+{
+ "base": "ONE+[S0E]",
+ "nsamp": 600,
+ "seed": 6,
+ "nsad": 0,
+ "stats": {
+  "S1+E": {
+   "states": 597,
+   "saddle": 0,
+   "crit": 0,
+   "crit_saddle": 0,
+   "cor": 0,
+   "checked": 0,
+   "confirmed": 0,
+   "G0pos_saddle": 0
+  },
+  "S0+F": {
+   "states": 597,
+   "saddle": 0,
+   "crit": 0,
+   "crit_saddle": 0,
+   "cor": 0,
+   "checked": 0,
+   "confirmed": 0,
+   "G0pos_saddle": 0
+  },
+  "S1+F": {
+   "states": 597,
+   "saddle": 0,
+   "crit": 0,
+   "crit_saddle": 0,
+   "cor": 0,
+   "checked": 0,
+   "confirmed": 0,
+   "G0pos_saddle": 0
+  },
+  "E+F": {
+   "states": 597,
+   "saddle": 0,
+   "crit": 9,
+   "crit_saddle": 0,
+   "cor": 0,
+   "checked": 9,
+   "confirmed": 9,
+   "G0pos_saddle": 0
+  },
+  "S0+S1": {
+   "states": 597,
+   "saddle": 0,
+   "crit": 0,
+   "crit_saddle": 0,
+   "cor": 0,
+   "checked": 0,
+   "confirmed": 0,
+   "G0pos_saddle": 0
+  }
+ },
+ "examples": {
+  "E+F": {
+   "x": [
+    69.37446219118019,
+    0.0017800092013053115,
+    0.0206127990998937,
+    2.124367732739755,
+    0.002960541164961783,
+    3.4792830723503863,
+    482.5366527336755
+   ],
+   "v": [
+    13.875714489929164,
+    13.875714489929164,
+    13.875714489929164,
+    13.875714489929164,
+    0.13266369104922981,
+    0.13266369104922981
+   ],
+   "Dstar": 0.1778279410038923,
+   "n0": 0,
+   "ninf": 2,
+   "crossing": [
+    [
+     0.513233012779117,
+     0.5211748780292769,
+     0,
+     2,
+     [
+      0.0031294477747910374,
+      1.4256828895236817
+     ]
+    ]
+   ]
+  }
+ }
+}

@@ -1,0 +1,14 @@
+NINE ME any LR 6.0 random phase best [-3e-06, -7e-06, -7e-06, -9e-06, -9e-06]
+NINE ME any after Nelder-Mead best [-0.0, -0.0, -0.0, -0.0, -0.0]  max |log| of best 6.0
+NINE M stable LR 6.0 random phase best [-0.0, -0.0, -0.0, -1e-06, -1e-06]
+NINE M stable after Nelder-Mead best [-0.0, -0.0, -0.0, -0.0, -0.0]  max |log| of best 2.92
+NINE MpE stable LR 6.0 random phase best [0.586361, 0.298451, 0.081196, 0.075306, 0.052906]
+NINE MpE stable after Nelder-Mead best [0.707107, 0.707107, 0.707107, 0.707107, 0.707107]  max |log| of best 5.38
+NINE ME any LR 10.0 random phase best [-0.0, -1e-06, -2e-06, -2e-06, -2e-06]
+NINE ME any after Nelder-Mead best [-0.0, -0.0, -0.0, -0.0, -0.0]  max |log| of best 10.0
+NINE M stable LR 10.0 random phase best [-0.0, -0.0, -0.0, -0.0, -1e-06]
+NINE M stable after Nelder-Mead best [-0.0, -0.0, -0.0, -0.0, -0.0]  max |log| of best 10.0
+NINE_R ME any LR 6.0 random phase best [-0.0, -4e-06, -2.8e-05, -3e-05, -6.4e-05]
+NINE_R ME any after Nelder-Mead best [-0.0, -0.0, -0.0, -0.0, -0.0]  max |log| of best 6.0
+NINE_R M stable LR 6.0 random phase best [-0.0, -0.0, -1e-06, -1e-06, -1e-06]
+NINE_R M stable after Nelder-Mead best [-0.0, -0.0, -0.0, -0.0, -0.0]  max |log| of best 6.0

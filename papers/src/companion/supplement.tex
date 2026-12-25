@@ -1,0 +1,332 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array,longtable}
+\usepackage{graphicx}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thetable}{S\arabic{table}}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem*{theoremA}{Theorem A}
+\newtheorem*{theoremB}{Theorem B}
+\newtheorem*{theoremC}{Theorem C}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\DFC}{\mathrm{DFC}}
+\newcommand{\DFCR}{\mathrm{DFC}_{\mathrm R}}
+\newcommand{\OSC}{\mathrm{OSC}}
+\newcommand{\OSCR}{\mathrm{OSC}_{\mathrm R}}
+\newcommand{\spc}[1]{\mathrm{#1}}
+\newcommand{\Mp}{\mathrm M_{\mathrm p}}
+\newcommand{\Mpp}{\mathrm M_{\mathrm{pp}}}
+\newcommand{\ME}{\mathrm{ME}}
+\newcommand{\MpE}{\mathrm{M_pE}}
+\newcommand{\MpF}{\mathrm{M_pF}}
+\newcommand{\MppF}{\mathrm{M_{pp}F}}
+\newcommand{\kon}{k_{\mathrm{on}}}
+\newcommand{\koff}{k_{\mathrm{off}}}
+\newcommand{\nR}{n_{\mathrm R}}
+
+\usepackage{xr-hyper}
+\makeatletter\g@addto@macro\UrlBreaks{\do\_\do\.\do\-}\makeatother
+\externaldocument[M-]{main}
+\title{Supplementary material for\\ \emph{When does one slow decoy create a purely imaginary eigenvalue pair in a bistable switch?
+An index theorem and regular switches}}
+\author{Drew Carlson\thanks{ORCID 0009-0002-2198-2181. Code, certificates and Lean proofs:
+\url{https://github.com/drew2apps/inert-decoys}.}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\noindent This supplement collects the census of published switches, the certificate inventory, the proofs that are
+routine or computational, the steps of the relaxation-oscillation theorem for several fast variables, and the
+hysteresis tables for the Markevich model. Numbered
+items of the main paper are cited as, for example, Theorem~\ref{M-thm:index}. Code, certificates and verifiers are in
+the repository \cite{repo16}.
+
+\section{Census of published switches}\label{sup:census}
+
+ Our census of mass-action BioModels \cite{repo16} contains 30 switches with a
+stored saddle. Twenty-two have no conservation law, so the results above do not apply. The eight with one (BIOMD 26,
+28, 30, 46, 539, 646, 870, 871) give 35 (model, species) pairs at which a decoy yields an exact purely imaginary pair
+at the stored saddle; 34 are forced by Theorem~\ref{M-thm:index}. All 35 pairs are simple, with the other roots stable
+and a transversal crossing at the witness (Table~\ref{tab:census}). One further model, BIOMD0000000880, was excluded
+because its rate-constant list does not match its reactions.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{lcl}
+\toprule
+Model & pairs & smallest required bound fraction (range over species)\\
+\midrule
+BIOMD0000000026 & 6 & 73.5\%--95.2\% \\
+BIOMD0000000028 & 8 & 9.1\%--95.5\% \\
+BIOMD0000000030 & 10 & 46.7\%--81.7\% \\
+BIOMD0000000046 & 4 & 28.5\%--70.8\% \\
+BIOMD0000000539 & 1 & 44.5\% \\
+BIOMD0000000646 & 2 & 64.8\%--76.5\% \\
+BIOMD0000000870 & 2 & 75.2\%--84.2\% \\
+BIOMD0000000871 & 2 & 78.1\%--96.7\% \\
+\midrule
+all & 35 & 9.1\%--96.7\%, median 67.1\% \\
+\bottomrule
+\end{tabular}
+\caption{Decoy-induced purely imaginary pairs in published switches with a conservation law. The bound fraction is the
+infimum over the imaginary-pair set of $\kappa/(1+\kappa)$, $\kappa=\alpha/\beta$; numerically, on a frequency grid, it
+is approached as $\omega\to0$ for all 35 pairs, and realising it needs $\kon\to0$. Per-species values are in the repository.}
+\label{tab:census}
+\end{table}
+
+\subsection{The Markevich model with its own constants}
+
+We applied the criterion to BIOMD0000000026 in nM
+and s; this is the ordered-mechanism model (\texttt{Markevich2004\_}\allowbreak\texttt{MAPK\_orderedElementary}), the
+same network as in
+Theorem~\ref{M-thm:mk} and Proposition~\ref{M-prop:mk}, while Markevich et al.\ treat the random mechanism as the more
+realistic one for MEK. Its elementary constants are partly fitted and partly placeholders (five are exactly
+$1\,\mathrm s^{-1}$: four dissociation constants and one catalytic constant, with two more at exactly
+$0.01\,\mathrm s^{-1}$), so this is one parameter set, not a measurement. At the published totals
+(ERK $500$, MEK $50$, MKP3 $100$ nM) there are exactly three steady states, two stable and one saddle, and 1{,}178
+grid points with totals between $10$ and $5000$ nM are saddles. The species selectivity found in the dual futile
+cycle \cite[Thm.~A]{CarlsonClass} reappears.
+Decoys on the MEK$\cdot$ERK-P, MKP3$\cdot$ERK and MKP3$\cdot$ERK-P complexes fire at every saddle
+(Proposition~\ref{M-prop:mk}), and a decoy on free MEK fires at all $41$ saddles decided exactly. Decoys on ERK, on
+MEK$\cdot$ERK and on MKP3$\cdot$ERK-PP fire at none of the $1{,}178$, and decoys on ERK-P and on the dead-end complex
+fire at four of them, with periods of $16$ to $178$ hours. Free ERK-PP and free MKP3 fire at some sampled saddles
+(not decided exactly). Two Hopf points have exact existence brackets: a
+decoy on MEK$\cdot$ERK-P ($\kon=1.6\cdot10^5\,\mathrm M^{-1}\mathrm s^{-1}$, $K_d=5.7$ nM) with period about $19$ minutes
+and first Lyapunov coefficient $-3.2\cdot10^{-7}$ (computed in 50-digit arithmetic; not certified), and a decoy on
+free MEK ($\kon=1.6\cdot10^4$, $K_d=12$ nM) with $l_1>0$ and a large cycle persisting past onset. The obstruction is
+not affinity but speed and amount. With $\koff\ge10^{-5}\,\mathrm s^{-1}$, decoy total at most $10\,\mu$M and period
+at most $6$ h, the largest association rates found (lower bounds on the suprema, from direct optimisation) are
+$2.2\cdot10^6$ for MEK$\cdot$ERK-P, $6.6\cdot10^5$ for MKP3$\cdot$ERK-P, $7.4\cdot10^4$ for free MEK and
+$6.9\cdot10^4$ for MKP3$\cdot$ERK; and counting the protein held by the decoy, the
+first design needs about $6.9\,\mu$M ERK2 and $5.4\,\mu$M MEK1. No design found in these searches keeps all three totals in a cellular
+range (a numerical finding within the search domain stated above, not an exact decision). The best target is moreover a Michaelis complex with a lifetime of tens of milliseconds that the decoy would
+have to hold for minutes. Catalytically dead MKP3 and kinase-dead MEK sequester free ERK species, and a decoy on
+those fires only with $\kon\lesssim10^4\,\mathrm M^{-1}\mathrm s^{-1}$ (on unphosphorylated ERK not at all), so within the explored range they
+did not give a usable design.
+
+
+\section{Certificates and computer verification}\label{sup:cert}
+
+
+Three kinds of verification are used. (i) Finite computations described as kernel-checked are verified by the Lean~4
+kernel: an untrusted generator writes certificate data, a small checker in Lean validates it by
+\texttt{decide +kernel}, and the axioms of every theorem are listed; \texttt{native\_decide} is not used, and forged
+certificates are kept as negative tests. (ii) Exact identities and positivity certificates not in Lean are checked
+in exact integer or rational arithmetic by two independent implementations (FLINT and SymPy, from separately
+written reaction lists). (iii) Sampling, searches and observed ranges are numerical evidence, not proofs. All
+Routh--Hurwitz, implicit-function and bifurcation-theoretic steps are proved in the text.
+
+{\small
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.2\textwidth}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.14\textwidth}}
+\caption{Every computer-assisted statement of the main paper. Data: file (SHA-256 prefix) or folder, in \texttt{supplementary/} of the repository or, where a package item is named, also in the package.
+Package: item of the verification package (q quick, f full mode), or why there is none. Full hashes, verifiers and run
+instructions are in the repository.}\label{tab:certs}\\
+\toprule
+statement & check & data & package\\
+\midrule
+\endfirsthead
+\toprule
+statement & check & data & package\\
+\midrule
+\endhead
+Example~\ref{M-ex:dfc} (data of the classification paper), double zero & exact; Lean & \nolinkurl{double_zero_example.json}, \texttt{990358792d882669} & \texttt{BT} (q) of the classification\\
+Saddle with $r_0<0$ and an imaginary pair for $X=E$ (Section~\ref{M-sec:smallrank}) & exact pair; 50-digit spectrum & \nolinkurl{checks/classification/dfc_counterexample.json} & not in package (one exact point, rechecked by \nolinkurl{dfc_cex_check.py})\\
+Counterexample (Prop.~\ref{M-prop:cex}) & exact; Gr\"obner basis; two implementations & \nolinkurl{cex_rebuild.json}, \texttt{9b78d3f79441ef16} & \nolinkurl{gt-cex} (q)\\
+Rank-two switch (Ex.~\ref{M-ex:regular}(iii)) & exact; Gr\"obner basis & \nolinkurl{rank2_switch_S2.json}, \texttt{817d0524ee7d8995}; \nolinkurl{rank2_witness.json}, \texttt{1feaec9c4fd0a073} & not in package (exact data in the repository)\\
+Rank-three examples after Prop.~\ref{M-prop:rank3} ($J_{XX}=0$ network; pair of cubics) and the quartic pair & exact & \nolinkurl{checks/open-problems/} (\nolinkurl{azero_example.py}, \nolinkurl{defreg_example.py}); \nolinkurl{checks/classification/verify_poly4b.py} & not in package (polynomial-level examples; scripts run in seconds)\\
+Index theorem on random networks (after Cor.~\ref{M-cor:saddle}; evidence) & exact decisions & \nolinkurl{checks/index-theorem/} (\nolinkurl{t_N.py}, \nolinkurl{tN_seed*.json}) & \nolinkurl{gt-random} (q), \nolinkurl{gt-random-full} (f)\\
+One-site cycles (Prop.~\ref{M-prop:osc}) & two implementations, exact & scripts \nolinkurl{c_polys.py}, \texttt{16bad98e98c6aa0e}, and \nolinkurl{verify_one.py}, \texttt{9e8780dffe9dbfbc} & \nolinkurl{gt-onesite} (q)\\
+Cascade crossing (Rem.~\ref{M-rem:cascade}) & exact Sturm counts, Liu's criterion & \nolinkurl{checks/decoy-unification/} (\nolinkurl{input_witness.json}) & \nolinkurl{gt-cascade} (q)\\
+Two-site core under the three-site Hopf points (end of Section~\ref{M-sec:load}); three-site saddle (Section~\ref{M-sec:models}) & exact decisions & \nolinkurl{checks/decoy-unification/check_thirdsite.py}; \nolinkurl{checks/index-theorem/nsite3_recheck.json} & \nolinkurl{gt-threesite} (q)\\
+Markevich Hurwitz positivity (Thm~\ref{M-thm:mk}, Prop.~\ref{M-prop:mk}) & two implementations, identical term counts & \nolinkurl{mk_clamped_core.json}, \texttt{087276f5ba2e0937} & \nolinkurl{gt-markevich}, \nolinkurl{gt-markevich-sym} (q)\\
+Census pairs (Table~\ref{tab:census}) & two implementations & \nolinkurl{census_full.json}, \texttt{2d0c571d8b87a2ce} & \nolinkurl{gt-census} (q)\\
+Markevich with its own constants (Section~\ref{M-sec:biology}, \S\ref{sup:census}): selectivity at the 1{,}178 grid saddles, Hopf brackets & exact decisions and brackets; $l_1$ in 50-digit arithmetic (not certified); design search numerical & \nolinkurl{studies/realistic-decoys/}, \nolinkurl{checks/realistic-decoys/} & not in package (the certified Hopf window is \cite[Prop.~3.8]{CarlsonClass}, item \texttt{lyapunov})\\
+Threshold condition (Prop.~\ref{M-prop:hyst}) on $\DFC$ and the Markevich model; Table~\ref{M-tab:hyst} & exact identity check at 72 random state--species pairs of $\DFC$ and $\DFCR$; slopes by continuation (numerical) & \nolinkurl{checks/threshold-identity/} & not in package (runs in seconds)\\
+\bottomrule
+\end{longtable}}
+
+The certificates for the decoy-free dual futile cycle (no Hopf bifurcation, fold lemma, signs of $r_0$) and for the
+dual-futile-cycle results quoted in Section~\ref{M-sec:dfc} are listed with those results in the companion paper
+\cite{CarlsonClass}.
+
+\section{Proofs of routine or computational statements}\label{sup:proofs}
+
+\subsection{The rank-one formula (Proposition~\ref{M-prop:rank1})}
+
+\begin{proof}
+Order the variables as (core, $XZ$, $Z$). The decoy adds the flux $\kon x_Xz-\koff x_{XZ}$, which removes $X$ and $Z$
+and produces $XZ$. Its linearisation at the steady state, in the deviations $(\xi,\eta,\zeta)$, is
+$\kon z\,\xi_X+\kon x_X\zeta-\koff\eta$. Since $Z+XZ$ is conserved, $\zeta=-\eta$ on the stoichiometric class, which
+gives the factor $\lambda$ and leaves, on (core, $XZ$),
+\[
+\begin{pmatrix}J-\alpha ee^{\top}&\beta e\\ \alpha e^{\top}&-\beta\end{pmatrix},\qquad e=e_X .
+\]
+Taking the Schur complement on the last coordinate,
+\[
+\det\begin{pmatrix}\lambda-J+\alpha ee^{\top}&-\beta e\\ -\alpha e^{\top}&\lambda+\beta\end{pmatrix}
+=(\lambda+\beta)\det\Big(\lambda-J+\alpha\frac{\lambda}{\lambda+\beta}ee^{\top}\Big),
+\]
+and by the matrix determinant lemma with $e^{\top}\operatorname{adj}(\lambda-J)e=r_X$ the right side is
+$(\lambda+\beta)\det(\lambda-J)+\alpha\lambda r_X$. For the second statement, $J=M\operatorname{diag}(h)$ with $M$
+independent of $h$, so column $X$ of $\lambda-J$ is $\lambda e_X-h_XMe_X$; expanding along that column gives
+$\lambda r_X-h_XD_X$. Realisability is immediate from the definitions of $\alpha,\beta$.
+\end{proof}
+
+\subsection{Rank one, rank two and the slit (Propositions~\ref{M-prop:smallrank} and Lemma~\ref{M-lem:slit})}
+
+\begin{proof}
+(i) $\Phi(i\omega)=(i\omega+p_0)/(i\omega+r_0)$ has imaginary part $\omega(r_0-p_0)/(\omega^2+r_0^2)$ and real part
+$(\omega^2+p_0r_0)/(\omega^2+r_0^2)$. (ii) $\operatorname{Re}(p\bar r)=Q(u)$ and
+$\operatorname{Im}(p\bar r)=\omega L(u)$ at $\lambda=i\omega$, and $\Phi$ is in the open second quadrant exactly when
+both conditions hold. At a saddle with $r_0<0$ and $p_1>0$, $r_1\ge0$, the coefficient $-(p_0+r_0-p_1r_1)$ and the
+constant term $p_0r_0$ of $Q$ are positive, so $Q>0$ on $u>0$; if $r_0=0$ then $Q(u)=u^2+(p_1r_1-p_0)u>0$ on $u>0$
+for the same reason. If $r_0>0$, then $L(0)=W=p_1r_0-p_0r_1>0$ and
+$Q(0)=p_0r_0<0$, so both conditions hold for small $u>0$.
+\end{proof}
+
+\begin{proof}
+If $\Phi(i\omega)=c\in(-\infty,1)$, $c\neq0$, then $t=1/(1-c)\in(0,\infty)\setminus\{1\}$ and $p_t(i\omega)=0$
+(Remark~\ref{M-rem:Ddec}), an imaginary eigenvalue at a positive steady state; $c=0$ is $p(i\omega)=0$. So a
+continuous argument of $\Phi(i\omega)$ stays in $(-\pi,\pi)$, starts at $0$ or $\pm\pi$ according to the sign of
+$p_0r_0$, with $\operatorname{Im}\Phi=\omega W/r_0^2+O(\omega^2)$ deciding the side, and ends at $0$. The count in the
+proof of Theorem~\ref{M-thm:index} gives the rest. The boundary of the open second quadrant consists of the negative
+real axis, which is excluded, and the positive imaginary axis.
+\end{proof}
+
+\subsection{Uniform bound for fast binders (Proposition~\ref{M-prop:fast})}
+
+Fix a positive steady state and $\kappa>0$ with $p_0+\kappa r_0\ne0$. With $\alpha=\kappa\beta$,
+\[
+\frac{G_\beta(\lambda)}{\beta}=\frac{\lambda}{\beta}\,p(\lambda)+\tilde p(\lambda),\qquad
+\tilde p=p+\kappa r=(1+\kappa)\,p\big|_{h_X\to h_X/(1+\kappa)},
+\]
+the core polynomial at another positive steady state (same fluxes, $x_X$ multiplied by $1+\kappa$).
+
+\emph{Large frequencies.} Since $p$ and $r$ are monic of the same degree, there is $R$, independent of $\beta$, with
+$\operatorname{Re}\big(r(i\omega)/p(i\omega)\big)\ge\tfrac12$ and $p(i\omega)\ne0$ for $|\omega|\ge R$. There
+$G_\beta(i\omega)/(\beta p(i\omega))=i\omega/\beta+1+\kappa\,r(i\omega)/p(i\omega)$ has real part at least
+$1+\kappa/2>0$, so $G_\beta(i\omega)\ne0$.
+
+\emph{Bounded frequencies.} On $|\omega|\le R$, $G_\beta/\beta\to\tilde p$ uniformly as $\beta\to\infty$. The
+polynomial $\tilde p$ has no root $i\omega$ with $\omega\ne0$ by hypothesis, and $\tilde p(0)=p_0+\kappa r_0\ne0$.
+So $\mu=\min_{|\omega|\le R}|\tilde p(i\omega)|>0$, and $|G_\beta(i\omega)/\beta|\ge\mu/2$ once
+$\beta\ge\bar\beta:=2R\max_{|\omega|\le R}|p(i\omega)|/\mu$. \qed
+
+
+\subsection{Proof of Proposition~\ref{M-prop:rank3}}\label{app:rank3}
+
+Write $p=\lambda^3+P_2\lambda^2+P_1\lambda+P_0$, $r=\lambda^3+R_2\lambda^2+R_1\lambda+R_0$ and
+$p_t=r+t(p-r)$, so $A(t)=R_2+t(P_2-R_2)$ with $P_2-R_2=-J_{XX}$, and $\Delta_2(t)=A(t)B(t)-C(t)$ is a quadratic in
+$t$ with leading coefficient $(-J_{XX})\,b$, $b=P_1-R_1$.
+
+(i) At $t^*=r_0/(r_0-p_0)\in(0,1)$ the ray passes through a fold, $C(t^*)=0$, so $\Delta_2(t^*)=A(t^*)B(t^*)>0$
+gives $p_1^*=B(t^*)>0$; Proposition~\ref{M-prop:fold} gives $W=(r_0-p_0)p_1^*>0$ and Lemma~\ref{M-lem:dz} applies.
+
+(ii) $A(t)>0$ for all $t>0$ forces $R_2\ge0$ and $J_{XX}\le0$; if $J_{XX}<0$, positivity of $\Delta_2(t)$ for large
+$t$ forces $b\ge0$, and otherwise $b\ge0$ is assumed. Expanding $G=(\lambda+\beta)p+\alpha r=\lambda^4+g_3\lambda^3+
+g_2\lambda^2+g_1\lambda+g_0$,
+\[
+g_3g_2-g_1=\Delta_2(1)+\alpha(b+R_2P_2)+\beta P_2^2+\alpha\beta(P_2+R_2)+\beta^2P_2+\alpha^2R_2>0,
+\]
+since $\Delta_2(1)>0$ and $P_2=A(1)>0$. A root $i\omega$, $\omega>0$, of $G$ forces $\omega^2=g_1/g_3>0$ from the
+imaginary part and then $(g_3g_2-g_1)g_1=g_0g_3^2$ from the real part. The left side is positive and
+$g_0=\beta p_0+\alpha r_0<0$, a contradiction.
+
+(iii) $J_{XX}=h_Xc_X(v)$ with $c_X(v)=\sum_jN_{Xj}y_{jX}v_j$. If no reaction is autocatalytic in $X$, every term is
+$\le0$, and $J_{XX}=0$ forces $N_{Xj}=0$ whenever $y_{jX}>0$; reactions that consume $X$ have $y_{jX}>0$, so
+$N_{Xj}\ge0$ for all $j$, and $Nv=0$ with $v>0$ makes row $X$ of $N$, hence of $J$, zero. Then $p=r$ and
+$G=(\lambda+\alpha+\beta)p$, which has no imaginary root because $\Delta_2(1)>0$ excludes one for $p$ (Orlando's
+formula). Otherwise $J_{XX}<0$ and (i), (ii) give the dichotomy. $\square$
+
+
+\section{Proposition~\ref{M-prop:relax} with several fast variables}\label{sup:relax}
+
+
+
+
+\label{app:relax}
+
+(1) On compact pieces of the attracting arcs all $s$ fast eigenvalues have negative real part, so by Fenichel's
+theorem there are attracting slow manifolds $O(\varepsilon)$-close to them, with exponentially contracting stable
+fibres, carrying an $O(\varepsilon)$ perturbation of the reduced flow. (2) At a regular jump point append
+$\varepsilon'=0$. The linearisation in $(y,u,\varepsilon)$ has a three-dimensional generalised kernel and $s-1$
+eigenvalues with negative real part. The kernel itself is one-dimensional, spanned by $v$; the generalised
+eigenvectors of rank two and three are $e_u$ and $e_\varepsilon$ corrected in the $y$-directions, since
+$\psi\cdot f_u\ne0$ and the reduced flow $g\ne0$ at the fold make the Jordan block of size three (with $\varepsilon'=0$ appended, the linearisation sends $e_\varepsilon$ to $w(-e_X,1,0)$ and then to $w(f_u-D_yf\,e_X,0,0)$, whose $\psi$-component is $w\,\psi\cdot f_u$). The vector field is analytic, so for each fixed $k$ there is
+a locally attracting centre manifold $\mathcal C$ of class $C^k$ tangent to that kernel, together with an invariant
+stable foliation of a neighbourhood over $\mathcal C$ (Fenichel's centre-manifold fibration); the holonomy along the
+fibres is an exponential contraction, which is what lets a transition map of the full system be written as the
+restricted one composed with a contraction. In coordinates $\sigma=\psi\cdot(y-y_{\mathrm{fold}})$ and $u$ on
+$\mathcal C$,
+the restricted system is a planar slow--fast system whose fold coefficients are $\psi\cdot\tfrac12D_y^2f(v,v)$ and
+$\psi\cdot f_u$ to leading order, with reduced flow $g\ne0$ at the fold; these are the hypotheses of
+\cite[Thm.~2.1]{KrupaSzmolyan2001fold}, whose blow-up argument needs the field only in $C^k$ for a finite $k$, and
+which gives the passage of the slow manifold past the fold with
+$\varepsilon^{2/3}$ estimates. (3) From the exit section the flow follows the layer fibre for a
+time $O(1)$, a regular perturbation, into the basin of the landing equilibrium. (4) Composing (1)--(3) gives a return
+map on a section transverse to an attracting slow manifold that contracts all directions transverse to the flow, so
+it has a unique fixed point; the period is $T_0/\varepsilon$ plus lower-order fold contributions
+\cite{KrupaSzmolyan2001}.
+
+
+
+
+
+
+
+{\small
+
+\section{Hysteresis shifts in the Markevich model}\label{sup:hyst}
+
+Rate constants of BIOMD0000000026 (units nM and s); control total MEK; ``free MEK'' is the species MAPKK, the active
+kinase (the model has no MEK activation step), and the MEK pool is MAPKK, MEK$\cdot$ERK and MEK$\cdot$pERK. Slopes are the
+first-order prediction of Proposition~\ref{M-prop:hystshift}; thresholds were computed by continuation of the extended
+steady-state set and agree with the slopes at binder totals of 1, 3 and 10\,nM; the relative residual of the
+threshold condition at every computed threshold is at most $4.1\cdot10^{-8}$.
+
+\paragraph{The model's own totals} (ERK 500\,nM, MKP3 100\,nM; window 44.43--58.33\,nM in total MEK).
+
+\begin{center}\small
+\begin{tabular}{lrrrrr}
+\hline
+binder target & $K_d$ & $dT_{\rm off}/dZ$ & $dT_{\rm on}/dZ$ & $d\Delta T/dZ$ & thresholds at $Z_{\rm tot}=10$\\
+\hline
+free MEK & 10 & $+0.695$ & $+0.496$ & $-0.199$ & 51.34, 63.31\\
+free MEK & 100 & $+0.186$ & $+0.090$ & $-0.096$ & 46.27, 59.23\\
+free MKP3 & 10 & $-0.187$ & $-0.306$ & $-0.119$ & 42.63, 55.37\\
+free MKP3 & 100 & $-0.028$ & $-0.057$ & $-0.029$ & 44.16, 57.77\\
+ERK & 10 & $+0.043$ & $+0.010$ & $-0.033$ & 44.87, 58.43\\
+ppERK & 10 & $+0.050$ & $+0.009$ & $-0.041$ & 44.94, 58.42\\
+ppERK & 100 & $+0.040$ & $+0.005$ & $-0.035$ & 44.83, 58.38\\
+MEK$\cdot$ERK & 10 & $+0.714$ & $+0.836$ & $+0.123$ & 51.53, 66.69\\
+MEK$\cdot$ERK & 100 & $+0.184$ & $+0.328$ & $+0.145$ & 46.25, 61.61\\
+MEK$\cdot$pERK & 10 & $+0.049$ & $+0.027$ & $-0.022$ & 44.92, 58.60\\
+MKP3$\cdot$ppERK & 10 & $-0.402$ & $-0.479$ & $-0.077$ & 40.46, 53.63\\
+MKP3$\cdot$ppERK & 100 & $-0.201$ & $-0.180$ & $+0.021$ & 42.48, 56.59\\
+\hline
+\end{tabular}
+\end{center}
+
+\paragraph{A wider loop.} With totals ERK 2056.4\,nM and MKP3 1086.3\,nM (those of the steady state with free ERK,
+MEK and MKP3 equal to 500, 50 and 100\,nM; not the model's totals) the window is 338.3--622.2\,nM. The pattern is the
+same and the slopes differ by up to about a factor four: free MEK ($K_d=10$) $+0.948,+0.884$; free MEK ($K_d=100$)
+$+0.645,+0.433$; free MKP3 ($K_d=10$) $-0.395,-0.568$; ppERK ($K_d=100$) $+0.175,+0.024$; MEK$\cdot$ERK ($K_d=100$)
+$+0.720,+0.881$.
+
+\paragraph{Assumptions.} The binder is inert: the complex is neither a substrate nor an enzyme, does not shield other
+binding sites of its target, and the binder is neither produced nor degraded. The Markevich constants include
+placeholder off-rates, so these numbers are predictions for that model.
+
+\bibliographystyle{plain}
+\bibliography{refs}}
+\end{document}

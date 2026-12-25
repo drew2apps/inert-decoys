@@ -1,0 +1,12 @@
+BIOMD0000000026 x nP 1 conserved 11 fire 6 forced 6
+BIOMD0000000028 x2 nP 1 conserved 16 fire 8 forced 8
+BIOMD0000000030 x2 nP 1 conserved 18 fire 10 forced 10
+BIOMD0000000046 x nP 1 conserved 7 fire 4 forced 3
+BIOMD0000000539 x nP 1 conserved 2 fire 1 forced 1
+BIOMD0000000646 x2 nP 1 conserved 4 fire 2 forced 2
+BIOMD0000000870 x2 nP 1 conserved 3 fire 2 forced 2
+BIOMD0000000871 x nP 1 conserved 3 fire 2 forced 2
+{"saddles": 8, "pairs_fire": 35, "forced": 34, "good": 35, "extra": ["BIOMD0000000046/x/coIII"], "forced_not_fire": 0}
+bound-fraction infimum: min 0.0911 (BIOMD0000000028/x2/M_MKP3_Y) max 0.9673 (BIOMD0000000871/x/p100_NIK) median 0.6710
+pairs with w->0 in firing set (p0 r0 < 0): 35 ; kappa nondecreasing on grid: 35 of 35
+non-monotone: []

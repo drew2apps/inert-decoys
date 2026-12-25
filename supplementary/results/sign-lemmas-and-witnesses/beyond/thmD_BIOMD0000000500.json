@@ -1,0 +1,15 @@
+{
+ "name": "BIOMD0000000500",
+ "stats": {
+  "samples": 200,
+  "saddles": 0,
+  "saddle_fires_some_X": 0,
+  "pairs_saddle": 0,
+  "pairs_fire": 0,
+  "pairs_saddle_r0pos": 0,
+  "pairs_saddle_r0pos_Wneg": 0,
+  "stable_or_nonsaddle_pairs_W_route": 0
+ },
+ "per_X": {},
+ "witness": null
+}

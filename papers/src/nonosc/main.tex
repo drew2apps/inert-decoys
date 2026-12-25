@@ -1,0 +1,798 @@
+\documentclass[11pt]{article}
+\input{macros}
+
+\title{Where the dual futile cycle cannot oscillate:\\
+scarce enzymes, layer Lyapunov certificates and slow decoys}
+\author{Drew Carlson\thanks{ORCID 0009-0002-2198-2181. Code, certificates and verifiers:
+\url{https://github.com/drew2apps/inert-decoys}.}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+No positive steady state of the sequential distributive dual futile cycle has a nonzero purely imaginary eigenvalue, in
+any of its sixteen binding variants, but this does not exclude periodic orbits that are not born at a steady state. We
+exclude them in three regimes, the first and the third also for some inert decoys (species that bind one species of the
+network and do nothing else). First, for every binding variant there is no nonconstant periodic orbit, and more generally no invariant
+simple closed rectifiable curve, when the enzymes are scarce relative to the substrate, below an explicit threshold
+that depends only on the rate constants, the substrate total and the ratio of the enzyme totals; with inert decoys on
+enzyme forms, including targets that create oscillations elsewhere, there is no nonconstant periodic orbit below a
+threshold that is uniform on compact parameter sets. Second, at one set of rate constants, every class of three one-parameter families of totals,
+through both folds of the bistable region, is gradient-like: exact rational sum-of-squares identities certify
+non-convex polynomial Lyapunov functions. Third, at the same rate constants, a slow inert decoy on the complex $\ME$
+or on $\MppF$ has no nonconstant periodic orbit, no homoclinic orbit and no heteroclinic cycle for all sufficiently
+small binding rates, although a decoy on $\MpE$, with the same layer problem, has an attracting relaxation cycle; the difference lies in the sign of the slow drift at the two folds. We
+state the general problem and the obstructions to the natural methods for it.
+\end{abstract}
+
+\section{Introduction}
+
+The sequential distributive dual futile cycle is bistable but, with any pattern of reversible and irreversible enzyme
+binding, has no Hopf bifurcation: no positive steady state has a nonzero purely imaginary eigenvalue
+\cite{Vassena2026} \cite[Thm.~2.1]{CarlsonClass}. Whether it can oscillate at all is a different
+question, because a periodic orbit need not be born at a steady state. Convergence to steady states is known in the
+limit of scarce enzymes \cite{WangSontag2008JNS} and for the planar Michaelis--Menten reduction
+\cite{BozemanMorales2017,Tung2018}, and the general problem is open (Problem~\ref{prob:H}).
+
+The question becomes sharper with an inert decoy, a species $Z$ that binds one species $X$ of the cycle through
+$X+Z\rightleftharpoons XZ$ and does nothing else. The companion paper \cite{CarlsonClass} classifies the targets
+$X$ at the level of Hopf bifurcations, for irreversible ($\DFC$) and reversible ($\DFCR$) binding: decoys on the complexes
+$\MpE$ or $\MpF$ give purely imaginary pairs at every saddle and, as slow decoys at suitable parameters, attracting relaxation cycles; decoys
+on the complexes $\ME$ or $\MppF$ never give a purely imaginary pair. This paper asks what happens away from Hopf bifurcations, and answers it in
+three regimes. The general theory of inert decoys that these results build on (the rank-one update of
+the characteristic polynomial, the index theorem, regular switches and the relaxation theorem) is in
+\cite{CarlsonDecoy}.
+
+\paragraph{Main results.} In Theorem~A, $\mu=E_T/S_T$ is the ratio of kinase to substrate total and $c=F_T/E_T$.
+
+\begin{theoremA}[Scarce enzymes; Theorems~\ref{thm:scarceexplicit} and~\ref{thm:scarcedecoy}]
+For every binding variant there is an explicit $\mu_0>0$, depending only on the rate constants, $S_T$ and $c$, such that
+for $0<\mu<\mu_0$ no class has a nonconstant periodic orbit or an invariant simple closed rectifiable curve. With inert
+decoys on any of the enzyme forms $E,\ME,\MpE,F,\MppF,\MpF$ there is a threshold, uniform on compact parameter sets,
+below which no nonconstant periodic orbit exists.
+\end{theoremA}
+
+\begin{theoremB}[Gradient-like classes; Theorem~\ref{thm:layer}]
+At the rate constants of Example~\ref{ex:main}, every class of the decoy-free $\DFC$ on three one-parameter families of
+totals, which contain both folds of the bistable region and all layer problems of slow decoys on $\ME$, $\MpE$ and
+$\MppF$ in the relevant range, carries a polynomial function that decreases strictly along every nonconstant orbit. In
+particular these classes have no nonconstant periodic orbit and no cycle of connecting orbits.
+\end{theoremB}
+
+\begin{theoremC}[Slow decoys on $\ME$ and $\MppF$; Theorem~\ref{thm:slowME}]
+At the same rate constants and totals, a slow inert decoy on $\ME$ or on $\MppF$ has no nonconstant periodic orbit, no
+homoclinic orbit and no heteroclinic cycle for all sufficiently small binding rates.
+\end{theoremC}
+
+For the same core, totals and decoy rates, the decoy on $\MpE$ has an attracting relaxation cycle
+\cite[Thms.~3.5 and~3.7]{CarlsonClass}, while the decoy on $\ME$ has none. The proof of
+Theorem~C fails for $\MpE$ at exactly one step, the trapping of the attracting branches, because its slow flow runs into
+both folds (\cite[Fig.~1]{CarlsonClass}); the paragraph ``Why it fails for $\MpE$'' at the end of
+Section~\ref{sec:slowME} traces this in detail.
+
+
+\paragraph{Relation to other work.} The scarce-enzyme results extend Wang and Sontag's analysis of the dual futile
+cycle as a singularly perturbed monotone system \cite{WangSontag2008JNS}; the explicit threshold comes from a
+Bendixson criterion of Li and Muldowney \cite{LiMuldowney1993,Muldowney1990} with a Doeblin contraction of the fast
+enzyme chains. The Lyapunov certificates follow Parker's method for the Lorenz system \cite{Parker2024}: an auxiliary
+polynomial function, found by sum-of-squares optimisation, makes the system gradient-like (every bounded trajectory
+approaches a steady state) without being convex or positive. Sum-of-squares relaxations for polynomial inequalities
+\cite{Parrilo2003} and for the construction of Lyapunov functions \cite{PapachristodoulouPrajna2002} are standard, and
+auxiliary functions of this kind also give sharp bounds on time averages \cite{TobascoGoluskinDoering2018}. Here the
+floating-point solutions are turned into exact rational identities, in the spirit of \cite{PeyrlParrilo2008}, by solving
+for part of the unknowns over $\Q$ and factoring the Gram matrices exactly. For the single futile cycle, global
+convergence to the unique steady state is known \cite{AngeliSontag2008}; for the dual cycle multistationarity rules out
+such a statement, and our results are restricted to explicit regimes. The no-orbit theorem for slow
+decoys combines classical ingredients: limits of invariant sets of fast--slow systems, in the spirit of Conley index
+theory for fast--slow systems \cite{GKMOR1999,GKMO2006}, and composite Lyapunov functions of singularly perturbed
+systems \cite{SaberiKhalil1984,KKO1986}; the existence side, which it contrasts with, is an instance of slow negative
+feedback on a bistable system \cite{GedeonSontag2007}.
+
+\paragraph{Organisation.} Section~\ref{sec:setting} fixes notation and the example, Section~\ref{sec:scarce} treats
+scarce enzymes, Section~\ref{sec:layer} the decoy-free layer at the example's rate constants, Section~\ref{sec:slowME}
+slow decoys on $\ME$ and $\MppF$, and Section~\ref{sec:H} the general problem. The computer verifications are listed in
+Appendix~\ref{app:cert}.
+
+\section{Setting}\label{sec:setting}
+
+The dual futile cycle has substrate forms $\spc M,\Mp,\Mpp$, kinase $E$, phosphatase $F$ and intermediates
+$\ME,\MpE,\MppF,\MpF$, with
+\begin{gather*}
+\spc M+E\rightleftharpoons\ME\to\Mp+E,\qquad \Mp+E\rightleftharpoons\MpE\to\Mpp+E,\\
+\Mpp+F\rightleftharpoons\MppF\to\Mp+F,\qquad \Mp+F\rightleftharpoons\MpF\to\spc M+F,
+\end{gather*}
+binding rate constants $a_1,\dots,a_4$, unbinding rate constants $b_1,\dots,b_4\ge0$ and catalytic rate constants
+$k_1,k_2,l_2,l_1$ (in the order of the reactions). $\DFC$ is the variant with $b_i=0$ for all $i$, $\DFCR$ the one
+with $b_i>0$ for all $i$, and the other fourteen \emph{binding variants} have some $b_i=0$. There are three conservation
+laws (substrate, kinase, phosphatase), with totals $S_T,E_T,F_T$; a \emph{class} is the set of nonnegative states with
+given totals, a compact forward-invariant polytope. Notation and the decoy are as in \cite[Sec.~2]{CarlsonClass}.
+
+\paragraph{Slow decoys.} An inert decoy on $X$ adds $Z$ and $XZ$ with $X+Z\rightleftharpoons XZ$, rate constants
+$\kon,\koff$. Multiply $\kon,\koff$ by $\varepsilon>0$ at fixed $Z_{\tot}$, so that $(\kon,\koff)=\varepsilon(\kon^0,
+\koff^0)$. With $u=x_{XZ}$ and core coordinates $y$ on a class,
+\begin{equation}\label{eq:slowfast}
+y'=f(y,u)-\varepsilon\,w(y,u)\,e_X,\qquad u'=\varepsilon\,w(y,u),\qquad w=\kon^0x_X(Z_{\tot}-u)-\koff^0u,
+\end{equation}
+where $f(\cdot,u)$ is the decoy-free core on the class whose totals are lowered by $u$ times the conservation
+coefficients of $X$ (the \emph{layer problem}). The \emph{critical set} $\mathcal S$ is the set of positive layer
+steady states, $(y,u)$ with $f(y,u)=0$.
+
+\begin{example}[The example]\label{ex:main}
+In $\DFC$ take the rate constants
+\[
+(a_1,k_1,a_2,k_2,a_3,l_2,a_4,l_1)=(2,1,1,\tfrac14,\tfrac12,\tfrac18,16,4),
+\]
+the decoy total $Z_{\tot}=16$ and $(\kon,\koff)=\varepsilon(1/148,1/74)$, and the totals $S_T=85/4$, $E_T=16$, $F_T=6$,
+with the bound complex counted. These are the rate constants and totals of the worked example of
+\cite[Ex.~2.5]{CarlsonClass}, where the decoy on $\MpE$ has a Bogdanov--Takens point at $\varepsilon=1$ and
+attracting relaxation cycles for small $\varepsilon$. For a decoy that binds a kinase complex ($\ME$ or $\MpE$) the
+layer problem is the decoy-free $\DFC$ with totals $(85/4-u,\,16-u,\,6)$; for a decoy on $\MppF$ it has totals
+$(85/4-u,\,16,\,6-u)$.
+\end{example}
+
+\section{Scarce enzymes}\label{sec:scarce}
+
+In this section $\mu=E_T/S_T$ and $c=F_T/E_T$.
+
+Write $A_i=a_iS_T$, $\kappa_1=b_1+k_1$, $\kappa_2=b_2+k_2$, $\lambda_2=b_3+l_2$, $\lambda_1=b_4+l_1$ (the rates at which
+the complexes return to free enzyme), and the Michaelis constants in units of $S_T$, $m_1=\kappa_1/A_1$,
+$m_2=\kappa_2/A_2$, $n_2=\lambda_2/A_3$, $n_1=\lambda_1/A_4$. Put
+\begin{gather*}
+\kappa=\min(\kappa_1,\kappa_2,\lambda_1,\lambda_2),\quad \bar k=\max(k_1,k_2,cl_1,cl_2),\quad \bar A=\max_iA_i,\\
+s_0=\tfrac1{m_1}+\tfrac1{m_2},\ s_2=\tfrac1{m_2},\ t_0=\tfrac1{n_1},\ t_2=\tfrac1{n_2}+\tfrac1{n_1},\
+\Sigma=s_0+s_2+t_0+t_2,\\ Z_E=1+\max(\tfrac1{m_1},\tfrac1{m_2}),\quad Z_F=1+\max(\tfrac1{n_1},\tfrac1{n_2}),\\
+\beta_R=\frac{k_1/m_1+k_2/m_2}{Z_E^2}+c\,\frac{l_1/n_1+l_2/n_2}{Z_F^2},\quad \bar\rho=4(1+c)\bar A+2\bar k\Sigma,\quad
+\bar e=6(1+c)\bar A+2\bar k\Sigma,\\
+\bar d=2\bar k\max(s_0+t_0,s_2+t_2),\quad \bar q_1=4\bar k\big[(s_0+s_2)^2+(t_0+t_2)^2\big]+2\bar e\Sigma,\quad
+\hat q=2\bar A\bar\rho/\kappa+\bar q_1,
+\end{gather*}
+\[
+\mu_0=\min\Big\{\frac{\kappa}{\bar d+\bar e+2\bar k+(\bar k/\beta_R)\hat q},\ \frac{2\kappa}{2\bar e+\hat q}\Big\}.
+\]
+
+\begin{theorem}[Explicit scarce-enzyme threshold]\label{thm:scarceexplicit}
+For every binding variant of the dual futile cycle (all rate constants positive except $b_i\ge0$) and every class with
+positive totals and $0<\mu<\mu_0$ (which depends only on the rate constants, $S_T$ and $c$): there is no nonconstant periodic orbit and,
+more generally, no invariant simple closed rectifiable curve; and every compact invariant set lies in the tube
+$\Theta=\{N_f((y,z)-h(X))\le\mu\bar\rho/\kappa\}$ defined below.
+\end{theorem}
+
+\paragraph{Coordinates.} Put $X_0=([\spc M]+[\ME])/S_T$, $X_2=([\Mpp]+[\MppF])/S_T$, $X_1=1-X_0-X_2$, so $X$ lies in the
+closed triangle $\mathcal T$; $y=(y_1,y_2)=([\ME],[\MpE])/E_T$, $z=(z_1,z_2)=([\MppF],[\MpF])/F_T$, $e_E=1-y_1-y_2$,
+$e_F=1-z_1-z_2$ and $m=y_2+cz_2$. On $\R^2$ let $N(u)=|u_1|+|u_2|+|u_1+u_2|$ (the $\ell^1$ norm of the zero-sum vector
+$(u_1,u_2,-u_1-u_2)$), and on the fast space $N_f(w)=N(w_E)+N(w_F)$.
+
+\begin{lemma}[Equations]\label{lem:sc1}
+In the original time the mass-action system is exactly
+\begin{gather*}
+X_0'=\mu(-k_1y_1+cl_1z_2),\qquad X_2'=\mu(k_2y_2-cl_2z_1),\\
+y_1'=A_1X_0e_E-\kappa_1y_1-\mu A_1y_1e_E,\qquad y_2'=A_2X_1e_E-\kappa_2y_2-\mu A_2me_E,\\
+z_1'=A_3X_2e_F-\lambda_2z_1-\mu cA_3z_1e_F,\qquad z_2'=A_4X_1e_F-\lambda_1z_2-\mu A_4me_F .
+\end{gather*}
+With $\alpha=A_1X_0$, $\gamma=A_2X_1$, $\alpha'=A_3X_2$, $\gamma'=A_4X_1$, the fast part is $(y,z)'=A(X)[(y,z)-h(X)]+\mu
+g_1(y,z)$, where $A(X)=\operatorname{diag}(A_E,A_F)$, $A_E=\begin{pmatrix}-\alpha-\kappa_1&-\alpha\\-\gamma&-\gamma-\kappa_2
+\end{pmatrix}$, $A_F$ likewise with $\alpha',\gamma',\lambda_2,\lambda_1$, $h=(h_E,h_F)$ with $h_E=(v_1,v_2)/(1+v_1+v_2)$,
+$v_1=X_0/m_1$, $v_2=X_1/m_2$ (and $h_F$ likewise with $X_2/n_2$, $X_1/n_1$) is the stationary distribution of the two
+one-enzyme Markov chains, and $g_1=(-A_1y_1e_E,-A_2me_E,-cA_3z_1e_F,-A_4me_F)$. The slow equation is $X'=\mu\,C(y,z)$,
+$C=\begin{pmatrix}-k_1&0&0&cl_1\\0&k_2&-cl_2&0\end{pmatrix}$, and $R=C\circ h$ is the planar Michaelis--Menten field
+\cite{WangSontag2008JNS,BozemanMorales2017,Tung2018}.
+\end{lemma}
+
+\begin{proof}
+$d([\spc M]+[\ME])/dt=-k_1[\ME]+l_1[\MpF]$ because binding and unbinding cancel; free $[\spc M]=S_T(X_0-\mu y_1)$, free
+$[\Mp]=S_T(X_1-\mu m)$, free $[\Mpp]=S_T(X_2-\mu cz_1)$, free $E=E_Te_E$ and free $F=F_Te_F$. Substituting gives the
+equations, and $A(X)h(X)+(A_1X_0,A_2X_1,A_3X_2,A_4X_1)=0$ gives the affine form.
+\end{proof}
+
+\begin{lemma}[Doeblin contraction]\label{lem:sc2}
+For all $\alpha,\gamma\ge0$, the logarithmic norm $\nu_N(A_E)$ of $A_E$ in $N$ (its Lozinski\u{\i} measure) is at most $-\min(\kappa_1,\kappa_2)$, and that of
+$A_F$ at most $-\min(\lambda_1,\lambda_2)$; hence $\nu_{N_f}(A(X))\le-\kappa$ for all $X\in\mathcal T$.
+\end{lemma}
+
+\begin{proof}
+Let $L=\begin{pmatrix}1&0\\0&1\\-1&-1\end{pmatrix}$, so $N(u)=|Lu|_1$. Differences of two probability vectors of the
+three-state chain $(\ME,\MpE,E)$ with generator $Q$ evolve by $Q^\top$, so $LA_E=Q^\top L$; since $\mathbf 1^\top L=0$,
+also $LA_E=HL$ with $H=Q^\top-\kappa_Ee_E\mathbf1^\top$, $\kappa_E=\min(\kappa_1,\kappa_2)$. Explicitly
+$H=\begin{pmatrix}-\kappa_1&0&\alpha\\0&-\kappa_2&\gamma\\\kappa_1-\kappa_E&\kappa_2-\kappa_E&-\alpha-\gamma-\kappa_E
+\end{pmatrix}$ is Metzler with every column sum $-\kappa_E$, so $\nu_1(H)=-\kappa_E$, and along $w'=A_Ew$ (also with
+time-dependent $\alpha,\gamma$) $|Lw|_1$ decays at rate at least $\kappa_E$.
+\end{proof}
+
+\begin{lemma}[Bounds]\label{lem:sc3}
+For $X\in\mathcal T$ and physical $(y,z)$: (a) $-\operatorname{div}R\ge\beta_R$; (b) $N_f(\rho)\le\bar\rho$ for
+$\rho=g_1-Dh\,C(y,z)$; (c) the operator norm of $E_2=Dg_1-Dh\,C$ in $N_f$ is at most $\bar e$; (d)
+$\|DR\|_1\le\bar d$; (e) $\sum_j\big[N_f(D^2h[e_j,C(y,z)])+N_f(E_2\partial_jh)\big]\le\bar q_1$, $j\in\{0,2\}$; (f)
+$N_f((\partial_jA)w)\le\bar A\,N_f(w)$.
+\end{lemma}
+
+\begin{proof}
+(a) $\partial R_0/\partial X_0=-(k_1/m_1)(1+(X_0+X_1)/m_2)/\tilde Z_E^2-(cl_1/n_1)(1+X_2/n_2)/\tilde Z_F^2$ and
+$\partial R_2/\partial X_2=-(k_2/m_2)(1+X_0/m_1)/\tilde Z_E^2-(cl_2/n_2)(1+(X_1+X_2)/n_1)/\tilde Z_F^2$ with
+$\tilde Z_E=1+X_0/m_1+X_1/m_2\le Z_E$, $\tilde Z_F\le Z_F$; drop the numerator factors $\ge1$. For the others, the
+stationary vector $\pi=(1,v_1,v_2)/Z$ satisfies $|d\pi|_1\le2(|dv_1|+|dv_2|)/Z$ and $|d^2\pi[a,b]|_1\le4|a|_1|b|_1/Z^2$,
+and $N(\partial h_E)=|\partial\pi|_1$; with $dv_1/dX_0=1/m_1$, $dv_2/dX_0=dv_2/dX_2=-1/m_2$ and the analogue for $F$,
+$N_f(\partial_jh)\le2(s_j+t_j)$ and $N_f(\partial_j\partial_rh)\le4(s_js_r+t_jt_r)$. Also $|(C(y,z))_r|\le\bar k$ for physical
+$(y,z)$. For $g_1$: $N_f(g_1)\le4(1+c)\bar A$ (per block $\bar A(y_1+y_2+cz_2)\le\bar A(1+c)$, and $N\le2\ell^1$), and
+the column sums of $|Dg_1|$ are at most $3(1+c)\bar A$, with $\|B\|_{N_f}\le2\|B\|_1$ blockwise. This gives (b) and (c);
+(d) is $\sum_r|\partial_jR_r|\le\bar k\sum_i|\partial_jh_i|\le2\bar k(s_j+t_j)$; (e) sums the bounds for $D^2h$ and for
+$E_2\partial_jh$; (f): $(\partial_0A)w=(-A_1\sigma,A_2\sigma,0,A_4\tau)$ with $\sigma=w_1+w_2$, $\tau=w_3+w_4$, and
+$N((-A_1\sigma,A_2\sigma))=2\max(A_1,A_2)|\sigma|$ with $|\sigma|\le N(w_E)/2$; similarly for $\partial_2A$.
+\end{proof}
+
+\begin{lemma}[Tube]\label{lem:sc4}
+In the coordinates $(X,w)$, $w=(y,z)-h(X)$, $w'=A(X)w+\mu\rho$, so $D^+N_f(w)\le-\kappa N_f(w)+\mu\bar\rho$ on the whole
+class. Hence $\Theta$ (radius $\mu\bar\rho/\kappa$) and every larger tube $\{N_f(w)\le r'\}$, $r'\ge\mu\bar\rho/\kappa$,
+are forward invariant; $\limsup N_f(w(t))\le\mu\bar\rho/\kappa$ along every trajectory; every compact invariant set lies
+in $\Theta$; and for every compact set $B$ in the class and $\delta>0$ there is $T$ with
+$\varphi_t(B)\subset\{N_f(w)\le(1+\delta)\mu\bar\rho/\kappa\}$ for $t\ge T$.
+\end{lemma}
+
+\begin{proof}
+$w'=A(X)(y,z)-A(X)h+\mu g_1-Dh\,X'=A(X)w+\mu(g_1-Dh\,C(y,z))$, and Lemmas~\ref{lem:sc2} and~\ref{lem:sc3}(b) give the
+differential inequality; the rest follows by comparison. A compact invariant set $K$ consists of full orbits, along
+which $N_f(w(t))\le e^{-\kappa(t-t_0)}N_f(w(t_0))+\mu\bar\rho/\kappa$ for all $t_0<t$; let $t_0\to-\infty$.
+\end{proof}
+
+\begin{lemma}[Compound estimate]\label{lem:sc5}
+In $(X,w)$ split $\Lambda^2\R^6=SS\oplus SF\oplus FF$ ($SS=\operatorname{span}\{e_{X_0}\wedge e_{X_2}\}$,
+$SF=\R^2\otimes\R^4$, $FF=\Lambda^2\R^4$) and use the norm $\|\xi\|=\max(|\xi_{SS}|,\theta\|\xi_{SF}\|,\theta\|\xi_{FF}\|_\pi)$
+with $\theta=\bar k/\beta_R$, $\|\xi_{SF}\|=\sum_iN_f(\xi_{i\cdot})$ and $\|\cdot\|_\pi$ the projective norm on
+$\Lambda^2(\R^4,N_f)$. On the tube $\{N_f(w)\le r'\}$ the Lozinski\u{\i} measure $\nu$ of the second additive compound
+$J^{[2]}$ of the Jacobian satisfies
+\[
+\nu(J^{[2]})\le\max\Big\{-\tfrac{\mu\beta_R}2,\ -\kappa+\mu(\bar d+\bar e+2\bar k)+\theta q,\ -2\kappa+2\mu\bar e+q\Big\},
+\qquad q=2\bar Ar'+\mu\bar q_1 .
+\]
+For $r'=(1+\delta)\mu\bar\rho/\kappa$ with $\delta\ge0$ small this is negative exactly when $\mu<\mu_0$ (strictly
+negative at $\delta=0$, hence for small $\delta>0$).
+\end{lemma}
+
+\begin{proof}
+The Jacobian is $J=\begin{pmatrix}\mu DR&\mu C\\Q&A+\mu E_2\end{pmatrix}$ with $Qe_j=(\partial_jA)w+\mu\big(E_2\partial_jh
+-D^2h[e_j,C(y,z)]\big)$, by differentiating $X'=\mu(R(X)+Cw)$ and $w'=A(X)w+\mu\rho(X,h(X)+w)$. On $e_a\wedge f_b$
+($e$ slow, $f$ fast basis vectors), $J^{[2]}$ acts by $Je_a\wedge f_b+e_a\wedge Jf_b$, so its blocks are: $SS\to SS$
+multiplication by $\mu\operatorname{div}R$; $SF\to SS$ the map $\xi\mapsto\mu\sum_j(C_{2j}\xi_{0j}-C_{0j}\xi_{2j})$, of norm
+at most $\mu\bar k/2$ (the dual norm of $N$ is $\max(|a_1|,|a_2|,|a_1-a_2|)/2$); $SS\to SF$ the map $\xi_{SS}\mapsto
+\xi_{SS}(Qe_2,-Qe_0)$; $SF\to SF$ the Kronecker sum of $\mu DR$ and $A+\mu E_2$; $FF\to SF$ the map $\xi\mapsto(\mu\,
+\iota_{C_i}\xi)_i$, with $N_f(\iota_a\xi)\le2N_f^*(a)\|\xi\|_\pi$; $SF\to FF$ the map $\xi\mapsto\sum_i(Qe_i)\wedge\xi_{i\cdot}$,
+of norm at most $\max_iN_f(Qe_i)$; and $FF\to FF$ the compound $(A+\mu E_2)^{[2]}$, with $\nu_\pi(B^{[2]})\le2\nu(B)$ because
+$e^{tB^{[2]}}(x\wedge y)=e^{tB}x\wedge e^{tB}y$. By Lemmas~\ref{lem:sc2} and~\ref{lem:sc3}, $\nu(A+\mu E_2)\le-\kappa+\mu\bar e$,
+$\|DR\|_1\le\bar d$, $-\operatorname{div}R\ge\beta_R$ and $\sum_jN_f(Qe_j)\le q$. The block bound
+$\nu\le\max_i[\nu_i(J_{ii})+\sum_{j\ne i}(c_i/c_j)\|J_{ij}\|]$ for norms of max type with weights $c_{SS}=1$,
+$c_{SF}=c_{FF}=\theta$ gives the three rows: $-\mu\beta_R+\mu\bar k/(2\theta)=-\mu\beta_R/2$;
+$\mu\bar d-\kappa+\mu\bar e+\theta q+2\mu\bar k$; and $-2\kappa+2\mu\bar e+q$. With $r'=\mu\bar\rho/\kappa$,
+$q=\mu\hat q$, and the second and third rows are negative exactly when $\mu$ is below the two terms of $\mu_0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:scarceexplicit}]
+The tube statement is Lemma~\ref{lem:sc4}. Let $\Gamma$ be an invariant simple closed rectifiable curve; it is compact
+and invariant, so $\Gamma\subset\Theta$. The class $K$ is convex and compact, so the cone
+$\sigma(s,\tau)=(1-s)p+s\Gamma(\tau)$ from a point $p\in K$ is a Lipschitz map of the square into $K$ spanning $\Gamma$.
+Fix $\delta>0$ as in Lemma~\ref{lem:sc5} and let $U=K\cap\{N_f(w)\le(1+\delta)\mu\bar\rho/\kappa\}$, which is forward
+invariant (Lemma~\ref{lem:sc4}); there is $T$ with $\varphi_t\circ\sigma\subset U$ for $t\ge T$. For a Lipschitz map
+$\sigma$ of the square put $\mathcal A(\sigma)=\int\|\partial_s\sigma\wedge\partial_\tau\sigma\|\,ds\,d\tau$. The bivector
+$\partial_s(\varphi_t\sigma)\wedge\partial_\tau(\varphi_t\sigma)$ solves $\xi'=J^{[2]}\xi$, so by Lemma~\ref{lem:sc5}
+$\mathcal A(\varphi_{T+t}\sigma)\le e^{-\eta t}\mathcal A(\varphi_T\sigma)\to0$ for some $\eta>0$, while each
+$\varphi_t\sigma$ still spans $\Gamma$ because $\varphi_t(\Gamma)=\Gamma$. On the other hand there is a smooth compactly
+supported $1$-form $\omega$ with $\oint_\Gamma\omega\ne0$ (the current of integration over a simple closed rectifiable
+curve is nonzero), and Stokes' theorem for Lipschitz maps gives $\mathcal A(\sigma')\ge|\oint_\Gamma\omega|/\sup\|d\omega\|_*$
+for every Lipschitz disc $\sigma'$ spanning $\Gamma$, with $\|\cdot\|_*$ the norm dual to $\|\cdot\|$ on $\Lambda^2$. This
+contradiction is the Bendixson criterion of Li and Muldowney \cite{LiMuldowney1993,Muldowney1990}, with absorption into
+$U$ replacing their simple-connectivity hypothesis.
+\end{proof}
+
+\begin{proposition}[computer-assisted]\label{prop:scarcecert}
+At the rate constants of Example~\ref{ex:main}, $S_T=85/4$ and $c=3/8$, the closed form gives
+$\mu_0=49/498906526396\approx9.82\cdot10^{-11}$. An interval-arithmetic certificate of the compound estimate, with the
+slow--fast decoupling taken to second order in $\mu$, proves the conclusions of Theorem~\ref{thm:scarceexplicit} for
+every $\mu\in(0,3\cdot10^{-6}]$; for the class shape of the fold class at $u_2$ ($S_T=85/4-u_2$, $c=6/(16-u_2)$) the
+closed form gives $2.27\cdot10^{-10}$ and the certificate again $3\cdot10^{-6}$.
+\end{proposition}
+
+\noindent \emph{What is certified.} The decoupled fast coordinates are $\tilde w=(y,z)-h(X)-\mu h_1(X)$ with
+$h_1=-A(X)^{-1}\rho(X,h(X))$, the first correction of the slow manifold ($\rho=g_1-Dh\,C$ as in Lemma~\ref{lem:sc4}); then
+$\tilde w'=A(X)\tilde w+\mu F$ with $F=O(\mu+|\tilde w|)$, and interval bounds for $F$ give a vector
+$\hat r=(\hat r_E,\hat r_F)\approx(3.57\cdot10^5,5.02\cdot10^6)$ such that the tube
+$\{N(\tilde w_E)\le\mu^2\hat r_E,\ N(\tilde w_F)\le\mu^2\hat r_F\}$ contains every compact invariant set. The norm on
+$\Lambda^2\R^6$ is $\sum_{r=1}^{24}W_r|(M\xi)_r|$, where $M\colon\Lambda^2\R^6\to\R^{24}$ applies the zero-sum lift
+$u\mapsto(u_1,u_2,-u_1-u_2)$ of Lemma~\ref{lem:sc2} to every fast index ($1$ component for $SS$, $12$ for $SF$ and
+$1+1+9$ for $FF$); the $24$ positive weights $W_r$ were found by linear programming, which needs no proof, and are stored
+with $\hat r$ in \texttt{certs/scarce}. The certificate checks that the weighted column sums of the lifted compound, a bound for its
+Lozinski\u{\i} measure, are negative at the $36$ vertices of the tube (the product of the two unit hexagons of $N$, scaled)
+over a cover of the triangle by boxes ($1303$ of them), with outward rounding; $\hat r$ and the box count are those of the
+first parameter set, and the second is treated in the same way. Neither the box cover nor the vertex set depends on $\mu$: the
+tube is forward invariant for every
+$\mu\le\mu^*$ with one fixed vector $\hat r$, so the deviations are $\mu^2$ times a point of one fixed polytope, whose
+$36$ vertices are rational multiples of $\hat r$, and the weights of the norm are fixed as well. On each box and at each
+vertex the bound is then a polynomial in $\mu$ of degree four with coefficients that do not depend on $\mu$, with
+nonpositive constant term and nonnegative coefficients of degree two to four; such a polynomial is convex on
+$[0,\infty)$, so a negative value at $\mu^*=3\cdot10^{-6}$ gives negative values on all of $(0,\mu^*]$. Planted controls
+at $1.2\mu^*$ and $2\mu^*$ fail, and an independent multiprecision computation from the nine-species mass-action model
+gives a positive measure at $2\mu^*$, so the failure is genuine (Appendix~\ref{app:cert}).
+
+With inert decoys the threshold is not explicit, but the argument is classical.
+
+\begin{theorem}[Scarce enzymes with decoys]\label{thm:scarcedecoy}
+Let $\mathcal X$ be a finite multiset of targets in $\{E,\ME,\MpE,F,\MppF,\MpF\}$, each with its own inert binder, and
+let $\mathcal P$ be a compact set of parameters (all binding, catalytic and decoy rate constants positive, $b_i\ge0$,
+$S_T>0$, $c>0$, decoy totals $D_{X,T}=\delta_XS_T$ with $\delta_X\ge0$). There is $\mu_0(\mathcal P)>0$ such that for every
+$p\in\mathcal P$ and $0<\mu<\mu_0(\mathcal P)$ the system has no nonconstant periodic orbit in the closed nonnegative
+orthant.
+\end{theorem}
+
+\noindent Write $\varrho_X=D_{X,T}\,k_{\mathrm{on},X}/k_{\mathrm{off},X}$ for the load of the decoy on $X$ (summed over decoys with the same
+target, $0$ if there is none), $e_0=1+\varrho_E$, $m'=1+\varrho_{\ME}$, $n'=1+\varrho_{\MpE}$, $f_0=1+\varrho_F$,
+$m''=1+\varrho_{\MppF}$, $n''=1+\varrho_{\MpF}$, and $x_0=[\spc M]/S_T$, $x_2=[\Mpp]/S_T$, $x_1=1-x_0-x_2$.
+
+\begin{lemma}[Signs of the reduced field]\label{lem:scsign}
+Let $\pi_{\ME}=(x_0/m_1)/Z_E$, $\pi_{\MpE}=(x_1/m_2)/Z_E$, $Z_E=e_0+m'x_0/m_1+n'x_1/m_2$, and
+$\varrho_{\MppF}^*=(x_2/n_2)/Z_F$, $\varrho_{\MpF}^*=(x_1/n_1)/Z_F$, $Z_F=f_0+m''x_2/n_2+n''x_1/n_1$, and
+$R(x)=(-k_1\pi_{\ME}+cl_1\varrho^*_{\MpF},\ k_2\pi_{\MpE}-cl_2\varrho^*_{\MppF})$. On the closed triangle,
+\begin{gather*}
+\frac{\partial R_0}{\partial x_2}=-k_1\frac{x_0}{m_1}\frac{n'}{m_2Z_E^2}-\frac{cl_1}{n_1}\,\frac{f_0+m''(x_1+x_2)/n_2}{Z_F^2}
+\le-\frac{cl_1f_0}{n_1Z_F^2}<0,\\
+\frac{\partial R_2}{\partial x_0}=-\frac{k_2}{m_2}\,\frac{e_0+m'(x_0+x_1)/m_1}{Z_E^2}-cl_2\frac{x_2}{n_2}\frac{n''}{n_1Z_F^2}
+\le-\frac{k_2e_0}{m_2Z_E^2}<0 .
+\end{gather*}
+\end{lemma}
+
+\begin{proof}
+Direct differentiation with $\partial x_1/\partial x_0=\partial x_1/\partial x_2=-1$. The decoy-loaded field is the
+Michaelis--Menten field of \cite{WangSontag2008JNS} with rescaled constants ($k_1/m'$, $m_1e_0/m'$, and so on), whose
+off-diagonal signs are theirs.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:scarcedecoy}]
+\emph{Step 0 (standard form).} Scale substrate forms by $S_T$, kinase forms by $E_T$ and phosphatase forms by $F_T$. Let
+$x=(x_0,x_2)$, let $y$ collect the bound fractions ($\ME$, $\MpE$ and the kinase-containing decoy complexes over $E_T$;
+$\MpF$, $\MppF$ and the phosphatase-containing ones over $F_T$). The decoy complexes are fast variables, like the enzyme complexes: their exchange rates, $\kon$ times the free decoy
+($\kon\delta_XS_T$ up to $O(\mu)$) and $\koff$, are of order one in the original time, whereas $x$ changes at rate
+$O(\mu)$. Free fractions are $1-\sum$; free decoy is
+$S_T(\delta_X-\mu\cdot(\text{bounded}))$ and free $\Mp$ is $S_T(x_1-\mu\cdot(\text{bounded}))$. In slow time $s=\mu t$,
+$\dot x=\Phi(x,y,\mu)$, $\mu\dot y=G(x,y,\mu)$ with $\Phi,G$ polynomial. At $\mu=0$, for frozen $x$, $G(x,\cdot,0)$ is the
+forward equation of two independent one-enzyme Markov chains (kinase states $E$, $\ME$, $\MpE$ and the kinase decoy
+complexes; likewise for $F$), so $G(x,y,0)=A(x)y+b(x)$ is affine in $y$.
+
+\emph{Step 1 (the fast subsystem is uniformly Hurwitz).} Each chain is a tree rooted at the free enzyme, and every bound
+state returns to the free enzyme at a positive rate ($b_i+k_i>0$, $\koff>0$), so the chain has exactly one closed class for
+every $x\in\mathcal T$, boundary included. Hence $0$ is a simple eigenvalue of the generator and the others have negative
+real part; $A(x)$ (the generator with the free state eliminated) has exactly those others. By compactness $A(x)$ is
+Hurwitz uniformly on a compact neighbourhood $\mathcal T_\eta$ of $\mathcal T$ and on $\mathcal P$. The critical manifold
+is $y=y^*(x)=-A(x)^{-1}b(x)$, the product of the two stationary distributions, and on it $\Phi(x,y^*(x),0)=R(x)$ of
+Lemma~\ref{lem:scsign}: the binding and unbinding terms of $\Phi$ cancel, and each decoy multiplies the stationary weight
+of its target by $1+\varrho_X$.
+
+\emph{Step 2 (periodic orbits lie in an $O(\mu)$ tube).} Let $P(x)=\int_0^\infty e^{A(x)^\top\tau}e^{A(x)\tau}d\tau$,
+smooth and uniformly positive definite, with $A^\top P+PA=-I$, and $z=y-y^*(x)$. In the original time $z'=A(x)z+\mu r$
+with $r$ bounded on the compact state set, and $V=z^\top P(x)z$ satisfies $V'\le-|z|^2+\mu a|z|^2+\mu b|z|$ (the term
+$z^\top P'z$ is $O(\mu|z|^2)$ because $x'=O(\mu)$). For $\mu<1/(2a)$, $V'<0$ wherever $|z|>2b\mu$. Along a periodic orbit $V$
+attains its maximum at a time where $V'=0$, so there $|z|\le2b\mu$, and hence $|z|\le\varkappa\cdot2b\mu$ on the whole
+orbit, with $\varkappa^2=\sup\lambda_{\max}(P)/\lambda_{\min}(P)$.
+
+\emph{Step 3 (periodic orbits lie on the slow manifold).} The critical manifold $\{y=y^*(x),\,x\in\mathcal T_\eta\}$ is
+compact and normally hyperbolic attracting (Step 1). It has a boundary, as has $\mathcal P$. Both are harmless: Fenichel's theorem for a compact
+manifold with boundary gives a manifold that is \emph{locally} invariant, that is, orbits can leave it only through its
+boundary, which lies over $\partial\mathcal T_\eta$ and away from $\mathcal T$; and since Hurwitz stability of $A(x)$ is an
+open condition, $\mathcal P$ may first be enlarged to a compact neighbourhood with smooth boundary on which it still
+holds (the parameters added need have no chemical meaning). So Fenichel's theorem \cite{Fenichel1979,Jones1995}, uniform in
+$p\in\mathcal P$ by adjoining $p$ as slow variables with $p'=0$, gives for small $\mu$ a locally invariant manifold
+$\mathcal M_\mu=\{y=H(x,\mu)\}$ with $H(\cdot,\mu)\to y^*$ in $C^1(\mathcal T_\eta)$. With $w=y-H(x,\mu)$, local invariance
+gives $w'=B(x,w,\mu)w$ with $B=A(x)+O(\mu)+O(|w|)$, so $V=w^\top P(x)w$ satisfies $V'\le-|w|^2/2$ on a tube $|w|\le r_0$ for
+small $\mu$. A periodic orbit lies in this tube (Step 2 and $|H-y^*|=O(\mu)$), and $V$ is periodic along it, so $w\equiv0$:
+the orbit lies on $\mathcal M_\mu$.
+
+\emph{Step 4 (the slow flow is strictly competitive).} On $\mathcal M_\mu$ the dynamics is $\dot x=R_\mu(x)=\Phi(x,
+H(x,\mu),\mu)$, and $R_\mu\to R$ in $C^1(\mathcal T_\eta)$ uniformly on $\mathcal P$. By Lemma~\ref{lem:scsign} and
+compactness, the off-diagonal entries of $DR$ are at most $-2\beta'<0$ on $\mathcal T$, so those of $DR_\mu$ are at most
+$-\beta'$ there for small $\mu$. The $x$-projection of a periodic orbit on $\mathcal M_\mu$ is a nonconstant periodic
+orbit of the planar field $R_\mu$ in $\mathcal T$. A planar field whose off-diagonal Jacobian entries are negative along
+a periodic orbit has none: after $x_2\mapsto-x_2$ it is cooperative, and planar cooperative systems have no
+nonconstant periodic orbits \cite[Thm.~2.7]{Hirsch1985} \cite{Smith1995}. (Directly: the velocity $v(t)$ along the
+orbit solves $v'=J(t)v$ with $J(t)$ Metzler, so its transition matrices are entrywise nonnegative; but $v$ turns once
+around the circle, so it passes from the open positive quadrant to the open negative one.) Take $\mu_0$ the smallest of
+the thresholds in Steps 2--4.
+\end{proof}
+
+For $\mathcal X=\emptyset$ this is a uniform version of \cite[Thm.~2]{WangSontag2008JNS} and the remark after it; the
+additions are inert decoys on enzyme forms, including the targets $\MpE$ and $\MpF$ that fire elsewhere, uniformity over
+$\mathcal P$, and no assumption on the number of steady states. The threshold may tend to $0$ as $\koff\to0$, $\kon\to0$,
+$c\to0$ or $c\to\infty$, so no single parameter point can confirm or contradict the theorem. The oscillations of
+\cite[Sec.~3]{CarlsonClass} lie far outside the regime ($\mu=0.75$ with the bound complex counted in
+Example~\ref{ex:main}, $\mu=0.32$ for the core totals of \cite[Ex.~3.6]{CarlsonClass}), and both enzymes must be scarce: an exact firing point of
+$\DFC$ with $\mu\approx8.2\cdot10^{-6}$ has $F_T/S_T\approx0.67$, i.e.\ $c\approx8.1\cdot10^4$.
+
+\section{The decoy-free layer at the example's rate constants}\label{sec:layer}
+
+\begin{lemma}[No boundary steady states]\label{lem:boundary}
+A class of the decoy-free dual futile cycle (any binding variant, $l_1,l_2,k_1,k_2>0$) with positive totals has no
+steady state on its boundary.
+\end{lemma}
+
+\begin{proof}
+If $E=0$ at a steady state, the equations of $\ME$ and $\MpE$ give $\ME=\MpE=0$, so $E_T=0$; likewise $F>0$. If
+$\spc M=0$, the equation of $\spc M$ gives $b_1\ME+l_1\MpF=0$, so $\MpF=0$, and then $\Mp=0$ from the equation of
+$\MpF$; then $\ME=\MpE=0$, $\MppF=0$ from the equation of $\Mp$, and $\Mpp=0$ from that of $\MppF$, so $S_T=0$. The
+cases $\Mp=0$ and $\Mpp=0$ are similar, and a zero complex forces a zero substrate form or enzyme.
+\end{proof}
+
+Every class of every binding variant has at most three positive steady states, hence, by Lemma~\ref{lem:boundary},
+finitely many steady states. For reversible binding this is \cite{WangSontag2008}. For any binding variant it follows
+from that case: at a positive steady state each complex $C$ formed from $S+E$ satisfies $a\,[S][E]=(b+k)[C]$, so
+$[C]=[S][E]/K_M$ with $K_M=(b+k)/a$, and the remaining steady-state equations and the conservation laws involve the rate
+constants only through the catalytic constants $k$ and the constants $K_M$. Replacing $(a,b)=(a,0)$ by $(2a,k)$ keeps $k$
+and $K_M$, so a variant with some $b_i=0$ has, in every class, the same positive steady states as a reversible network.
+
+\begin{proposition}[Gradient-like classes]\label{prop:gradlike}
+Let $K$ be a class polytope (compact and forward invariant), $D$ a positive diagonal matrix and $V$ a $C^1$ function on a
+neighbourhood of $K$ with $\nabla V\cdot f\le-\eta|Df|^2$ on $K$ for some $\eta>0$. Then $K$ contains no nonconstant
+periodic orbit and no cycle of connecting orbits, and the $\omega$-limit set of every trajectory is a connected set of
+steady states. If moreover $K$ contains only finitely many steady states, then every trajectory converges to a steady
+state, and in a class with exactly two steady states every nonconstant trajectory with $\alpha$-limit set one of them
+converges to the other.
+\end{proposition}
+
+\noindent This is LaSalle's argument, in the form of \cite[Thm.~1]{Parker2024}: $V$ decreases strictly where $f\ne0$,
+$\int|Df|^2dt<\infty$ along every trajectory, and $f$ is uniformly continuous along it, so the $\omega$-limit set
+consists of steady states; it is connected, and a connected set of finitely many points is a single point. $V$ need not be
+positive or convex, and in bistable classes it is not. In the applications below the finiteness hypothesis holds for
+every class: by Lemma~\ref{lem:boundary} there is no steady state on the boundary, and there are at most three positive
+steady states.
+
+\begin{theorem}[computer-assisted]\label{thm:layer}
+At the rate constants of Example~\ref{ex:main}, the decoy-free $\DFC$ satisfies the hypothesis of
+Proposition~\ref{prop:gradlike}, with a polynomial $V$ of degree five certified by an exact rational sum-of-squares
+identity (Appendix~\ref{app:cert}), in every class of the following families: (i) totals $(85/4-u,\,16-u,\,6)$, every
+$u\in[0,31/2]$ (twelve segments); (ii) totals $(85/4-u,\,16,\,6-u)$, every $u\in[0,51/10]$ (six segments); (iii)
+$S_T=85/4$, $F_T/E_T=3/8$, every $E_T/S_T\in[1/100,64/85]$ (six segments). In particular no class of these families
+has a nonconstant periodic orbit or a cycle of connecting orbits, and every trajectory converges to a steady state
+(Proposition~\ref{prop:gradlike}, with finitely many steady states in every class).
+\end{theorem}
+
+\noindent Family (i) contains bistable classes: exactly three positive steady states at $u=7$, $15/2$, $8$, $17/2$ and
+$43/5$, and exactly one at $u=0$, $6$, $87/10$, $9$ and $31/2$ (exact counts); its two folds lie in the segments
+$[6,7]$ and $[17/2,9]$. Families (i) and (ii) are the layer problems of slow decoys on $\ME$ or $\MpE$, resp.\ on
+$\MppF$, at the totals of Example~\ref{ex:main}, and the ranges contain their absorbing ranges (Lemma~\ref{lem:absorb}).
+The margins $\eta$ of the twelve segments of (i) lie between $3.3\cdot10^{-5}$ and $9.9\cdot10^{-4}$ in the scaling used.
+This is a statement about the decoy-free layer at one set of rate constants: it covers no other rate constants and no
+system with a decoy. On family (iii) the interval between the scarce-enzyme bound of
+Proposition~\ref{prop:scarcecert} and $1/100$ remains open (the sum-of-squares pipeline was not run below $1/100$, so
+this is not a failure of the method); the two statements are not of the same kind, since the
+scarce-enzyme theorem covers every class and decoys on enzyme forms, family (iii) one line of classes without decoys.
+
+\paragraph{Controls.} For the decoy on $\MpE$ with $(\kon,\koff)=(1/14800,1/7400)$, where \cite[Thm.~3.7]{CarlsonClass}
+proves an attracting periodic orbit, the exact step of the certificate pipeline fails, as it must; a floating-point
+semidefinite program without componentwise scaling reported success for that oscillating system, so only the exact step
+counts. An independent pipeline (other coordinates, centre and free species) produced an exact certificate for the
+bistable class $u=8$ and failed on the oscillating system.
+\paragraph{Steady states of the kinase family and landing at the folds.} Family (i) of Theorem~\ref{thm:layer} is the
+layer problem of a slow decoy on $\ME$ and also of one on $\MpE$. Its steady-state structure, and the fate of the
+orbits that leave a fold, follow from the certificates without integrating any trajectory. For the decoy on $\MpE$ this
+is the landing condition (G6) of the relaxation theorem \cite[Thm.~3.4]{CarlsonClass}.
+
+\begin{proposition}[Landing]\label{prop:landing}
+In the family of Example~\ref{ex:main} the two fold values of $u$ are the two real roots
+$u_1=6.835755359371421956\ldots$ and $u_2=8.685742456001014337\ldots$ in $[0,12]$ of an irreducible polynomial of
+degree~$11$. Each fold class has exactly two positive steady states, the fold point and one hyperbolic sink, and
+every nonconstant layer orbit whose $\alpha$-limit set is the fold point converges to the other steady state. In
+particular (G6) of \cite[Thm.~3.4]{CarlsonClass} holds for the slow decoys on $\MpE$ of
+\cite[Thm.~3.5]{CarlsonClass}.
+\end{proposition}
+
+\begin{proof}
+In the parametrisation by $r=E/F$ the positive steady states of the class with bound amount $u$ are the roots of a
+quintic $Q(r,u)$ satisfying explicit positivity conditions, and resultants with the discriminant, with the validity
+boundaries and with the numerator of $\det D_xf$ show that the number of positive steady states, their validity and
+$\det D_xf$ can change on $[0,12]$ only at the two roots of an irreducible degree-11 factor of the discriminant and at
+$u_s=16-6\sqrt2$, a singularity of the parametrisation treated separately over $\Q(\sqrt2)$. Counts at rational points
+give one positive steady state on $[0,u_1)$, three on $(u_1,u_2)$ and one on $(u_2,12]$; at each fold $Q(\cdot,u_i)$
+has exactly one multiple root, of multiplicity exactly two, and exactly one other positive steady state, which is
+simple. No class with positive totals has a steady state on its boundary (Lemma~\ref{lem:boundary}). So each fold
+class contains exactly two steady states. By Theorem~\ref{thm:layer} the class has a $C^1$ function $V$ that decreases
+strictly along every nonconstant orbit. A nonconstant orbit with $\alpha$-limit the fold point $e^*$ has $V<V(e^*)$
+after some time, its $\omega$-limit set is a connected set of steady states (Proposition~\ref{prop:gradlike}), and it
+cannot be $\{e^*\}$; so it is the other steady state. That steady state is a hyperbolic sink by
+Lemma~\ref{lem:branch}(c) below. The departing centre-manifold branch of the fold is such an orbit.
+\end{proof}
+
+An independent derivation of the steady-state structure, in a parametrisation by free $F$, reproduces the two fold
+values to all printed digits and the counts $1,3,1$.
+
+\section{A slow decoy on $\ME$ or $\MppF$}\label{sec:slowME}
+
+Consider Example~\ref{ex:main} with an inert decoy on $\ME$: $\ME+Z\rightleftharpoons\ME Z$ with
+$(\kon,\koff)=\varepsilon(1/148,1/74)$ and $Z_{\tot}=16$, totals $S_T=85/4$, $E_T=16$, $F_T=6$ counting $\ME Z$. Let
+$\Omega$ be the closed class (all eleven concentrations nonnegative and four conservation laws), compact, forward
+invariant and seven-dimensional. In coordinates $x=([\spc M],[\Mp],[E],[F],[\ME],[\MppF])$ and $u=[\ME Z]$,
+\begin{equation}\label{eq:SigmaEps}
+x'=f(x,u)-\varepsilon w(x,u)e_{\ME},\qquad u'=\varepsilon w(x,u),\qquad w=\tfrac1{148}[\ME](Z_{\tot}-u)-\tfrac1{74}u,
+\end{equation}
+where $f(\cdot,u)$ is the layer field with totals $(85/4-u,16-u,6)$ and the fibre $\Omega_u$ is exactly that layer's
+class polytope $K(u)$.
+
+\begin{theorem}\label{thm:slowME}
+There is $\varepsilon_0>0$ such that for every $0<\varepsilon<\varepsilon_0$ system \eqref{eq:SigmaEps} has no
+nonconstant periodic orbit in $\Omega$. There is $\varepsilon_1\in(0,\varepsilon_0]$ such that for $0<\varepsilon<\varepsilon_1$
+it has no homoclinic orbit and no heteroclinic cycle in $\Omega$. The same holds for an inert decoy on $\MppF$ with the
+same $Z_{\tot}$ and rates, whose layer has totals $(85/4-u,16,6-u)$.
+\end{theorem}
+
+The thresholds are not explicit, and whether $\varepsilon=1/100$ lies below them is not proved; in floating-point runs
+at $\varepsilon=1/100$ (8 random initial points), $1/10$ and $1$ (12 each), every trajectory converged to one of the two stable
+full equilibria. The proof uses three certified inputs.
+
+\emph{(C1)} For every $u\in[0,31/2]$ the certificates of Theorem~\ref{thm:layer}(i): on each of the twelve segments a
+polynomial $V(x,u)$, jointly polynomial in $(x,u)$, and $\eta>0$ with $\nabla_xV\cdot f\le-\eta|Df|^2$ on $K(u)$.
+
+\emph{(C2)} The steady-state structure of the layer for $u\in[0,12]$ (proof of Proposition~\ref{prop:landing}): the
+positive steady states form three continuous arcs, $L$ over $u\in[0,u_2]$, nondegenerate for $u<u_2$ and ending at the
+fold $F_2$; $H$ over $[u_1,12]$, nondegenerate for $u>u_1$ and starting at the fold $F_1$; and $\bar M$ over
+$[u_1,u_2]$ from $F_1$ to $F_2$, nondegenerate inside and a graph over $u$, with $\det D_xf<0$ on its interior.
+
+\emph{(C3)} The full equilibria of \eqref{eq:SigmaEps} (they do not depend on $\varepsilon$) are exactly three:
+$p_L\in L$ at $u_L=0.943770067808\ldots$, $p_M\in\bar M$ at $u_M=8.644752470502\ldots$ and $p_H\in H$ at
+$u_H=10.989927753377\ldots$; at each, $D_xf$ is invertible and $dw_S/du<0$, where $w_S$ is $w$ along the branch. At the
+folds $w(F_1)=+0.3206118684\ldots>0$ and $w(F_2)=-0.0204644075\ldots<0$. Hence on $L$, $w>0$ for $u<u_L$ and $w<0$ on
+$(u_L,u_2]$; on $H$, $w>0$ on $[u_1,u_H)$ and $w<0$ on $(u_H,12]$; on $\bar M$, $w>0$ on $[u_1,u_M)$ and $w<0$ on
+$(u_M,u_2]$.
+
+(C2) and (C3) are exact algebra and rigorous ball arithmetic, reproduced by an independent derivation in another
+parametrisation; uniqueness of the common root of the steady-state polynomial and $w$ at each root of their resultant
+is proved by an explicit cofactor identity.
+
+\begin{lemma}[Absorbing range]\label{lem:absorb}
+On $\Omega\cap\{u>U^*\}$, $U^*=17-\sqrt{33}\approx11.2554$, $w<0$; so every periodic orbit and every compact invariant set
+lies in $\{u\le U^*\}$. For the decoy on $\MppF$ the same holds with $U^*_F=12-4\sqrt3\approx5.0718$.
+\end{lemma}
+
+\begin{proof}
+$[\ME]\le16-u$ and $0\le Z_{\tot}-u$, so $w\le\tfrac1{148}((16-u)^2-2u)<0$ for $U^*<u\le16$; at a maximum of $u$ along a
+periodic orbit $u'=0$, i.e.\ $w=0$. For $\MppF$, $[\MppF]\le6-u$.
+\end{proof}
+
+\begin{lemma}[Layer facts]\label{lem:branch}
+Fix $u\in[0,12]$. (a) Every complete layer orbit in $K(u)$ has $\alpha$- and $\omega$-limit sets equal to single steady
+states $e_\alpha,e_\omega$, and if it is nonconstant then $V(e_\alpha)>V(e_\omega)$. (b) At a positive steady state $e$
+with $J=D_xf(e)$ invertible, $\nabla_xV(e)=0$ and $J$ has no eigenvalue on the imaginary axis. (c) Every point of $L$
+with $u<u_2$ and of $H$ with $u>u_1$ is a hyperbolic sink of the layer.
+\end{lemma}
+
+\begin{proof}
+(a) Proposition~\ref{prop:gradlike}, with finitely many steady states by (C2) and Lemma~\ref{lem:boundary}. (b) For
+$d\in\R^6$ and $s\to0^+$ the certificate at $e+sd$ gives $(g+sHd+O(s^2))\cdot(sJd+O(s^2))\le-\eta s^2|DJd|^2+O(s^3)$,
+with $g=\nabla_xV(e)$, $H=\nabla_x^2V(e)$. At order $s$, $g\cdot Jd\le0$ for all $d$, so $g=0$; at order $s^2$,
+$d^\top HJd\le-\eta|DJd|^2<0$ for $d\ne0$. An eigenvalue $i\omega$, $\omega\ne0$, would give a nonzero periodic solution of
+$d'=Jd$ along which $\tfrac12d^\top Hd$ strictly decreases, impossible. (c) At $u=0$ and $u=12$ the class has a unique
+steady state; it is hyperbolic by (b), and an eigenvalue with positive real part would give, by the unstable manifold
+theorem, a nonconstant complete orbit with $\alpha$-limit the steady state, whose $\omega$-limit is again that steady state,
+contradicting (a). Along $L$ and $H$ the Jacobian depends continuously on $u$, and by (b) and (C2) no eigenvalue crosses
+the imaginary axis, so the count of stable eigenvalues stays six.
+\end{proof}
+
+\begin{lemma}[Local composite Lyapunov function]\label{lem:composite}
+Let $p^*=(x^*,u^*)$ be one of $p_L,p_M,p_H$. There are a neighbourhood $N$ of $p^*$ and $\varepsilon^*>0$ such that for
+$0<\varepsilon<\varepsilon^*$, \eqref{eq:SigmaEps} has no nonconstant periodic orbit in $N$.
+\end{lemma}
+
+\begin{proof}
+$u^*$ lies in the interior of a segment of (C1), so $V$ is smooth in $(x,u)$ near $p^*$. Since $D_xf(p^*)$ is
+invertible, the layer steady states near $p^*$ form a curve $x=x_S(u)$, and $|x-x_S(u)|\le C|f(x,u)|$ nearby. By
+Lemma~\ref{lem:branch}(b), $\nabla_xV(x_S(u),u)=0$. Put $\Lambda(u)=V(x_S(u),u)$, $\sigma=-\operatorname{sign}w_S'(u^*)$
+($=+1$ at all three points by (C3)), and
+\[
+\mathcal L(x,u)=-\Lambda(u)+\tfrac\sigma2(u-u^*)^2+V(x,u).
+\]
+Along \eqref{eq:SigmaEps}, $d\mathcal L/dt=\nabla_xV\cdot f+\varepsilon w\,\Phi$ with $\Phi=-\Lambda'+\sigma(u-u^*)+\partial_uV-\partial_{\ME}V$, and
+$\Phi=\sigma(u-u^*)$ on the branch. With $s=u-u^*$, $\phi=|f|$ and $a=|w_S'(u^*)|/2$, on a small $N$,
+$w\Phi\le-as^2+C_1\phi|s|+C_2\phi^2\le-(a/2)s^2+K\phi^2$, so $d\mathcal L/dt\le-(\eta d_{\min}^2-\varepsilon K)\phi^2-\varepsilon(a/2)s^2$ with
+$d_{\min}=\min_iD_{ii}$. For $\varepsilon<\eta d_{\min}^2/K$, $d\mathcal L/dt\le0$ with equality only at $p^*$; a periodic
+orbit in $N$ would have $\oint d\mathcal L/dt=0$, so it is $\{p^*\}$. The sign of $\sigma$ is forced: with the opposite
+sign the estimate fails; the lemma holds at every full equilibrium with $D_xf$ invertible and $w_S'\ne0$, of either sign.
+\end{proof}
+
+\begin{lemma}[Trapping tubes]\label{lem:tubes}
+For every small $\delta'>0$ there are $\rho>0$ and $\varepsilon_T>0$, depending only on $\delta'$, such that for
+$0<\varepsilon<\varepsilon_T$ the tube $T_L=\{(x,u)\in\Omega:0\le u\le u_2-\delta',\ W_L\le\rho\}$ around $L$ is forward
+invariant and contains no periodic orbit, and likewise $T_H=\{u_1+\delta'\le u\le12,\ W_H\le\rho\}$ around $H$. Here
+$W_L(x,u)=(x-x_L(u))^\top P(u)(x-x_L(u))$ with $J(u)^\top P+PJ(u)=-I$, $J(u)=D_xf(x_L(u),u)$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:branch}(c), $J(u)$ is Hurwitz on $[0,u_2-\delta']$, so $P(u)$ is positive definite and smooth. With
+$e=x-x_L(u)$, $e'=J(u)e+R-\varepsilon w(e_{\ME}+x_L'(u))$ with $|R|\le C_R|e|^2$, so
+$dW_L/dt\le-|e|^2+C_3|e|^3+\varepsilon C_4|e|$, $C_4=\sup|w|\,(2\|P\|(1+|x_L'|)+\|P'\|r_e)$ over the compact tube, $r_e$ its radius in $e$. Choose
+$\rho$ after $\delta'$ with $C_3|e|\le1/2$ on $\{W_L=\rho\}$, and then $\varepsilon_T$ small: $dW_L/dt<0$ on the lateral face.
+On the top face $u=u_2-\delta'$, $u'=\varepsilon w<0$ for $\rho$ small by (C3); the bottom $u=0$ is part of $\partial\Omega$.
+So $T_L$ is forward invariant. A periodic orbit in $T_L$ attains its extremes of $u$ where $w=0$; by (C3), for $\rho$
+small, $w\ne0$ on $T_L$ outside a thin strip around $u_L$, so the orbit lies in the neighbourhood of $p_L$ of
+Lemma~\ref{lem:composite}, which excludes it for small $\varepsilon$. For $T_H$ the bottom face has $w>0$ by $w(F_1)>0$
+and the top face $u=12$ has $w<0$ by Lemma~\ref{lem:absorb}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:slowME}]
+Suppose there are $\varepsilon_n\to0$ and nonconstant periodic orbits $\gamma_n\subset\Omega$. Passing to a subsequence,
+$\gamma_n\to\Gamma$ in the Hausdorff metric, $\Gamma\subset\Omega$ compact (Blaschke's selection theorem
+\cite[Thm.~7.3.8]{BuragoBuragoIvanov2001}). $\Gamma$ is connected: if $\Gamma=A\cup B$ with $A,B$ disjoint nonempty
+compact sets at distance $d>0$, then for large $n$ every point of $\gamma_n$ lies within $d/3$ of $A$ or of $B$ and
+$\gamma_n$ meets both neighbourhoods, contradicting the connectedness of $\gamma_n$. Extremes of $u$ along $\gamma_n$
+converge to those along $\Gamma$.
+
+\emph{Step 1.} $\Gamma\subset\{u\le U^*\}\subset\{u\le12\}$ by Lemma~\ref{lem:absorb}.
+
+\emph{Step 2: $\Gamma$ is invariant under the layer flow.} The fields of \eqref{eq:SigmaEps} converge uniformly to
+$(f,0)$; by continuous dependence on compact time intervals \cite[Ch.~V]{Hartman2002}, the layer solution through a
+limit point of $\gamma_n$ stays in $\Gamma$.
+
+\emph{Step 3: $\Gamma$ avoids the attracting branches.} For $n$ large, $\gamma_n$ meets neither $T_L$ nor $T_H$
+(otherwise it would lie in one of them by forward invariance, which Lemma~\ref{lem:tubes} excludes). Every point of $L$
+with $u<u_2$ and of $H$ with $u>u_1$ lies, for some $\delta'$, in the relative interior of a tube, so it is not in
+$\Gamma$. With (C2), $\Gamma\cap\mathcal S\subset\bar M$.
+
+\emph{Step 4: $\Gamma\subset\bar M$.} Let $q\in\Gamma\setminus\mathcal S$. Its complete layer orbit lies in
+$\Gamma\cap\Omega_{u(q)}$ by Step 2, and by Lemma~\ref{lem:branch}(a) its limit sets are steady states in
+$\Gamma\cap\mathcal S\cap\Omega_{u(q)}\subset\bar M\cap\Omega_{u(q)}$, which has at most one point because $\bar M$ is a
+graph over $u$. So $e_\alpha=e_\omega$, contradicting Lemma~\ref{lem:branch}(a). Hence $\Gamma\subset\bar M$, and being
+compact and connected, $\Gamma$ is an arc $\{m(u):a\le u\le b\}$ of $\bar M$.
+
+\emph{Step 5: $\Gamma=\{p_M\}$.} At a point $q_n\in\gamma_n$ where $u$ is maximal, $w(q_n)=0$; a limit point $q\in\Gamma$
+has $w(q)=0$ and $u(q)=b$. On $\bar M$ the only zero of $w$ is $p_M$ by (C3) (note $w(F_1)\ne0\ne w(F_2)$), so $b=u_M$;
+likewise $a=u_M$.
+
+\emph{Step 6.} For $n$ large $\gamma_n$ lies in the neighbourhood of $p_M$ of Lemma~\ref{lem:composite}: contradiction.
+
+\emph{Homoclinic orbits and heteroclinic cycles.} The equilibria are $p_L,p_M,p_H$. For small $\varepsilon>0$, $p_L$ and
+$p_H$ are hyperbolic sinks of \eqref{eq:SigmaEps}: six eigenvalues are near those of the Hurwitz layer Jacobian and the
+seventh is $\varepsilon w_S'(u^*)+O(\varepsilon^2)<0$ (left and right null vectors $(0,1)$ and $(x_S',1)$ of the
+linearisation at $\varepsilon=0$). No nonconstant orbit has a sink as $\alpha$-limit, so any cycle of connections is a
+homoclinic orbit to $p_M$. Run the proof above with the compact invariant sets $\bar\gamma_n=\gamma_n\cup\{p_M\}$:
+Step 2 is unchanged; in Step 3, $\gamma_n$ cannot meet $T_L$ or $T_H$, now with $\rho$ also below $W_L(p_M)$ and
+$W_H(p_M)$, since its $\omega$-limit $p_M$ would lie in the closed tube; Steps 4 and 5 are unchanged; in Step 6,
+$\mathcal L$ decreases strictly along $\gamma_n$ from $p_M$ back to $p_M$, a contradiction.
+
+\emph{The decoy on $\MppF$.} Here (C1) is Theorem~\ref{thm:layer}(ii), which reaches $u=51/10>U_F^*$; on $[0,51/10]$
+exact algebra shows that the layer has no critical value, exactly one positive steady state for every $u$ (with
+$\det D_xf>0$), and exactly one full equilibrium, at $u_F=5.059101233935\ldots$, with $D_xf$ invertible and $dw_S/du<0$.
+Lemma~\ref{lem:branch} holds for this family with the same proof (one steady state per class, so every branch point is a
+hyperbolic sink of the layer), so there is one branch of sinks and a single tube over $[0,51/10]$, forward invariant (top
+face $w<0$ by Lemma~\ref{lem:absorb}, bottom face $u=0$ part of $\partial\Omega$) and free of periodic orbits by the
+argument of Lemma~\ref{lem:tubes} with Lemma~\ref{lem:composite} at $p_F$. In the argument above, $\Gamma\cap\mathcal
+S=\emptyset$ by Step 3, but $\Gamma\ne\emptyset$ is layer-invariant and its orbits have steady states as limits by
+Lemma~\ref{lem:branch}(a): a contradiction. For homoclinic orbits and heteroclinic cycles: every full equilibrium in
+$\Omega$ has $u\le U_F^*<51/10$ (Lemma~\ref{lem:absorb}) and lies on the critical set (Lemma~\ref{lem:boundary} excludes
+the boundary of each fibre), so $p_F$ is the only one, and it does not depend on $\varepsilon$; for small
+$\varepsilon>0$ it is a hyperbolic sink by the eigenvalue argument above. A hyperbolic sink is the $\alpha$-limit of no
+nonconstant orbit, so there is no orbit connecting equilibria at all, in particular no homoclinic orbit and no
+heteroclinic cycle.
+\end{proof}
+
+No Fenichel theory, fold normal form or exchange lemma is used: the extremes of $u$ along a periodic orbit lie on
+$\{w=0\}$, and a local composite Lyapunov function, built from the layer certificate, handles the neighbourhoods of the
+full equilibria. This is an elementary combination of classical ingredients: limits of invariant sets of fast--slow
+systems as $\varepsilon\to0$ consist of fast orbits and pieces of the critical set \cite{GKMOR1999,GKMO2006}, and composite
+Lyapunov functions are those of singular perturbation theory \cite{SaberiKhalil1984,KKO1986}. We are not aware of an
+earlier exclusion of periodic orbits in a slow--fast multistable reaction network from certified layer Lyapunov functions
+and slow-flow signs at the folds.
+
+\paragraph{Why it fails for $\MpE$.} For a decoy on $\MpE$ the layer, (C1) and (C2) are identical ($\MpE$ is an eliminated
+species and $x'=f$ exactly); only $w$ changes. Its fold signs are reversed, $w_{\MpE}(F_1)=-0.0250417870\ldots<0$ and
+$w_{\MpE}(F_2)=+0.0046154024\ldots>0$, and it has exactly two full equilibria, both on $\bar M$: at $u=8$ exactly, a
+tangential zero of $w$ (the Bogdanov--Takens point of the example at $\varepsilon=1$), and at $u=8.480838996455\ldots$ with
+$w_S'>0$, where Lemma~\ref{lem:composite} holds with $\sigma=-1$. The decisive failure is Lemma~\ref{lem:tubes}: the
+reduced flow on $L$ and $H$ runs into the folds (\cite[Fig.~1(a)]{CarlsonClass}), so the tubes are not forward invariant,
+Step 3 is lost, $\Gamma\subset\bar M$ need not hold (Step 4), and the singular relaxation cycle is a compact connected
+layer-invariant set satisfying Steps 1, 2 and 5: its maximum of $u$ lies at $u_2$, on the fast fibre from $F_2$, where
+$w_{\MpE}$ changes sign, so the conclusion $w(q)=0$ of Step 5 is still true there. Nothing in the argument before
+Lemma~\ref{lem:tubes} uses the sign of $w$ except the local Lemma~\ref{lem:composite}, so the argument proves nothing false
+for $\MpE$. This matches \cite[Thms.~3.4 and~3.7]{CarlsonClass}: at $\varepsilon=1/100$ the $\MpE$ system oscillates with $u$ between
+about $6.77$ and $8.70$, overshooting both folds slightly.
+
+\section{What is open: periodic orbits without Hopf bifurcations}\label{sec:H}
+
+\begin{problem}\label{prob:H}
+(a) Does the decoy-free dual futile cycle, in any binding variant, have a nonconstant periodic orbit for some positive
+rate constants and totals? (b) Can the dual futile cycle with one inert decoy on $\ME$ or on $\MppF$ (Hopf-free by
+\cite[Thm.~4.4]{CarlsonClass}) have a nonconstant periodic orbit for some parameters?
+\end{problem}
+
+Part (a) is open in the literature: the absence of nonzero imaginary eigenvalues at positive steady states
+\cite{Vassena2026} \cite[Thm.~2.1]{CarlsonClass} does not exclude periodic orbits that are not born at a steady state, and convergence is
+known only in the scarce-enzyme limit \cite{WangSontag2008JNS} and for its planar Michaelis--Menten reduction
+\cite{BozemanMorales2017,Tung2018}. Theorems~\ref{thm:scarceexplicit}--\ref{thm:slowME} answer both parts negatively in their
+regimes. The natural general methods are obstructed:
+\begin{itemize}
+\item \emph{Compound matrices and 2-contraction.} A Bendixson-type certificate on a domain containing a steady state needs
+the second additive compound of the Jacobian to be Hurwitz there, i.e.\ $\operatorname{Re}(\lambda_1+\lambda_2)<0$ for the
+two leading eigenvalues, in any $C^1$ coordinates and for any state-dependent norm. Saddles of $\DFC$ with
+$\lambda_1+\lambda_2>0$ exist: exact steady states with $\mu=0.0199$ and $\lambda_1+\lambda_2\ge0.152$, and with $\mu=0.0454$
+and $\lambda_1+\lambda_2\ge0.669$ (rigorous root isolation). So any such theorem uniform over rate constants in
+$[10^{-2},10^2]$ and $c\in[0.1,10]$ needs a threshold below $0.02$; constant quadratic and diagonal norms failed at every
+$\mu$ tested between $10^{-3}$ and $0.2$ (numerical).
+\item \emph{Monotonicity.} In reaction coordinates the sign graph has negative three-cycles, created by the competition of
+$\spc M$ and $\Mp$ for $E$, at every interior state; and stable steady states with a non-real leading eigenvalue pair exist
+(found numerically down to $\mu\approx2.7\cdot10^{-6}$ with $c\in[0.1,10]$), which excludes cooperativity with respect to any cone in any $C^1$
+coordinates near them, because cross-positive matrices have a real leading eigenvalue \cite{SchneiderVidyasagar1970}. At the
+rate constants of Example~\ref{ex:main} the layer problem is not orthant-monotone in any of the $39$ coordinate systems
+obtained by eliminating one species per conservation law \cite[Sec.~3.2]{CarlsonClass}.
+\item \emph{Convex Lyapunov functions.} A convex Lyapunov function permits at most one asymptotically stable steady state per
+class, so none exists on bistable classes; robust, kinetics-independent certificates of non-oscillation
+\cite{AlRadhawiAngeliSontag2020} cannot exist either, since the network has Hopf bifurcations under parameter-rich kinetics
+\cite{Vassena2026}.
+\end{itemize}
+The certificates of Theorem~\ref{thm:layer} avoid these obstructions because they are non-convex, use mass action, and are
+built class by class or segment by segment; they do not cover a full-dimensional set of parameters.
+\section{Discussion}
+
+Three regimes are now free of periodic orbits: scarce enzymes, for every binding variant and with decoys on enzyme
+forms; the decoy-free layer of the example on families of classes through both folds; and slow decoys on the Hopf-free
+targets $\ME$ and $\MppF$ at the example. In the last regime the comparison with the decoy on $\MpE$, which oscillates
+at the same core, totals and rates \cite{CarlsonClass}, isolates the one input that decides: the sign of the slow drift
+at the two folds (\cite[Fig.~1]{CarlsonClass}). The general problem (Problem~\ref{prob:H}) remains open, and the
+obstructions of Section~\ref{sec:H} show that a solution needs certificates that are non-convex, use mass action and are
+not uniform in the rate constants. Open questions besides it: explicit thresholds $\varepsilon_0$ in
+Theorem~\ref{thm:slowME}, and in particular whether $\varepsilon=1/100$ lies below them; closing the interval between the
+scarce-enzyme bound of Proposition~\ref{prop:scarcecert} and the families of Theorem~\ref{thm:layer}; and layer
+certificates that cover a full-dimensional set of rate constants.
+
+\appendix
+\section{Computer verification}\label{app:cert}
+
+Three kinds of computation are used. (i) \emph{Exact certificates}: polynomial identities with rational coefficients,
+exact resultants and exact real-root isolation. (ii) \emph{Rigorous enclosures}: ball arithmetic (Arb
+\cite{Johansson2017}) or outward-rounded interval arithmetic, used for the steady-state data at the folds and at the
+full equilibria and for the scarce-enzyme certificate. (iii) \emph{Evidence}: exact or floating-point computations at
+finitely many points, which are never used in a proof and are labelled as such in the text.
+
+\paragraph{Layer certificates (Theorem~\ref{thm:layer}).} In affine coordinates $x$ of the class polytope (six
+concentrations, the other three eliminated by the conservation laws) the field $f$ is quadratic and the nine facet
+functions $g_i$ (the concentrations) are affine. A certificate is an identity with rational coefficients
+\[
+-\nabla_xV\cdot f-\eta|\hat f|^2=w^\top G_0w+\sum_ig_i\,\hat f^\top G_i\hat f+\sum_{i\le k}g_ig_k\,\hat f^\top G_{ik}\hat f,
+\]
+where $\hat f$ is $f$ divided componentwise by positive constants, $w$ collects $\hat f$ and all products $x_j\hat f_i$
+($42$ polynomials), $G_0$ ($42\times42$) and the $G_i,G_{ik}$ ($6\times6$) are positive definite rational matrices, and
+$V$ is a polynomial of degree five. Every term on the right is nonnegative on the class polytope. For a segment of totals
+$\theta(\tau)=(1-\tau)\theta_a+\tau\theta_b$, $\tau\in[0,1]$, the field and the facet functions are affine in $\tau$ (no
+product of two eliminated species occurs in a rate law), $V$ has degree three in $\tau$, and the multipliers are
+$B_j(\tau)\,w^\top G_{0j}w$ with the quadratic Bernstein polynomials $B_j$, $(1-\tau)\hat f^\top G_{i0}\hat f\,g_i$,
+$\tau\hat f^\top G_{i1}\hat f\,g_i$ and $g_ig_k\hat f^\top G_{ik}\hat f$ ($66$ matrices). The search is a floating-point
+semidefinite program; the proof is the exact rational identity, obtained by solving for a subset of unknowns over $\Q$
+(for the layer segments $3{,}462$ coefficient equations, $5{,}877$ unknowns, exact rank $2{,}627$), and exact $LDL^\top$
+factorisations of the Gram matrices. The segments tile the stated ranges exactly.
+
+\paragraph{Independent implementations and controls.} Table~\ref{tab:certs} lists each computer-assisted statement
+with its checks and the item of the verification package (quick or full mode) that rechecks it. Every pipeline used in
+this paper was run on planted controls, and every control was detected. (The exceptions documented in
+\cite[App.~H]{CarlsonClass} concern face-inequality certificates of that paper, which are not used here.)
+
+\begin{table}[h]
+\centering\small
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.24\textwidth}>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.3\textwidth}>{\raggedright\arraybackslash}p{0.2\textwidth}}
+\toprule
+statement & size & checks & package item\\
+\midrule
+Thm~\ref{thm:layer} & 24 segments, single classes & independent verifier from the reaction list; pure-rational point check; 13 mutations rejected; 12 layer segments rechecked by a second compact verifier & \texttt{layer} (q; one segment and tiling), \texttt{layer-all}, \texttt{layer-compact} (f)\\
+Prop.~\ref{prop:landing}, Section~\ref{sec:slowME} (C2), (C3), Lemma~\ref{lem:absorb} & exact resultants, balls & independent derivation in another parametrisation; four planted errors rejected & \texttt{slowflow} (q)\\
+Prop.~\ref{prop:scarcecert} & 1303 boxes (second order) & outward rounding; controls at $1.2\mu^*$, $2\mu^*$ fail; independent multiprecision check & \texttt{scarce} (q); \texttt{scarce-more}, \texttt{scarce-fold} (f)\\
+$\mu_0$ in closed form & rational & exact evaluation of the formulas of Section~\ref{sec:scarce}, two implementations & \texttt{scarce-mu0} (q)\\
+Exact steady-state counts after Thm~\ref{thm:layer} & exact counts & exact root counting & \texttt{nonosc-counts} (q)\\
+Obstructions in Section~\ref{sec:H} & exact and floating-point states & rigorous root isolation where stated; otherwise numerical & not in package (evidence, in the repository)\\
+\bottomrule
+\end{tabular}
+\caption{Computer-assisted statements, their checks and the verification-package items (q: quick mode; f: full
+mode).}\label{tab:certs}
+\end{table}
+
+\section{Data and code availability}\label{app:data}
+
+All code, certificates, verifiers, logs and the exact points cited in the text are at
+\url{https://github.com/drew2apps/inert-decoys} \cite{repo16}, with SHA-256 checksums of every certificate file and
+instructions to rerun each verifier. The layer certificates of Theorem~\ref{thm:layer} (about 109\,MB) are in the
+folder \texttt{verification/data} of the repository.
+
+\section{AI assistance}\label{app:ai}
+The searches, certificates, proofs, figures and drafts were developed with the assistance of Claude (Anthropic), an AI
+system, under the author's direction. The author is responsible for the content.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

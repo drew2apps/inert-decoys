@@ -1,0 +1,3 @@
+core steady: True
+p0 = -112699763/38707200  matches JSON: True  r0 = 70543/27648000  matches: True
+nR(p) = 1  nR(r) = 0

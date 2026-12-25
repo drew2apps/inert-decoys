@@ -1,0 +1,32 @@
+{
+ "claim": "Y > 0 at folds, case B (hMppF < hF): image of N2 under the region chart has no negative coefficient",
+ "target": "N2",
+ "lhs": "1",
+ "chain": [
+  {
+   "var": "hMpE",
+   "num": "hME*hMppF*s",
+   "den": "hMpF",
+   "deg": 3
+  },
+  {
+   "var": "s",
+   "num": "(hMp*hMpp*(hE*hMpF+hF*hMpF+hMpF*hMpF)+hMp*hE*hF*hMpF+hMpp*(hE*hF*hMpF+hE*hMpF*hMpF))*(hE+hME)*u+(hMp*hMpp*(hE*hMpF+hF*hMpF-hME*hMppF-hME*hMpF-hMppF*hMpF)+hMp*(hE*hF*hMpF+hE*hMppF*hMpF-2*hF*hME*hMppF-hF*hME*hMpF-hME*hMppF*hMpF)+hMpp*(hE*hF*hMpF-hF*hME*hMppF-hME*hMppF*hMpF))*(hE*hF+2*hE*hMpF)*sig",
+   "den": "(hMp*hMpp*(hE*hMpF+hF*hMpF-hME*hMppF-hME*hMpF-hMppF*hMpF)+hMp*(hE*hF*hMpF+hE*hMppF*hMpF-2*hF*hME*hMppF-hF*hME*hMpF-hME*hMppF*hMpF)+hMpp*(hE*hF*hMpF-hF*hME*hMppF-hME*hMppF*hMpF))*(hE+hME)*u*(1+sig)",
+   "deg": 3
+  },
+  {
+   "var": "hE",
+   "num": "hME*(u+hMppF+hMpF)+v",
+   "den": "hMpF",
+   "deg": 9
+  },
+  {
+   "var": "hF",
+   "num": "hMppF+u",
+   "den": "1",
+   "deg": 9
+  }
+ ],
+ "image": "y_fold_chart_B_image.txt (regenerate: python3 -I checks/chart_images.py gen y_fold_chart_B OUTFILE)"
+}

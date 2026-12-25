@@ -1,0 +1,46 @@
+{
+ "network": "3-site distributive cycle (12 species, 12 irreversible reactions)",
+ "species": [
+  "M0",
+  "M1",
+  "M2",
+  "M3",
+  "E",
+  "F",
+  "M0E",
+  "M1E",
+  "M2E",
+  "M1F",
+  "M2F",
+  "M3F"
+ ],
+ "note": "exact positive steady state (convex form: x and fluxes v, N v = 0); p0<0; no species X has r0>0 and W>0",
+ "x": [
+  "2/5",
+  "1/2",
+  "10",
+  "8",
+  "4/3",
+  "2",
+  "4",
+  "3/2",
+  "3/20",
+  "1/6",
+  "14",
+  "1/16"
+ ],
+ "v": [
+  "50",
+  "50",
+  "50",
+  "50",
+  "50",
+  "50",
+  "50",
+  "50",
+  "1",
+  "1",
+  "1",
+  "1"
+ ]
+}

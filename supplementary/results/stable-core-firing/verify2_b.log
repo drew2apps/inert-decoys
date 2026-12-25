@@ -1,0 +1,5 @@
+cex_mirror_NINE_F.json F omega 1/564 | all k,x > 0 True | ext steady True | core steady True | CORE STABLE (Hurwitz) True | (l^2+w^2) divides True | other roots Hurwitz True | pair simple True | deg core 6 deg ext 7
+cex_mirror_NINE_R_F.json F omega 613/3 | all k,x > 0 True | ext steady True | core steady True | CORE STABLE (Hurwitz) True | (l^2+w^2) divides True | other roots Hurwitz True | pair simple True | deg core 6 deg ext 7
+cex_lowspread_NINE_MpE.json MpE omega 10000 | all k,x > 0 True | ext steady True | core steady True | CORE STABLE (Hurwitz) True | (l^2+w^2) divides True | other roots Hurwitz True | pair simple True | deg core 6 deg ext 7
+cex_lowspread_NINE_E.json E omega 13/2 | all k,x > 0 True | ext steady True | core steady True | CORE STABLE (Hurwitz) True | (l^2+w^2) divides True | other roots Hurwitz True | pair simple True | deg core 6 deg ext 7
+cex_lowspread_NINE_Mp.json Mp omega 1/3730 | all k,x > 0 True | ext steady True | core steady True | CORE STABLE (Hurwitz) True | (l^2+w^2) divides True | other roots Hurwitz True | pair simple True | deg core 6 deg ext 7

@@ -1,0 +1,2 @@
+counts (sign p0r0, sign W, dnR, fires): {(1, -1, 0, False): 2332, (1, 1, 0, False): 1660, (-1, 1, -1, True): 496, (-1, -1, 1, False): 912}
+violations: [] 0

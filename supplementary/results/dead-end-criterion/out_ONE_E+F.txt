@@ -1,0 +1,6 @@
+ONE+[EF] samples 600 saddles 71
+S0+E     crit     33 (saddle    33, corollary 2->0    33); saddles with G0>0    33; w-scan confirmed 20/20
+S1+E     crit     71 (saddle    71, corollary 2->0    71); saddles with G0>0    71; w-scan confirmed 20/20
+S0+F     crit     71 (saddle    71, corollary 2->0    71); saddles with G0>0    71; w-scan confirmed 20/20
+S1+F     crit     38 (saddle    38, corollary 2->0    38); saddles with G0>0    38; w-scan confirmed 19/20
+S0+S1    crit     71 (saddle    71, corollary 2->0    71); saddles with G0>0    71; w-scan confirmed 19/20

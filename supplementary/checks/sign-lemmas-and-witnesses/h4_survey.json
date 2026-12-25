@@ -1,0 +1,248 @@
+[
+ {
+  "net": "NINE",
+  "X": "MpE",
+  "a_over_b_matches": true,
+  "lane_sign_ab": 1,
+  "a_at_kon0": "-86033303906454144/10730710807266011770675",
+  "sign_ab_set": [
+   1
+  ],
+  "crossings": []
+ },
+ {
+  "net": "NINE",
+  "X": "MpF",
+  "a_over_b_matches": true,
+  "lane_sign_ab": 1,
+  "a_at_kon0": "877830744673670468436/15196327970317900378499449",
+  "sign_ab_set": [
+   1
+  ],
+  "crossings": []
+ },
+ {
+  "net": "NINE",
+  "X": "M",
+  "a_over_b_matches": true,
+  "lane_sign_ab": 1,
+  "a_at_kon0": "-297210901029488791620529766400/358434857588100380393294011463",
+  "sign_ab_set": [
+   1
+  ],
+  "crossings": []
+ },
+ {
+  "net": "NINE",
+  "X": "Mp",
+  "a_over_b_matches": true,
+  "lane_sign_ab": 1,
+  "a_at_kon0": "9590879046993920/2792527965203238681",
+  "sign_ab_set": [
+   1
+  ],
+  "crossings": []
+ },
+ {
+  "net": "NINE",
+  "X": "Mpp",
+  "a_over_b_matches": true,
+  "lane_sign_ab": 1,
+  "a_at_kon0": "704097830157242769845/1295899758155774660307861504",
+  "sign_ab_set": [
+   -1,
+   1
+  ],
+  "crossings": [
+   "589691684936496/711335569639565",
+   "2623044683099911629352791448984505788911888/2764443685240301036099365790064190590205987"
+  ]
+ },
+ {
+  "net": "NINE",
+  "X": "E",
+  "a_over_b_matches": true,
+  "lane_sign_ab": 1,
+  "a_at_kon0": "-6592817246075648387000/2225849624068493875320938237",
+  "sign_ab_set": [
+   1
+  ],
+  "crossings": []
+ },
+ {
+  "net": "NINE",
+  "X": "F",
+  "a_over_b_matches": true,
+  "lane_sign_ab": 1,
+  "a_at_kon0": "-230735129485445198424059512707072/30426024373553239122946911057627949085",
+  "sign_ab_set": [
+   1
+  ],
+  "crossings": []
+ },
+ {
+  "net": "NINE",
+  "X": "MpE",
+  "a_over_b_matches": true,
+  "lane_sign_ab": -1,
+  "a_at_kon0": "164227719189044162250/105458671510067508076735371249917",
+  "sign_ab_set": [
+   -1
+  ],
+  "crossings": [
+   "158435210/457287437969"
+  ]
+ },
+ {
+  "net": "NINE",
+  "X": "MpF",
+  "a_over_b_matches": true,
+  "lane_sign_ab": -1,
+  "a_at_kon0": "14399319492655660281600/15404210407589860006614839",
+  "sign_ab_set": [
+   -1
+  ],
+  "crossings": []
+ },
+ {
+  "net": "NINE",
+  "X": "M",
+  "a_over_b_matches": true,
+  "lane_sign_ab": 1,
+  "a_at_kon0": "-10768732843581887629540605/44097774454409156677789802727802",
+  "sign_ab_set": [
+   1
+  ],
+  "crossings": []
+ },
+ {
+  "net": "NINE",
+  "X": "Mp",
+  "a_over_b_matches": true,
+  "lane_sign_ab": -1,
+  "a_at_kon0": "-644161372311092071600175/54048055015082428644504293887744",
+  "sign_ab_set": [
+   -1,
+   1
+  ],
+  "crossings": [
+   "171903522400/2973005861367"
+  ]
+ },
+ {
+  "net": "NINE",
+  "X": "Mpp",
+  "a_over_b_matches": true,
+  "lane_sign_ab": 1,
+  "a_at_kon0": "107769799476664317/2824590385508172816250",
+  "sign_ab_set": [
+   -1,
+   1
+  ],
+  "crossings": [
+   "2022791868588/2308082993339"
+  ]
+ },
+ {
+  "net": "NINE",
+  "X": "E",
+  "a_over_b_matches": true,
+  "lane_sign_ab": 1,
+  "a_at_kon0": "35011906349983309760/173793989354111298305301",
+  "sign_ab_set": [
+   1
+  ],
+  "crossings": []
+ },
+ {
+  "net": "NINE",
+  "X": "F",
+  "a_over_b_matches": true,
+  "lane_sign_ab": 1,
+  "a_at_kon0": "-1178316513959208679385715/1842416583128714650461506807",
+  "sign_ab_set": [
+   1
+  ],
+  "crossings": []
+ },
+ {
+  "net": "NINE_R",
+  "X": "MpE",
+  "a_over_b_matches": true,
+  "lane_sign_ab": 1,
+  "a_at_kon0": "4533983170183010196483022259476099891200/342946969063151708389558261452498605073829",
+  "sign_ab_set": [
+   -1,
+   1
+  ],
+  "crossings": [
+   "5784369842444825/6527135905914407"
+  ]
+ },
+ {
+  "net": "NINE_R",
+  "X": "MpF",
+  "a_over_b_matches": true,
+  "lane_sign_ab": 1,
+  "a_at_kon0": "47426821315441156990857332016/35862866865480176119264242016285",
+  "sign_ab_set": [
+   1
+  ],
+  "crossings": []
+ },
+ {
+  "net": "NINE_R",
+  "X": "M",
+  "a_over_b_matches": true,
+  "lane_sign_ab": 1,
+  "a_at_kon0": "-38474488945245922581025/6738778652447245059287411423",
+  "sign_ab_set": [
+   1
+  ],
+  "crossings": []
+ },
+ {
+  "net": "NINE_R",
+  "X": "Mp",
+  "a_over_b_matches": true,
+  "lane_sign_ab": 1,
+  "a_at_kon0": "-88409386719694133760233/8815241936163827330313479693949024",
+  "sign_ab_set": [
+   1
+  ],
+  "crossings": []
+ },
+ {
+  "net": "NINE_R",
+  "X": "Mpp",
+  "a_over_b_matches": true,
+  "lane_sign_ab": 1,
+  "a_at_kon0": "-451877420011680556316566528/398281947484298022667392815276743",
+  "sign_ab_set": [
+   1
+  ],
+  "crossings": []
+ },
+ {
+  "net": "NINE_R",
+  "X": "E",
+  "a_over_b_matches": true,
+  "lane_sign_ab": -1,
+  "a_at_kon0": "-6470189476747939239484444521390267174/4310003544222463051098935238559132217725",
+  "sign_ab_set": [
+   -1
+  ],
+  "crossings": []
+ },
+ {
+  "net": "NINE_R",
+  "X": "F",
+  "a_over_b_matches": true,
+  "lane_sign_ab": 1,
+  "a_at_kon0": "-31624928831723802755313922211840/53561264821301372840033388021623787",
+  "sign_ab_set": [
+   1
+  ],
+  "crossings": []
+ }
+]

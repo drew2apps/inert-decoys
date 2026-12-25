@@ -1,0 +1,21 @@
+{
+ "name": "BIOMD0000000026",
+ "seed": 2,
+ "span": 3,
+ "states": 300,
+ "unstable_states": 40,
+ "unstable_some_fire": 40,
+ "unstable_some_fire_argument": 40,
+ "unstable_some_thmD": 40,
+ "stable_some_fire": 0,
+ "K1_violations": [],
+ "no_fire_unstable": [],
+ "n_no_fire_unstable": 0,
+ "table": {
+  "nP=0 dR=+0 fires=False": 2432,
+  "nP=0 dR=+1 fires=False": 428,
+  "nP=1 dR=-1 fires=True": 204,
+  "nP=1 dR=+0 fires=False": 236
+ },
+ "secs": 15.5
+}

@@ -1,0 +1,5 @@
+{
+ "delta5_r_chart": {"terms": 1373219, "sha256": "af7a070356eb145d9e71f7a982520f267d13a7f50100e311e1ac239a4f9f0174"},
+ "y_fold_chart_A": {"terms": 537756, "sha256": "b775454aa6697a738c246b65d77908eba2ae0326259650f9a6d26d92e5839a9d"},
+ "y_fold_chart_B": {"terms": 478119, "sha256": "bd9b80690c91c6974439b6afc6cbf9dc890e5e8e5ab11f533d5592aa3271a342"}
+}

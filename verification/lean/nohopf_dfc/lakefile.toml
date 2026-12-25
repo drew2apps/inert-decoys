@@ -1,0 +1,5 @@
+name = "ninecert"
+defaultTargets = ["NineCert"]
+
+[[lean_lib]]
+name = "NineCert"

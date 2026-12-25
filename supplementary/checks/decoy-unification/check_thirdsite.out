@@ -1,0 +1,22 @@
+case 3site_irreversible  core reactions 8  core steady: True
+core s = 6  p0 > 0: True  all Hurwitz minors > 0 (exact => core state asymptotically stable): True
+  X=M0   r0 sign +  positive roots of Re*Im:  0  fires (exact): False
+  X=E    r0 sign +  positive roots of Re*Im:  1  fires (exact): False
+  X=M0E  r0 sign -  positive roots of Re*Im:  1  fires (exact): False
+  X=M1   r0 sign +  positive roots of Re*Im:  0  fires (exact): False
+  X=M1E  r0 sign +  positive roots of Re*Im:  2  fires (exact): False
+  X=M2   r0 sign +  positive roots of Re*Im:  0  fires (exact): False
+  X=F    r0 sign +  positive roots of Re*Im:  0  fires (exact): False
+  X=M2F  r0 sign +  positive roots of Re*Im:  0  fires (exact): False
+  X=M1F  r0 sign +  positive roots of Re*Im:  1  fires (exact): False
+case 4site_reversible  core reactions 12  core steady: True
+core s = 6  p0 > 0: True  all Hurwitz minors > 0 (exact => core state asymptotically stable): True
+  X=M0   r0 sign +  positive roots of Re*Im:  0  fires (exact): False
+  X=E    r0 sign +  positive roots of Re*Im:  1  fires (exact): False
+  X=M0E  r0 sign -  positive roots of Re*Im:  1  fires (exact): False
+  X=M1   r0 sign +  positive roots of Re*Im:  0  fires (exact): False
+  X=M1E  r0 sign +  positive roots of Re*Im:  2  fires (exact): False
+  X=M2   r0 sign +  positive roots of Re*Im:  0  fires (exact): False
+  X=F    r0 sign +  positive roots of Re*Im:  0  fires (exact): False
+  X=M2F  r0 sign +  positive roots of Re*Im:  0  fires (exact): False
+  X=M1F  r0 sign +  positive roots of Re*Im:  1  fires (exact): False

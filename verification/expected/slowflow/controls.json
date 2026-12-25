@@ -1,0 +1,10 @@
+{
+ "corrupted_cofactor_identity_rejected": true,
+ "perturbed_Q_disc_roots_in_[0,12]": [
+  6.835874,
+  8.68574
+ ],
+ "perturbed_Q_critical_set_differs": true,
+ "shifted_fold_rejected": true,
+ "sgn_refuses_straddling_ball": true
+}

@@ -1,0 +1,8 @@
+P1a Delta5 terms 1226774 0.6 s
+  slice (0,): terms 6856820 negative 0 check True bnd [('sig', 1094110, 0), ('z', 3593290, 0)] (14.3s, rss 1397 MB)
+  slice (1,): terms 6748878 negative 0 check True bnd [('sig', 1083773, 0), ('z', 3496166, 0)] (14.7s, rss 1397 MB)
+  slice (2,): terms 6427351 negative 0 check True bnd [('sig', 1049181, 0), ('z', 3275445, 0)] (14.2s, rss 1397 MB)
+  slice (3,): terms 5763627 negative 0 check True bnd [('sig', 967223, 0), ('z', 2890752, 0)] (12.5s, rss 1397 MB)
+  slice (4,): terms 4682596 negative 0 check True bnd [('sig', 819991, 0), ('z', 2291896, 0)] (10.0s, rss 1397 MB)
+  slice (5,): terms 1669469 negative 0 check True bnd [('sig', 355856, 0), ('z', 0, 0)] (5.9s, rss 1397 MB)
+P1a TOTAL 32148741 negative 0 bad []

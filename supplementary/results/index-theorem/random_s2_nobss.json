@@ -1,0 +1,12 @@
+{
+ "stats": {
+  "nets": 400,
+  "states": 16000,
+  "saddles": 19,
+  "saddle_forced": 19,
+  "saddle_fire": 19,
+  "K1": 0,
+  "stable_fire": 0
+ },
+ "cases": []
+}

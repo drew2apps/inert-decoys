@@ -1,0 +1,1 @@
+-14*x_E**2*x_F*x_Mp + 3*x_E**2*x_F/2 + x_E**2*x_Mp + x_E**2*x_Mpp + x_E**2/4 - 14*x_E*x_F**2*x_Mp + 5*x_E*x_F**2/2 - 14*x_E*x_F*x_M*x_Mp + x_E*x_F*x_M/2 - 14*x_E*x_F*x_Mp**2 - 14*x_E*x_F*x_Mp*x_Mpp - 11*x_E*x_F*x_Mp + x_E*x_F*x_Mpp/2 + x_E*x_F/8 + 2*x_F**2*x_M + 4*x_F**2*x_Mp + x_F**2

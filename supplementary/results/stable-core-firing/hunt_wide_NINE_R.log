@@ -1,0 +1,5 @@
+NINE_R M {'Q2': 697, 'stableF': 0, 'b6neg': 0, 'd6pos': 0}
+NINE_R Mp {'Q2': 625, 'stableF': 1, 'b6neg': 0, 'd6pos': 1}
+NINE_R E {'Q2': 1825, 'stableF': 4, 'b6neg': 1, 'd6pos': 0}
+NINE_R ME {'Q2': 0, 'stableF': 0, 'b6neg': 0, 'd6pos': 0}
+NINE_R MpE {'Q2': 2734, 'stableF': 19, 'b6neg': 0, 'd6pos': 5}
