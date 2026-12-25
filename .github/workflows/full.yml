@@ -1,0 +1,16 @@
+name: full quick set
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  full:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: python3 -I check_manifest.py
+      - run: pip install -r verification/requirements.txt
+      - run: cd verification && python3 -I verify_all.py --quick --mem-mb 1500
