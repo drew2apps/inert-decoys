@@ -41,7 +41,7 @@ there is none. The longest computations take tens of core-hours, and two items h
 
 ## Citing, licence, AI assistance
 
-See `CITATION.cff`. Code is under Apache-2.0 (`LICENSE`); papers, certificates and data are under CC BY 4.0
+Archived at Zenodo, <https://doi.org/10.5281/zenodo.25618085>; see `CITATION.cff`. Code is under Apache-2.0 (`LICENSE`); papers, certificates and data are under CC BY 4.0
 (<https://creativecommons.org/licenses/by/4.0/>). The searches, certificates, verifiers, Lean files and drafts were
 developed with the assistance of Claude (Anthropic) under the author's direction; each paper says so. The author is
 responsible for the content. Corrections are welcome as issues.
