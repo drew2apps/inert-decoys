@@ -64,7 +64,7 @@ for each network.
 | `nsite`, `nsite-all` | Lemma 5.1, Thm 5.2 | closed form, base states, Sturm isolation at Table 5 and lifts, double zero, binding variants |
 | `identities` | proofs of Sections 4 and App. B, D | the polynomial identities used in the written proofs (sympy) |
 | `pencilR-D3D4` | Thm 4.4 for DFC_R | Δ3, Δ4 of the pencil, sliced (33,846,152 terms) |
-| `R2R-face`, `window-R`, `R3-R`, `Y-R`, `r-hurwitz-R` | Prop. B.7, Lemma B.8, Prop. B.10, Thm B.11 | the DFC_R facts that are certified (the open conditions (OC1)–(OC4) are not) |
+| `R2R-face`, `window-R`, `R3-R`, `Y-R`, `r-hurwitz-R` | Prop. B.7, Lemma B.8, Prop. B.10, Thm B.11 | the DFC_R facts that are certified (the open conditions (OC1)–(OC3) are not) |
 | `*-impl2` | Prop. B.1 | the second chart implementation (`lib/chart2.py`) with image counts equal to the first; `Km1-impl2` is **not yet run** (its time and memory are estimates) |
 | `lyapunov` | Prop. 3.8 | the second certificate on the same exact model: Krawczyk enclosure of the Hopf point, quotient Hurwitz, transversality, all nine eigenvalues separated; l1 by Kuznetsov's formula in two rational bases; enclosures compared with the `design` brackets by overlap; an independent 60-digit computation (Hassard–Kazarinoff–Wan formula) must lie inside every enclosure |
 | `scarce-mu0` | II Prop. 3.7 | the closed form μ0 by two implementations |

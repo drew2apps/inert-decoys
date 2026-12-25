@@ -67,7 +67,7 @@ marked *(evidence)*.
 | Remark after Thm 4.4: about 2·10⁴ exact samples | — *(evidence)* | — |
 | Prop. 4.5 (D6pos) for DFC: charts P2, P1a, P1b; second implementation | `D6pos-P2`, `D6pos-P1`, `D6pos-P1b`, `D6pos-ind` | f |
 | Prop. 4.5: the three charts of {D6 > 0} are bijections (identities of App. C) | `chart-den` | q |
-| Prop. 4.5 for DFC_R ((OC1)) | — *(open condition; no certificate exists yet)* | — |
+| Prop. 4.5 for DFC_R | — *(not in this package: programs and logs in `../supplementary/checks/d6-gated`, records in the data archive)* | — |
 
 ### Section 5 (multisite cycles), Appendix E
 
@@ -108,19 +108,19 @@ marked *(evidence)*.
 | Lemma B.6: N = ℓ1² D(t_δ) = r1 Res_x(D, Δo) | `identities` | q |
 | Prop. B.7: ℓ̂1 has 1,107 terms (ℓ1 = (c0+c2) ℓ̂1 has 2,156), none negative | `R2R-face` | q |
 | Prop. B.7: N < 0 on the face F0 (1,378,542 terms; planted error 1,808 positive terms) *(evidence for the interior)* | `R2R-face` | q |
-| Prop. B.7, gated certificate on R0^R ((OC2)) | — *(open condition)* | — |
+| Prop. B.7, gated certificate on R0^R ((OC1)) | — *(open condition)* | — |
 | App. D item 3: exact points of R0^R with P_δ < 0 and (R2), 10 near-tight points | `witness` *(evidence)* | q |
 | App. D item 3: the chart piece of c0-degree 4 (case B) keeps 22,176 negative coefficients and is negative at an exact chart point; the Lehmer-mean tests fail for p ≤ 30 at the sharpest point | — *(evidence; not wired into an item)* | — |
 | Lemma B.8 (affb): D_k = b D̂_k, affinity in b, z0 independent of b and c2; (a): certificate with two gates (17, 735; σ0 412,093) and the coefficientwise facts | `window-R` | q |
 | Prop. B.9 (faceR): Q3, U on c2 = 0 (S0 469,836 and 955,786 terms) | `O3-Q3`, `O3-U2p` | q |
-| Prop. B.9: W1, W3, W4 on the face ((OC4)) | — *(open condition)* | — |
+| Prop. B.9: W1, W3, W4 on the face ((OC3)) | — *(open condition)* | — |
 | Prop. B.10 (transR): end certificate (78 multiplier terms, σ0 81,180) | `window-R` | q |
 | Prop. B.10: interior, leaf (III): Qh4 = R1_1, Qh0 = Ĥ3·N3, the coefficient facts of the convexity argument; N3 on V3 ≥ 0 (S0 78,625 terms); Qh3, Qh2, Qh1 on T1 ≥ 0 (S0 40,293, 487,562 and 6,426,951 terms); mod-p identities | `leaf3-facts`, `leaf3-N3`, `leaf3-Qh3`, `leaf3-Qh2` (q), `leaf3-Qh1` (f) | q / f |
 | Thm B.11: Δ3(r) (115,321 terms) | `coefwise` | q |
 | Thm B.11: Δ5(r) > 0 on {r6 > 0} (11,979,168 image terms) | `r-hurwitz-R` (f); pipeline smoke test `r-hurwitz-R-smoke` (q) | f |
 | Thm B.11: Y > 0 | `Y-R` (one of the three certificates of the text; the other two are not packaged) | f |
 | Thm B.11 (R1): E·Z0, E·K1, E·W_ζ (4.6, 1.9, 26.4 billion terms after expansion) | `33bR-Z0`, `33bR-Kc`, `33bR-Wz`; pipeline smoke `dfcr-smoke` (q) | f |
-| Thm B.11 (R1): E·K2 ((OC3)) | — *(open condition)* | — |
+| Thm B.11 (R1): E·K2 ((OC2)) | — *(open condition)* | — |
 | Thm B.11 (R3): brackets 2,618, 57,931, 2,618 terms | `R3-R` (= `coefwise`) | q |
 | Thm B.11 (R4) (67,500 terms in binding-flux variables) | `33bR-R4` (f), **not yet run (estimate only)** | f |
 

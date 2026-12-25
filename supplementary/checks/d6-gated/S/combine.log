@@ -1,0 +1,7 @@
+point 0 0 sum of slices == direct: True
+point 0 1 sum of slices == direct: True
+point 1 0 sum of slices == direct: True
+point 1 1 sum of slices == direct: True
+point 2 0 sum of slices == direct: True
+point 2 1 sum of slices == direct: True
+DFC_R S slices verified 42338 of targets 42338 distinct keys 42338 bad 0 combine PASS

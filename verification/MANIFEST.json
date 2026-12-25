@@ -3,7 +3,7 @@
  "files": [
   {
    "path": "README.md",
-   "sha256": "42748e146c4ee9a26976626d6941218c8e0170236faf33eefd9373a9d53d3d6f",
+   "sha256": "a8013f48ec2f7a5b202dce089abc635253fb9f65a2ff5c9f6c8e2712ab76a813",
    "bytes": 16196,
    "statement": "documentation",
    "verifier": "-",
@@ -12,8 +12,8 @@
   },
   {
    "path": "STATEMENTS.md",
-   "sha256": "7dc301eca6a65c2cca8843f61f8ccaffd420e49a04a9135e080cae5a6954d04c",
-   "bytes": 20885,
+   "sha256": "db8950a16139e9c63fc64feb804fe7d958d45daff4d37d197cfe9fe0b5bb82ed",
+   "bytes": 20941,
    "statement": "documentation",
    "verifier": "-",
    "paper": "-",

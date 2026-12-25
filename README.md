@@ -16,7 +16,7 @@ two-site phosphorylation switch.
 Papers 1 and 4 can be read first.
 
 **Status.** Preprints, not peer reviewed. One part of paper 2 is conditional: for *reversible* binding, the statement that
-decoys on M and Mpp never give an imaginary pair at a stable state assumes four polynomial inequalities, (OC1)-(OC4),
+decoys on M and Mpp never give an imaginary pair at a stable state assumes three polynomial inequalities, (OC1)-(OC3),
 that are not yet certified. [LEDGER.md](LEDGER.md) says, claim by claim, what each result rests on.
 
 ## Check the computations
@@ -37,7 +37,7 @@ there is none. The longest computations take tens of core-hours, and two items h
 |---|---|
 | `papers/` | PDFs, and LaTeX sources in `papers/src` (`./build.sh`) |
 | `verification/` | verifiers and certificates, including the 109 MB of layer certificates in `verification/data` |
-| `supplementary/` | data and scripts behind examples, surveys and figures that are not in the verification package |
+| `supplementary/` | data and scripts that are not in the verification package; for Prop. 4.5 of paper 2 see `supplementary/checks/d6-gated` |
 
 ## Citing, licence, AI assistance
 
