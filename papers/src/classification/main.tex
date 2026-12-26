@@ -16,7 +16,7 @@ irreversible enzyme binding ($\DFC$) and for reversible binding ($\DFCR$). For e
 rate constants, where a decoy can and cannot give a purely imaginary eigenvalue pair: at every saddle, at some saddles,
 at some stable core states, or nowhere. \ifRcomplete The answer is the same for both networks.\else This is done for
 $\DFC$; for $\DFCR$ the answer is the same, except that the statement about decoys on $\spc M$ and $\Mpp$ at stable
-states is proved here only under four explicit polynomial sign conditions that are not yet certified.\fi{} The
+states is proved here only under two explicit polynomial sign conditions that are not yet certified.\fi{} The
 positive answers other than ``at every saddle'' are existence statements: they say that such states exist, not which
 ones, and at stable core states the direction of the Hopf bifurcation is left open. At every saddle some decoy on $\MpE$ or $\MpF$ gives a double zero
 eigenvalue and purely imaginary pairs, and decoys on these targets give Hopf bifurcations at some stable core states;
@@ -29,10 +29,10 @@ relaxation cycle for a whole region of decoy parameters; at binding rate $1/100$
 map encloses the cycle, with period in $[9146.186,9146.782]$; and in the ERK2/MEK1/MKP3 model a slow binder opens a
 window of doses bounded by two certified supercritical Hopf points. The stable-state statement for $\spc M$ and $\Mpp$
 reduces to the order of the roots of five low-degree polynomials, which we prove for $\DFC$ by exact positivity
-certificates on explicit charts; for the reversible network one root order needs an exact resultant criterion and the
-window inequality a reduction to a face and to a transverse inequality. The transverse inequality is
-certified\ifRcomplete, and so are the others\else; the resultant criterion and the face inequality, with one further
-inequality, are the open conditions\fi. All computer-assisted steps are exact or rigorous interval computations.
+certificates on explicit charts, together with a continuity argument along the ray of steady states that avoids
+the one root order that is nearly sharp in the reversible network. There the window inequality needs a reduction to a
+face and to a transverse inequality. The transverse inequality is certified\ifRcomplete, and so are the
+others\else; the face inequality and one further inequality are the open conditions\fi. All computer-assisted steps are exact or rigorous interval computations.
 \end{abstract}
 
 \section{Introduction}
@@ -56,7 +56,7 @@ decoy target & $\DFC$ (irreversible binding) & $\DFCR$ (reversible binding)\\
 no decoy & Hopf impossible (Thm.~\ref{thm:nohopf}) & Hopf impossible (Thm.~\ref{thm:nohopf}, \cite{Vassena2026})\\
 $\MpE$, $\MpF$ & at every saddle, imaginary pairs for some decoy (Cor.~\ref{cor:dfc}); Hopf at some stable core states (Prop.~\ref{prop:stable}); attracting relaxation cycles (Thms.~\ref{thm:relax}, \ref{thm:orbit}) & at every saddle, imaginary pairs for some decoy (Cor.~\ref{cor:dfc}); Hopf at some stable core states (Prop.~\ref{prop:stable})\\
 $\Mp$, $E$, $F$ & imaginary pairs at some saddles (Thm.~\ref{thm:nsite}); Hopf at some stable core states (Prop.~\ref{prop:stable}) & imaginary pairs at some saddles (Thm.~\ref{thm:nsite}); Hopf at some stable core states (Prop.~\ref{prop:stable})\\
-$\spc M$, $\Mpp$ & imaginary pairs at some saddles (Thm.~\ref{thm:nsite}); none at any stable core state (Thm.~\ref{thm:33b}) & imaginary pairs at some saddles (Thm.~\ref{thm:nsite}); \ifRcomplete none at any stable core state (Thm.~\ref{thm:33b})\else none at any stable core state \emph{if} the open conditions (OC1)--(OC3) of Section~\ref{sec:MMpp} hold (Thm.~\ref{thm:33b}); not proved otherwise\fi\\
+$\spc M$, $\Mpp$ & imaginary pairs at some saddles (Thm.~\ref{thm:nsite}); none at any stable core state (Thm.~\ref{thm:33b}) & imaginary pairs at some saddles (Thm.~\ref{thm:nsite}); \ifRcomplete none at any stable core state (Thm.~\ref{thm:33b})\else none at any stable core state \emph{if} the open conditions (OC1) and (OC2) of Section~\ref{sec:MMpp} hold (Thm.~\ref{thm:33b}); not proved otherwise\fi\\
 $\ME$, $\MppF$ & none at any positive steady state (Thm.~\ref{thm:33a}) & none at any positive steady state (Thm.~\ref{thm:33a})\\
 \bottomrule
 \end{tabular}
@@ -115,7 +115,7 @@ imaginary pairs; for each of these targets there are stable core states at which
 stable core states at which some decoy on $X$ gives a Hopf bifurcation.
 \item[(iii)] For $X=\spc M$ or $\Mpp$ there are saddles at which some decoy on $X$ gives purely imaginary pairs, and
 \ifRcomplete at no Hurwitz-stable core state does any decoy on $X$ give one. \else for $\DFC$ at no Hurwitz-stable core
-state does any decoy on $X$ give one; for $\DFCR$ the same holds if the open conditions (OC1)--(OC3) of
+state does any decoy on $X$ give one; for $\DFCR$ the same holds if the open conditions (OC1) and (OC2) of
 Section~\ref{sec:MMpp} hold.\fi
 \item[(iv)] For $X=\ME$ or $\MppF$ no decoy on $X$ gives a purely imaginary pair at any positive steady state.
 \end{enumerate}
@@ -142,10 +142,11 @@ most three in $\omega^2$ (Proposition~\ref{prop:R}); each root order is then rep
 the convex coordinates, which are certified on explicit charts (Appendix~\ref{app:R0}). $\DFC$ is a face of $\DFCR$, but
 the certificates do not simply extend: for $\DFCR$ the polynomials are much larger (for one inequality of the low-frequency branch, $37$ million terms
 against $2.7$ million), and some
-sufficient conditions that hold on $\DFC$ fail on $\DFCR$ at exact points (Appendix~\ref{app:fail}). For one root order
-we therefore use an exact resultant criterion, and the window inequality is reduced, by affinity in one binding flux, to
-the face where that flux vanishes and to a transverse inequality, which holds on a half-line (Proposition~\ref{prop:transR}). \ifRcomplete\else For $\DFCR$ three polynomial
-inequalities of this programme, (OC1)--(OC3) in Section~\ref{sec:MMpp}, are not yet certified; every statement that
+sufficient conditions that hold on $\DFC$ fail on $\DFCR$ at exact points (Appendix~\ref{app:fail}). One root order
+is nearly sharp in $\DFCR$; we do not certify it but avoid it, by following the roots along the ray
+(Lemma~\ref{lem:second}). The window inequality is reduced, by affinity in one binding flux, to
+the face where that flux vanishes and to a transverse inequality, which holds on a half-line (Proposition~\ref{prop:transR}). \ifRcomplete\else For $\DFCR$ two polynomial
+inequalities of this programme, (OC1) and (OC2) in Section~\ref{sec:MMpp}, are not yet certified; every statement that
 depends on them is marked as conditional.\fi
 
 \paragraph{Relation to other work.} \emph{Hopf bifurcations in phosphorylation cycles.} No positive steady state of any
@@ -835,7 +836,7 @@ $S(\omega^2)=0$ and $\Xi(\omega^2)>0$. Moreover
 \begin{equation}\label{eq:I1}
 A\,S+B\,\Xi=D\,(A^2+xB^2),
 \end{equation}
-so at a positive root $x_0$ of $S$, $\Xi(x_0)$ has the sign of $B(x_0)D(x_0)$, and $\Xi(x_0)=A(x_0)C(x_0)$ if
+so at a positive root $x_0$ of $S$ (where $\Xi\ne0$, so that $B(x_0)$ and $D(x_0)$ are both zero or both nonzero) $\Xi(x_0)$ has the sign of $B(x_0)D(x_0)$, and $\Xi(x_0)=A(x_0)C(x_0)$ if
 $B(x_0)=D(x_0)=0$.
 \end{lemma}
 
@@ -850,37 +851,45 @@ Lemma~\ref{lem:link} it suffices that $S\ne0$ on $\Omega=\{x>0:B(x)D(x)>0\}$ and
 of $B$ and $D$. The following criterion orders the roots so that $S$ has a sign on $\Omega$.
 
 \begin{proposition}[Root-ordering criterion]\label{prop:R}
-Assume that $r$ and $q^*$ are Hurwitz and
+At a fold state of $\Rz$, in $\DFC$ or in $\DFCR$, assume that $r$ and $q^*$ are Hurwitz and
 \begin{enumerate}
 \item[(R1)] $\delta_1<\beta_1$ and $S>0$ on $(0,\delta_1]$;
-\item[(R2)] $A(\delta_2)<0$, i.e.\ $\alpha_1<\delta_2<\alpha_2$;
-\item[(R3)] $\gamma_3<\beta_2$;
-\item[(R4)] $\beta_1<\gamma_3$;
-\item[(R5)] if $\beta_1<\gamma_2$: $S>0$ on $(\beta_1,\gamma_2)$.
+\item[(R2)] $\gamma_3<\beta_2$;
+\item[(R3)] $\beta_1<\gamma_3$;
+\item[(R4)] if $\beta_1<\gamma_2$: $S>0$ on $(\beta_1,\gamma_2)$.
 \end{enumerate}
 Then every positive root of $S$ has $\Xi<0$.
 \end{proposition}
 
 \begin{proof}
-By (R2) and interlacing, $\delta_2<\alpha_2<\beta_2$.
+We use two facts about the roots of $A$, proved in Appendix~\ref{app:second} (Lemma~\ref{lem:second}):
+\[
+\text{(a)}\quad \alpha_1<\delta_2;\qquad\qquad \text{(b)}\quad S>0\ \text{on}\ [\alpha_2,\delta_2)\ \text{if}\ \alpha_2<\delta_2 .
+\]
+By interlacing and (R2), $\delta_2<\gamma_3<\beta_2$.
 
 \emph{Case $\beta_1<\delta_2$.} Then $\Omega=(0,\delta_1)\cup(\beta_1,\delta_2)\cup(\beta_2,\infty)$. On $(0,\delta_1]$,
-$S>0$ by (R1). On $(\beta_2,\infty)$: $A,B,D>0$ and, by (R3), $C<0$, so $S=AD-BC>0$. On $(\beta_1,\delta_2)$: $B,D<0$
-and $A<0$ (as $\alpha_1<\beta_1$ and $\delta_2<\alpha_2$); on $[\gamma_2,\delta_2)$ also $C\ge0$, so $S=AD+|B|C>0$, and
-on $(\beta_1,\gamma_2)$, if non-empty, $S>0$ by (R5).
+$S>0$ by (R1). On $(\beta_2,\infty)$: $A,B,D>0$ (as $\alpha_2<\beta_2$ and $\delta_2<\beta_2$) and, by (R2), $C<0$, so
+$S=AD-BC>0$. Let $x\in(\beta_1,\delta_2)$; then $B(x),D(x)<0$. If $A(x)\ge0$, then $x\ge\alpha_2$, because
+$\alpha_1<\beta_1<x$, and $S(x)>0$ by (b). If $A(x)<0$ and $C(x)\ge0$, then $S=AD+|B|C>0$. If $C(x)<0$, then $x<\gamma_2$,
+because $x<\delta_2<\gamma_3$, and $S(x)>0$ by (R4).
 
 \emph{Case $\delta_2\le\beta_1$.} Then $\Omega=(0,\delta_1)\cup(\delta_2,\beta_1)\cup(\beta_2,\infty)$. On
-$(\delta_2,\beta_1)$: $D,B>0$, $A<0$ (as $\alpha_1<\delta_2$ and $\beta_1<\alpha_2$) and $C>0$ (as $\gamma_2<\delta_2$
-and $\beta_1<\gamma_3$ by (R4)), so $S<0$. The other two intervals are as in the first case.
+$(\delta_2,\beta_1)$: $D,B>0$, $A<0$ (as $\alpha_1<\delta_2$ by (a) and $\beta_1<\alpha_2$) and $C>0$ (as
+$\gamma_2<\delta_2$ and $\beta_1<\gamma_3$ by (R3)), so $S<0$. The other two intervals are as in the first case.
 
-So $S\ne0$ on $\Omega$. A common root of $B$ and $D$ can only be $\beta_1=\delta_2$, where $A<0<C$ by (R2) and
-interlacing. Lemma~\ref{lem:link} concludes.
+So $S\ne0$ on $\Omega$. A common root of $B$ and $D$ can only be $\beta_1=\delta_2$ (by (R1), $\delta_1<\beta_1$, and
+$\delta_2<\beta_2$), where $\alpha_1<\beta_1<\alpha_2$ and $\gamma_2<\delta_2<\gamma_3$ give $A<0<C$.
+Lemma~\ref{lem:link} concludes.
 \end{proof}
 
-Condition (R2) is used in both cases: in the first as $\delta_2<\alpha_2$, in the second as $\alpha_1<\delta_2$. The
+A natural further condition would be $A(\delta_2)<0$, i.e.\ $\delta_2<\alpha_2$, which gives the sign of $A$ on all of
+$(\beta_1,\delta_2)$ at once. It holds at every point of $\Rz$ that we have examined, but in $\DFCR$ it is nearly sharp
+(Appendix~\ref{app:fail}, item~\ref{f:H2}) and we have no proof of it. Fact (b) makes it unnecessary: where it might
+fail, $S$ is positive for another reason. The
 identity \eqref{eq:I1} is an instance of the classical segment idea for the ray $tr+\lambda^2q^*$; we do not claim it.
 
-\paragraph{What remains, and why it is hard.} Proposition~\ref{prop:R} turns the question into five statements about
+\paragraph{What remains, and why it is hard.} Proposition~\ref{prop:R} turns the question into four statements about
 the order of roots of five low-degree polynomials whose coefficients are polynomials in the convex coordinates. Each is
 replaced in Appendix~\ref{app:R0} by sufficient polynomial inequalities that are linear in $(a_1,\dots,a_5)$; with
 $a_k=r_k+(r_6/\cE)D_k$, $\cE$ times each is a polynomial in the convex coordinates, and it must be shown nonnegative on
@@ -888,41 +897,38 @@ $\Rz$. The difficulty is size and tightness: the polynomials have up to $2.7$ mi
 $\DFCR$, with many negative coefficients; their chart images have up to a billion terms in $\DFC$ and, after expansion,
 up to $26$ billion in $\DFCR$; and several natural sufficient conditions are false on $\Rz$ although the conclusion
 holds at the same points (Appendix~\ref{app:fail}). The low-frequency condition (R1) is the
-statement that $S$ has no root below the first root of $D$; the window condition (R5) is needed only when $\beta_1$
+statement that $S$ has no root below the first root of $D$; the window condition (R4) is needed only when $\beta_1$
 falls below $\gamma_2$, which happens on a thin part of $\Rz$.
 
 \ifRcomplete\else
-\paragraph{Open conditions for $\DFCR$.} For $\DFCR$ the proof below uses three polynomial sign conditions that we have
+\paragraph{Open conditions for $\DFCR$.} For $\DFCR$ the proof below uses two polynomial sign conditions that we have
 not yet certified. We state them explicitly; every statement of this paper about decoys on $\spc M$ or $\Mpp$ at stable
 states of $\DFCR$ is proved under them, and only under them. With the notation of Appendix~\ref{app:R0} and
 $\Rz^R$ the region $\Rz$ of $\DFCR$:
 \begin{enumerate}
-\item[(OC1)] $N<0$ on $\Rz^R\cap\{V_2\le0\}$, with $N$ and $V_2$ as in Lemma~\ref{lem:R2res} (used for the root order
-(R2), Proposition~\ref{prop:R2R});
-\item[(OC2)] $\cE\cdot K_2\ge0$ on $\Rz^R$, with $K_2$ as in Proposition~\ref{prop:FB} (used for (R1));
-\item[(OC3)] $W_1,W_3,W_4\ge0$ on $\{G\ge0\}$ on the face $c_2=0$ of $\DFCR$ (with $c_3,c_4,c_5\ge0$), with the
-quantities of \eqref{eq:six} (used for (R5), Proposition~\ref{prop:faceR}).
+\item[(OC1)] $\cE\cdot K_2\ge0$ on $\Rz^R$, with $K_2$ as in Proposition~\ref{prop:FB} (used for (R1));
+\item[(OC2)] $W_1,W_3,W_4\ge0$ on $\{G\ge0\}$ on the face $c_2=0$ of $\DFCR$ (with $c_3,c_4,c_5\ge0$), with the
+quantities of \eqref{eq:six} (used for (R4), Proposition~\ref{prop:faceR}).
 \end{enumerate}
-The case $D_6>0$ and the transverse inequality used for (R5) are certified (Propositions~\ref{prop:D6pos}
+The case $D_6>0$ and the transverse inequality used for (R4) are certified (Propositions~\ref{prop:D6pos}
 and~\ref{prop:transR}).
-For $\DFC$ the corresponding statements are certified (Proposition~\ref{prop:D6pos}, Theorem~\ref{thm:R0D}). None of
-(OC1)--(OC3) is known to fail; for (OC1), whose margin is the smallest, the evidence is summarised after
-Proposition~\ref{prop:R2R} and in Appendix~\ref{app:fail}, item~\ref{f:H2}. If one of them fails, the corresponding
+For $\DFC$ the corresponding statements are certified (Proposition~\ref{prop:D6pos}, Theorem~\ref{thm:R0D}). Neither
+is known to fail. If one of them fails, the corresponding
 step of the proof fails and the statement for $\DFCR$ becomes open; it is not thereby shown to be false.
 \fi
 
 \begin{theorem}\label{thm:33b}
 At every Hurwitz-stable positive steady state of $\DFC$\ifRcomplete{} and of $\DFCR$\fi, and for all rate constants, no
 inert decoy on $\spc M$ or on $\Mpp$ gives a purely imaginary eigenvalue pair. \ifRcomplete\else The same holds for
-$\DFCR$ if (OC1)--(OC3) hold.\fi
+$\DFCR$ if (OC1) and (OC2) hold.\fi
 \end{theorem}
 
 \begin{proof}
 By the openness remark it suffices to treat $\{D_6>0\}$, done in Proposition~\ref{prop:D6pos}, and $\Rz$. On $\Rz$,
 Lemmas~\ref{lem:fold} and~\ref{lem:link} reduce the claim to the conclusion of Proposition~\ref{prop:R} at the fold
 state, and Theorems~\ref{thm:R0D} and~\ref{thm:R0R} of Appendix~\ref{app:R0} prove that $r$ and $q^*$ are Hurwitz and
-that (R1)--(R5) hold at every fold state of $\Rz$, in $\DFC$ and in $\DFCR$ respectively\ifRcomplete\else{} (for
-$\DFCR$ under (OC1)--(OC3))\fi. The case $\Mpp$ is the mirror
+that (R1)--(R4) hold at every fold state of $\Rz$, in $\DFC$ and in $\DFCR$ respectively\ifRcomplete\else{} (for
+$\DFCR$ under (OC1) and (OC2))\fi. The case $\Mpp$ is the mirror
 image.
 \end{proof}
 
@@ -941,7 +947,7 @@ and~\ref{thm:orbit}).
 \item[(iii)] $X=\spc M,\Mpp$: at every saddle with $r_0>0$ some decoy gives purely imaginary pairs, and both signs of
 $r_0$ occur at saddles (Theorem~\ref{thm:nsite}(a)); at saddles with $r_0<0$ every decoy leaves a positive real
 eigenvalue (F5); at stable states no decoy gives a purely imaginary pair (Theorem~\ref{thm:33b}\ifRcomplete\else; for
-$\DFCR$ under (OC1)--(OC3)\fi).
+$\DFCR$ under (OC1) and (OC2)\fi).
 \item[(iv)] $X=\Mp,E,F$: at every saddle with $r_0>0$ some decoy gives purely imaginary pairs, and both signs of $r_0$
 occur at saddles (Theorem~\ref{thm:nsite}(a)); at some stable core states some decoy gives a Hopf bifurcation
 (Proposition~\ref{prop:stable}).
@@ -970,7 +976,7 @@ $(h_{\spc M}+h_{\ME})(c_0+c_2)\,r_1-r_0$ (with $c_2=0$ in $\DFC$) has $83$ terms
 none negative, and is nonzero; $F$ is the mirror image. The window is pointwise: no bound on $w_0,w_1$ that is uniform
 in the state is known, which is why Theorems~\ref{thm:33a} and~\ref{thm:33b} are proved through the pencil
 (Lemma~\ref{lem:pencil}) and not by a limit in $\omega$. For $\ME,\MppF$, and for $\spc M,\Mpp$ at stable states, those
-theorems give the stronger statements\ifRcomplete\else{} (for $\spc M,\Mpp$ in $\DFCR$ under (OC1)--(OC3))\fi.
+theorems give the stronger statements\ifRcomplete\else{} (for $\spc M,\Mpp$ in $\DFCR$ under (OC1) and (OC2))\fi.
 \end{remark}
 \section{Multisite cycles}\label{sec:nsite}
 
@@ -1145,7 +1151,7 @@ otherwise stable spectrum at saddles; the statement ``a decoy on $C_0$ never fir
 For the dual futile cycle with one inert decoy we know, for every target species and all rate constants, where purely
 imaginary pairs can and cannot occur, at saddles and at stable core states, for irreversible binding\ifRcomplete{} and,
 with the same answer, for reversible binding\else, and for reversible binding the answer is the same except that the
-statement for $\spc M$ and $\Mpp$ at stable states rests on the open conditions (OC1)--(OC3)\fi{}
+statement for $\spc M$ and $\Mpp$ at stable states rests on the open conditions (OC1) and (OC2)\fi{}
 (Table~\ref{tab:summary}). Where pairs occur at some but not all states, the result is an existence statement, and
 at stable states the direction of the Hopf bifurcation is not determined. The intermediates of the second
 phosphorylation and the first dephosphorylation step ($\MpE$, $\MpF$) tip every saddle through a Bogdanov--Takens
@@ -1158,11 +1164,11 @@ parameters: the sign of the slow drift at the two folds. For the Hopf-free targe
 proof that slow decoys produce no periodic orbit in \cite{CarlsonNonosc}.
 
 Although $\DFC$ is a face of $\DFCR$, the certificates for the reversible network are not limits of those for the
-irreversible one. The polynomials are larger, and the root order (R2) is nearly sharp on $\Rz^R$, so that it has to be
-decided by a resultant rather than by a rational test point\ifRcomplete\else{} (this is (OC1))\fi; the window inequality is reduced to the face where the
+irreversible one. The polynomials are larger, and the root order $\delta_2<\alpha_2$, which would be the natural
+first step, is nearly sharp on $\Rz^R$; the proof goes around it by following the roots along the ray of steady states
+(Lemma~\ref{lem:second}). For the reversible network the window inequality is reduced to the face where the
 unbinding flux of $\ME$ vanishes and a transverse inequality. Open questions, in decreasing order of how close they
-seem: \ifRcomplete\else(0) the certification of (OC1)--(OC3), of which (OC1) has by far the smallest margin and may need
-a route that avoids the root order (R2) where it is nearly sharp; \fi(1) explicit thresholds $\varepsilon_0$ in Theorem~\ref{thm:genrelax}; (2) a derivation of the landing condition
+seem: \ifRcomplete\else(0) the certification of (OC1) and (OC2); \fi(1) explicit thresholds $\varepsilon_0$ in Theorem~\ref{thm:genrelax}; (2) a derivation of the landing condition
 (G6) from regularity; (3) for $n\ge3$ sites, whether a decoy on $C_0$ or $D_n$ ever fires; (4) a conceptual explanation
 of the near-positivity of the Hurwitz polynomials that the certificates exploit.
 
@@ -1357,29 +1363,21 @@ $S=BD(f_2-f_1)>0$ there.
 
 \begin{lemma}\label{lem:R234}
 At a fold state of $\Rz$ with $r$ and $q^*$ Hurwitz:
-(i) with $\ell_1=D_3r_1-D_1r_3$ and $\ell_0=D_5r_1-D_1r_5$, if $\ell_1>0$ then (R2) holds if and only if
-$t_\delta:=\ell_0/\ell_1<\delta_2$, and it holds if
-\[
-P_\delta:=\ell_1\,r_3(r_3^2-3r_1r_5)-r_1\ell_0(r_3^2-2r_1r_5)>0;
-\]
-(ii) (R3) holds if $\mu_1:=a_4-r_4-a_2(a_2-r_2)<0$ and $a_2|\mu_1|>2\mu_0$, where $\mu_0=r_6+(a_2-r_2)a_4$;
-(iii) (R4) holds if $6a_4r_2\le a_2(2r_2^2-3r_4)$.
+(i) (R2) holds if $\mu_1:=a_4-r_4-a_2(a_2-r_2)<0$ and $a_2|\mu_1|>2\mu_0$, where $\mu_0=r_6+(a_2-r_2)a_4$;
+(ii) (R3) holds if $6a_4r_2\le a_2(2r_2^2-3r_4)$.
 \end{lemma}
 
 \begin{proof}
-(i) $r_1A-a_1D=\lambda_0-\lambda_1x$ with $\lambda_1=a_3r_1-a_1r_3=h^*\ell_1$ and $\lambda_0=a_5r_1-a_1r_5=h^*\ell_0$, so
-$r_1A(\delta_2)=h^*(\ell_0-\ell_1\delta_2)$. With $\delta_1+\delta_2=r_3/r_1$ and $\delta_1\delta_2=r_5/r_1$, the mean
-$L_3=(\delta_1^3+\delta_2^3)/(\delta_1^2+\delta_2^2)$ is $r_3(r_3^2-3r_1r_5)/(r_1(r_3^2-2r_1r_5))$, so
-$P_\delta=r_1(r_3^2-2r_1r_5)\,\ell_1(L_3-t_\delta)$, and $L_3<\delta_2$. (ii) At $x=\beta_2$, $x^2=a_2x-a_4$ reduces $C$ to
+(i) At $x=\beta_2$, $x^2=a_2x-a_4$ reduces $C$ to
 $\mu_0+\mu_1x$; with $\mu_1<0$ and $\beta_2\ge a_2/2$, $C(\beta_2)<0$. Since $\gamma_1+\gamma_2+\gamma_3=r_2$,
 $\gamma_2<r_2/2\le a_2/2\le\beta_2$ ($a_2=r_2+h^*D_2\ge r_2$, since $D_2$ has nonnegative coefficients), so
-$\beta_2>\gamma_3$. (iii)
+$\beta_2>\gamma_3$. (ii)
 $\beta_1=2a_4/(a_2+\sqrt{a_2^2-4a_4})<2a_4/a_2\le(2r_2^2-3r_4)/(3r_2)\le x^*<\gamma_3$, where
 $x^*=(r_2+\sqrt{r_2^2-3r_4})/3$ is the local maximum of $C$, which lies in $(\gamma_2,\gamma_3)$, and $\sqrt y\ge y/r_2$ for
 $0\le y\le r_2^2$.
 \end{proof}
 
-\subsection{The window}
+\subsection{The window}\label{app:window}
 
 Put $B_r=r_4-r_2x+x^2$, so $C=r_6-xB_r$, and
 \[
@@ -1394,12 +1392,12 @@ $\mathcal W$ is a quartic in $x$ whose coefficients involve only $r_1,\dots,r_5$
 \begin{proposition}[Window]\label{prop:window}
 At a fold state of $\Rz$ with $r,q^*$ Hurwitz, $\delta_1<\beta_1$ and (R2), suppose $\beta_1<\gamma_2$. If $D(q_0)<0$,
 then $B_r$ has two real roots $\nu_1<q_0<\nu_2$, the interval $(\beta_1,\gamma_2)$ lies in $(z_0,\nu_1)$, and if
-$\mathcal W\ge0$ on $[z_0,\nu_1]$ then (R5) holds.
+$\mathcal W\ge0$ on $[z_0,\nu_1]$ then (R4) holds.
 \end{proposition}
 
 \begin{proof}
-On $(\beta_1,\gamma_2)\subset(\gamma_1,\gamma_2)$ we have $C<0$, so $xB_r=r_6-C>r_6>0$ and $S_r=D^2+B_r|C|>0$. By (R2) and
-interlacing, $\gamma_2<\delta_2<\alpha_2<\beta_2$, so $(\beta_1,\gamma_2)\subset(\beta_1,\beta_2)$ and $B<0$ there, i.e.\
+On $(\beta_1,\gamma_2)\subset(\gamma_1,\gamma_2)$ we have $C<0$, so $xB_r=r_6-C>r_6>0$ and $S_r=D^2+B_r|C|>0$. By (R2),
+$\gamma_2<\gamma_3<\beta_2$, so $(\beta_1,\gamma_2)\subset(\beta_1,\beta_2)$ and $B<0$ there, i.e.\
 $h^*\varpi>B_r>0$: $\varpi>0$ and $x>z_0$. The identities $D-r_1B_r=(r_1r_2-r_3)x-(r_1r_4-r_5)$ and
 $r_1C+xD=(r_1r_2-r_3)x^2-(r_1r_4-r_5)x+r_1r_6$ give $B_r(q_0)=D(q_0)/r_1<0$, hence the two roots of $B_r$, and,
 evaluated at $\gamma_2$ where $D<0$, $\gamma_2<q_0$. As $B_r>0$ on the window and the window lies left of $q_0$, it lies
@@ -1475,10 +1473,92 @@ $^*$A linear form with positive coefficients in $h_{\Mp},h_{\Mpp},h_{\ME},h_{\Mp
 \label{tab:face}
 \end{table}
 
+\subsection{The second root of $A$}\label{app:second}
+
+The next lemma is what allows Proposition~\ref{prop:R} to do without the root order $\delta_2<\alpha_2$. Keep the notation of
+Section~\ref{app:window} and put
+\begin{gather*}
+\ell_1=D_3r_1-D_1r_3,\qquad \ell_0=D_5r_1-D_1r_5,\qquad x_o=\frac{D_3}{2D_1},\\
+\varphi(x)=x\varpi(x)+\ell_1x-\ell_0=D_2x^2+(\ell_1-D_4)x-\ell_0 .
+\end{gather*}
+Direct expansion gives
+\begin{equation}\label{eq:lin}
+r_1\Delta_o=D_1D+\ell_0-\ell_1x,\quad r_1B_r=D-(r_1r_2-r_3)(x-q_0),\quad x\varpi-r_1\Delta_o=\varphi-D_1D .
+\end{equation}
+In both networks the three polynomials
+\begin{equation}\label{eq:three}
+\begin{gathered}
+D_3^2-4D_1D_5,\qquad D_3(r_1r_2-r_3)-2D_1(r_1r_4-r_5),\\
+4D_1^2\,\varphi(x_o)=D_2D_3^2+2(\ell_1-D_4)D_3D_1-4\ell_0D_1^2
+\end{gathered}
+\end{equation}
+are nonzero and have no negative coefficient in the convex coordinates ($446$, $1{,}907$ and $1{,}658$ terms in $\DFC$;
+$11{,}370$, $57{,}525$ and $82{,}667$ in $\DFCR$), and the same is true of $D_1$, $D_2$, $D_3$, $\ell_1$ and $r_1r_2-r_3$. So at every positive
+steady state
+\begin{equation}\label{eq:threefacts}
+\Delta_o\ \text{has two distinct real roots}\ \tau_1<\tau_2,\quad \tau_1<x_o<\tau_2;\qquad q_0<x_o;\qquad \varphi(x_o)>0 .
+\end{equation}
+
+\begin{lemma}\label{lem:second}
+At every fold state of $\Rz$ with $r$ and $q^*$ Hurwitz, in $\DFC$ and in $\DFCR$:
+\textup{(a)} $\alpha_1<\delta_2$; \textup{(b)} if $\alpha_2<\delta_2$, then $S>0$ on $[\alpha_2,\delta_2)$.
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1: the roots of $A$ along the ray.} Fix the coordinates other than $h=h_{\spc M}$. For $h\ge0$ put
+$A_h=D+h\Delta_o$, so that $A_0=D$, $A_{h^*}=A$, and $p_h(i\omega)=E_h(x)+i\omega A_h(x)$ with
+$E_h=C+h(D_6-D_4x+D_2x^2)$, $x=\omega^2$. Every $h>0$ gives a positive steady state, stable or not, so by
+Theorem~\ref{thm:nohopf} $E_h$ and $A_h$ have no common root $x>0$ for any $h>0$. The coefficients $r_1+hD_1$ and $r_3+hD_3$ of $A_h$ are
+positive.
+
+We claim that $A_h$ has two distinct real roots $\alpha_1(h)<\alpha_2(h)$ for every $h\ge0$, and that $\alpha_2(h)>0$.
+This holds at $h=0$, with $\alpha_i(0)=\delta_i$. Since the sum of the roots is positive, $\alpha_2(h)>0$ as long as the
+roots are real. As long as they are real and distinct they are continuous in $h$; let $h_1>0$ be the first value at which they
+coincide, if there is one. The common root is then positive. If $r_5+h_2D_5=0$ for some $h_2<h_1$, then, this
+coefficient being affine in $h$ and equal to $r_5>0$ at $h=0$, it is negative for all $h>h_2$, and the roots have
+opposite signs there and cannot coincide at $h_1$. So $\alpha_1(h)>0$ on $[0,h_1]$. By interlacing
+$E_0(\delta_1)=C(\delta_1)<0<C(\delta_2)=E_0(\delta_2)$, and $E_h(\alpha_i(h))$ is continuous and does not vanish on
+$(0,h_1]$, so $E_{h_1}(\alpha_1(h_1))<0<E_{h_1}(\alpha_2(h_1))$, a contradiction with $\alpha_1(h_1)=\alpha_2(h_1)$. This proves the claim.
+
+As $h\to\infty$, $A_h/h\to\Delta_o$, so $\alpha_2(h)\to\tau_2$. A number $x$ with $(D(x),\Delta_o(x))\ne(0,0)$ is a root of
+$A_h$ for at most one $h$. If $D(x)=\Delta_o(x)=0$, then $x$ is a root of every $A_h$, and for $i=1,2$ the set of $h\ge0$ with
+$\alpha_i(h)=x$ is closed and, the roots being simple and continuous in $h$, open; so $\alpha_i(h)=x$ for all $h$ or for
+no $h$. Two consequences:
+\begin{itemize}
+\item $\alpha_1(h)\ne\delta_2$ for all $h$. Indeed $\alpha_1(h)=\delta_2$ is false at $h=0$; if it held at some $h>0$, then
+$\Delta_o(\delta_2)=0$, and it would hold for all $h$. By continuity $\alpha_1(h)<\delta_2$ for all $h\ge0$. This is~(a).
+\item $\alpha_2$ is either constant or injective, hence strictly monotone, on $[0,\infty)$. So if $\alpha_2=\alpha_2(h^*)<\delta_2=\alpha_2(0)$,
+then $\alpha_2$ is strictly decreasing and $\tau_2<\alpha_2(h^*)$.
+\end{itemize}
+
+\emph{Step 2: the sign of $S$.} Let $\alpha_2<\delta_2$ and $x\in[\alpha_2,\delta_2)$. By Step~1 and \eqref{eq:threefacts},
+$x\ge\alpha_2>\tau_2>x_o>q_0$; so $\Delta_o>0$ at $\alpha_2$ and at $x$. At $\alpha_2$ we have $A=0$, so
+$D(\alpha_2)=-h^*\Delta_o(\alpha_2)<0$ and $\alpha_2>\delta_1$; hence $\delta_1<x<\delta_2$ and $D(x)<0$. Also $A(x)\ge0$. We write $|D|=-D(x)$. The second identity in
+\eqref{eq:lin} gives $r_1B_r(x)<D(x)<0$, so
+\[
+|D|<r_1|B_r|,\qquad C=r_6-xB_r=r_6+x|B_r|>0 .
+\]
+The first identity in \eqref{eq:lin}, with $a_1=r_1+h^*D_1$, gives $0\le r_1A(x)=a_1D(x)+h^*(\ell_0-\ell_1x)$, so
+$\ell_0>\ell_1x>0$. Then $\varphi$ is a convex quadratic with $\varphi(0)=-\ell_0<0<\varphi(x_o)$, hence $\varphi>0$ on
+$[x_o,\infty)$, and the third identity in \eqref{eq:lin} gives
+\[
+x\varpi(x)-r_1\Delta_o(x)=\varphi(x)+D_1|D|>0 .
+\]
+In particular $\varpi(x)>0$, and $-B=|B_r|+h^*\varpi>0$. Therefore
+\begin{align*}
+S=AD-BC&=D^2-h^*\Delta_o|D|+\big(|B_r|+h^*\varpi\big)\big(r_6+x|B_r|\big)\\
+&>D^2-h^*r_1\Delta_o|B_r|+h^*x\varpi|B_r|=D^2+h^*|B_r|\,\big(\varphi(x)+D_1|D|\big)>0 .\qedhere
+\end{align*}
+\end{proof}
+
+\noindent The lemma does not say that $\alpha_2<\delta_2$ occurs. In $\DFC$ it never does on $\Rz$, and in $\DFCR$ we know of no
+point of $\Rz$ where it does; but there the order $\delta_2<\alpha_2$ is nearly sharp and we cannot prove it
+(Appendix~\ref{app:fail}, items~\ref{f:H2b} and~\ref{f:H2}).
+
 \subsection{The assembled statement for $\DFC$}\label{app:R0D}
 
 \begin{theorem}[computer-assisted]\label{thm:R0D}
-At every fold state of $\Rz$ in $\DFC$, $r$ and $q^*$ are Hurwitz and (R1)--(R5) hold.
+At every fold state of $\Rz$ in $\DFC$, $r$ and $q^*$ are Hurwitz and (R1)--(R4) hold.
 \end{theorem}
 
 \begin{proof}
@@ -1499,75 +1579,24 @@ two independent chart implementations.\else The images of $\cE\cdot Z_0$, $\cE\c
 computed by two independent implementations. For $\cE\cdot K_2$, the largest computation of this proof, one
 implementation covers all $24$ pieces and the second has been run on $6$ of them, so on the other $18$ pieces the
 certificate rests on a single (exact) implementation (Appendix~\ref{app:cert}).\fi
-\item \emph{(R2)}: by Lemma~\ref{lem:R234}(i); $\ell_1$ has nonnegative coefficients ($196$ terms), and $P_\delta$
-($152{,}728$ terms, $19$ negative) is nonnegative on $\Rz$ (chart images of $106.2$ million terms, none negative); a
-nonnegative $P_\delta$ gives $t_\delta\le L_3<\delta_2$.
-\item \emph{(R3)}: by Lemma~\ref{lem:R234}(ii); at the fold $\mu_1=-h^*[(r_2D_2-D_4)+h^*D_2^2]$ and
+\item \emph{(R2)}: by Lemma~\ref{lem:R234}(i); at the fold $\mu_1=-h^*[(r_2D_2-D_4)+h^*D_2^2]$ and
 $a_2|\mu_1|-2\mu_0=h^*[r_2(r_2D_2-D_4)-2\cE-2D_2r_4+h^*D_2(2r_2D_2-3D_4)+h^{*2}D_2^3]$, and the three polynomials in
 brackets ($217$, $1{,}911$ and $217$ terms) have nonnegative coefficients.
-\item \emph{(R4)}: by Lemma~\ref{lem:R234}(iii); $\cE$ times the condition is
+\item \emph{(R3)}: by Lemma~\ref{lem:R234}(ii); $\cE$ times the condition is
 $\cE\,r_2(2r_2^2-9r_4)+r_6(2D_2r_2^2-3D_2r_4-6r_2D_4)$, nonnegative on $\Rz$ (chart images of $2{,}546{,}920$ and
 $5{,}438{,}444$ terms, none negative).
-\item \emph{(R5)}: by Proposition~\ref{prop:window}, $D(q_0)<0$ and Proposition~\ref{prop:face}; in $\DFC$, $\mathcal W=c_0^2P$.
-The hypotheses $\delta_1<\beta_1$ and (R2) of Proposition~\ref{prop:window} are the first two items, and $\gamma_2<\beta_2$,
-used there for $B<0$ on the window, follows from (R2) as shown in its proof. \qedhere
+\item \emph{(R4)}: by Proposition~\ref{prop:window}, $D(q_0)<0$ and Proposition~\ref{prop:face}; in $\DFC$, $\mathcal W=c_0^2P$.
+The hypotheses $\delta_1<\beta_1$ and (R2) of Proposition~\ref{prop:window} are among the previous items. \qedhere
 \end{itemize}
 \end{proof}
 
 \subsection{The reversible network}\label{app:R0R}
 
 Propositions~\ref{prop:FB} and~\ref{prop:window} and Lemma~\ref{lem:R234} are statements about a fold state with $r$
-and $q^*$ Hurwitz and hold verbatim in $\DFCR$; what changes are the polynomial inequalities that feed them. The test
-$P_\delta>0$ used for (R2) in $\DFC$ is false on $\Rz^R$ (Appendix~\ref{app:fail}, item~\ref{f:H2}); it is replaced by
-an exact criterion. The face inequality of Proposition~\ref{prop:face} lives on the face $c_2=\dots=c_5=0$; for $\DFCR$
+and $q^*$ Hurwitz and hold verbatim in $\DFCR$; what changes are the polynomial inequalities that feed them.
+Lemma~\ref{lem:second} is proved for both networks at once. The face inequality of Proposition~\ref{prop:face} lives on the face $c_2=\dots=c_5=0$; for $\DFCR$
 the window inequality is reduced to the face $c_2=0$ and a transverse inequality (two other natural window rules are
 false on $\Rz^R$, Appendix~\ref{app:fail}, item~\ref{f:win}).
-
-\paragraph{The root order (R2).} Put $V_2=\ell_1r_3-2r_1\ell_0$ and $N=\ell_1^2D(t_\delta)=r_5\ell_1^2-r_3\ell_0\ell_1+
-r_1\ell_0^2$, with $\ell_0,\ell_1,t_\delta$ as in Lemma~\ref{lem:R234}(i). Since $r_1\Delta_o-D_1D=\ell_0-\ell_1x$,
-$N=r_1\operatorname{Res}_x(D,\Delta_o)$.
-
-\begin{lemma}\label{lem:R2res}
-At a fold state with $r$ Hurwitz and $\ell_1>0$, (R2) holds if and only if $V_2>0$ or $N<0$.
-\end{lemma}
-
-\begin{proof}
-By Lemma~\ref{lem:R234}(i), (R2) is $t_\delta<\delta_2$. The midpoint of the roots of $D$ is $r_3/(2r_1)$, and
-$V_2=2r_1\ell_1(r_3/(2r_1)-t_\delta)$. If $V_2>0$, then $t_\delta$ lies below the midpoint, hence below $\delta_2$. If
-$V_2\le0$, then $t_\delta\ge r_3/(2r_1)>\delta_1$, so $t_\delta<\delta_2$ if and only if $D(t_\delta)<0$, i.e.\ $N<0$.
-\end{proof}
-
-\begin{proposition}\label{prop:R2R}
-\ifRcomplete At every fold state of $\Rz^R$, (R2) holds.\else If (OC1) holds, then (R2) holds at every fold state of
-$\Rz^R$.\fi
-\end{proposition}
-
-\begin{proof}
-In the flux variables of $\DFCR$, $\ell_1=(c_0+c_2)\hat\ell_1$, where $\hat\ell_1$ has $1{,}107$ terms, none negative
-($\ell_1$ itself has $2{,}156$ terms, none negative), so $\ell_1>0$ and Lemma~\ref{lem:R2res} applies; it suffices
-that $N<0$ on $\Rz^R\cap\{V_2\le0\}$\ifRcomplete\else, which is (OC1)\fi. \ifRcomplete It is proved on the two charts of $\Rz^R$
-(Appendix~\ref{app:charts}) by a gated certificate $m\cdot(-N)=\sigma_1\cdot(-V_2)+\sigma_0$, with $m\ne0$ and
-$m,\sigma_1,\sigma_0$ polynomials with nonnegative coefficients in the chart variables, which gives $N<0$ wherever
-$V_2\le0$\else The intended proof is a gated certificate on the two charts of $\Rz^R$
-(Appendix~\ref{app:charts}), $m\cdot(-N)=\sigma_1\cdot(-V_2)+\sigma_0$ with $m\ne0$ and $m,\sigma_1,\sigma_0$
-polynomials with nonnegative coefficients in the chart variables, which would give $N<0$ wherever $V_2\le0$\fi\pending{R2-R}{N < 0 on R0^R where V2 <= 0 (gated certificate m(-N) = s1(-V2) + s0 on the R0 charts)}.
-\end{proof}
-
-\paragraph{Supporting evidence: the face $F_0$.} The following computation is not part of any proof. Let
-$F_0=\{h_{\ME}=h_{\MpE}=0\}$; it lies outside the open orthant, and it meets the closure of $\Rz^R$ (both inequalities
-of $\Rz$ hold in the limit $h_{\MpE}\ll h_{\ME}\to0$ with the other coordinates fixed). The restriction of
-$(c_0+c_2)^2N$ to $F_0$, the part of degree zero in $(h_{\ME},h_{\MpE})$, is a polynomial with $1{,}378{,}542$ terms and no
-positive coefficient, so $N<0$ at every point of $F_0$ with the other coordinates positive. What this contributes: by
-continuity, $N<0$, and hence (R2), on the intersection of $\Rz^R$ with a neighbourhood of each such point; it also shows
-that the near-sharp behaviour of (R2) described below does not come from a sign change of $N$ on this face (the exact
-point of Appendix~\ref{app:fail}, item~\ref{f:H2}, has $h_{\ME}=2^{-19}$ and $h_{\MpE}\approx1.9\cdot10^{-6}$). It gives
-no bound that is uniform near $F_0$, and no information on the rest of $\Rz^R$.
-
-\noindent At exact points of $\Rz^R$ the root order (R2) holds with relative margin $(\delta_2-t_\delta)/\delta_1$ of
-order $10^{-11}$ (Appendix~\ref{app:fail}, item~\ref{f:H2}), so no rational test point below $\delta_2$ that depends on
-$(r_1,r_3,r_5)$ alone can replace $N$. Other evidence that $N<0$ there, also not part of a proof: no point with (R2) false was
-found in more than half a million exact evaluations on $\Rz^R$, and a heuristic search over scaling directions found no direction
-in which a positive monomial of $N$ dominates where $V_2<0$ dominates.
 
 \paragraph{The window inequality.} In $\DFCR$ every $D_k$ is divisible by the binding flux $b=c_0+c_2$ of $\ME$,
 $D_k=b\hat D_k$ with $\hat D_k$ free of $b$; so $z_0=\hat D_4/\hat D_2$, $\varpi=b\hat\varpi$, $\Delta_o=b\hat\Delta_o$
@@ -1600,7 +1629,7 @@ $\hat{\mathcal W}\ge0$ on $I$, and $\mathcal W=b\hat{\mathcal W}$.
 \begin{proposition}\label{prop:faceR}
 On the face $c_2=0$ of $\DFCR$ (with $c_3,c_4,c_5\ge0$), at every point with $G\ge0$, the quantities $Q_0$, $Q_3$ and
 $U$ of \eqref{eq:six} are nonnegative, and \ifRcomplete so are $W_1$, $W_3$, $W_4$. Hence (b) of Lemma~\ref{lem:affb}
-holds.\else if (OC3) holds, so are $W_1$, $W_3$, $W_4$, and then (b) of Lemma~\ref{lem:affb} holds.\fi
+holds.\else if (OC2) holds, so are $W_1$, $W_3$, $W_4$, and then (b) of Lemma~\ref{lem:affb} holds.\fi
 \end{proposition}
 
 \begin{proof}
@@ -1608,7 +1637,7 @@ On the face, $G_v$, $\hat H_3$, $\kappa$ and $Q_4$ remain coefficientwise nonneg
 to \eqref{eq:six} carries over, and $Q_0=\hat H_3N_z\ge0$ follows as in Proposition~\ref{prop:face}. $Q_3\ge0$ and
 $U\ge0$ are certified on the gate by certificates of the form of Table~\ref{tab:face} ($469{,}836$ and $955{,}786$ terms
 in $S_0$, two independent verifiers). \ifRcomplete $W_1$, $W_3$ and $W_4$ are nonnegative on the gate by certificates of
-the same form\else That $W_1$, $W_3$ and $W_4$ are nonnegative on the gate is (OC3), to be certified in the same
+the same form\else That $W_1$, $W_3$ and $W_4$ are nonnegative on the gate is (OC2), to be certified in the same
 form\fi\pending{window-face-R}{W1, W3, W4 >= 0 under the gate G >= 0 on the face c2 = 0 of DFC_R (c3, c4, c5 >= 0)}; for $W_1$,
 as in Proposition~\ref{prop:face}, it suffices to certify $Q_1\ge0$ on $\{Q_2\ge0\}$ and $W_3\ge0$, by the identity
 $G_vW_1=W_3+GQ_0-G^2Q_2$.
@@ -1670,9 +1699,9 @@ $x=z_0$ and $x=z_1$ alone there is also a single certificate ($78$ multiplier te
 which the proposition makes redundant.
 
 \begin{theorem}[computer-assisted]\label{thm:R0R}
-At every fold state of $\Rz^R$ in $\DFCR$, $r$ and $q^*$ are Hurwitz, and (R3) and (R4) hold. \ifRcomplete (R1), (R2)
-and (R5) hold as well.\else If (OC1)--(OC3) hold, then (R1), (R2) and (R5) hold as well: (R1) under (OC2), (R2)
-under (OC1), and (R5) under (OC1)--(OC3).\fi
+At every fold state of $\Rz^R$ in $\DFCR$, $r$ and $q^*$ are Hurwitz, and (R2) and (R3) hold. \ifRcomplete (R1) and
+(R4) hold as well.\else If (OC1) and (OC2) hold, then (R1) and (R4) hold as well: (R1) under (OC1), and (R4) under (OC1) and
+(OC2).\fi
 \end{theorem}
 
 \begin{proof}
@@ -1686,18 +1715,17 @@ $\{r_6>0\}$: its chart image has $11{,}979{,}168$ terms, none negative after a d
 ($181{,}524$) and $\cE\cdot W_\zeta$ ($887{,}720$) are nonnegative on $\Rz^R$ (chart images of $69$ million, $118$ million
 and $1.0$ billion terms; the pieces with a negative coefficient are expanded in the original flux variables, where none
 remains: $4.6$, $1.9$ and $26.4$ billion terms). $\cE\cdot K_2$ ($37{,}380{,}023$ terms in binding-flux variables, $24$
-chart pieces) is nonnegative on $\Rz^R$ \ifRcomplete in the same way\else by (OC2), to be certified in the same way\fi\pending{lowfreq-K2-R}{E K2 >= 0 on R0^R for DFC_R: chart all 24
+chart pieces) is nonnegative on $\Rz^R$ \ifRcomplete in the same way\else by (OC1), to be certified in the same way\fi\pending{lowfreq-K2-R}{E K2 >= 0 on R0^R for DFC_R: chart all 24
 pieces (binding-flux images, flux expansion of negative pieces)}.
-\item \emph{(R2)}: Proposition~\ref{prop:R2R}\ifRcomplete\else{} (under (OC1))\fi.
-\item \emph{(R3)}: by Lemma~\ref{lem:R234}(ii); the three bracketed polynomials have $2{,}618$, $57{,}931$ and $2{,}618$
+\item \emph{(R2)}: by Lemma~\ref{lem:R234}(i); the three bracketed polynomials have $2{,}618$, $57{,}931$ and $2{,}618$
 terms in $\DFCR$, none negative.
-\item \emph{(R4)}: by Lemma~\ref{lem:R234}(iii), by a chart and domination in binding-flux variables, as in $\DFC$.
-\item \emph{(R5)}: by Proposition~\ref{prop:window}. $D(q_0)<0$ holds in both networks (the expansion quoted after
+\item \emph{(R3)}: by Lemma~\ref{lem:R234}(ii), by a chart and domination in binding-flux variables, as in $\DFC$.
+\item \emph{(R4)}: by Proposition~\ref{prop:window}. $D(q_0)<0$ holds in both networks (the expansion quoted after
 Proposition~\ref{prop:window} is in the variables of $\DFCR$), and $\mathcal W\ge0$ on $[z_0,\nu_1]$ wherever $z_0\le\nu_1$ by
 Lemma~\ref{lem:affb}: its hypothesis (a) holds because, wherever $z_0\le\nu_1$, $\hat\Delta_o\le0$ on $[z_0,\nu_1]$ and
 $\mathcal W(\nu_1)\ge0$, by coefficientwise expansions and exact certificates of the same form as the one for $D(z_0)$ (two gates, $17$ and $735$ multiplier terms, $412{,}093$ terms in $\sigma_0$), (b) is
-Proposition~\ref{prop:faceR} and (c) is Proposition~\ref{prop:transR}\ifRcomplete\else{} (so (R5) uses (OC3) and,
-through the hypotheses $\delta_1<\beta_1$ and (R2) of Proposition~\ref{prop:window}, (OC2) and (OC1))\fi. \qedhere
+Proposition~\ref{prop:faceR} and (c) is Proposition~\ref{prop:transR}\ifRcomplete\else{} (so (R4) uses (OC2) and,
+through the hypothesis $\delta_1<\beta_1$ of Proposition~\ref{prop:window}, (OC1))\fi. \qedhere
 \end{itemize}
 \end{proof}
 \section{The charts}\label{app:charts}
@@ -1818,43 +1846,49 @@ $\Delta_5(Q_t)-r_6P\ge0$ with $P$ of nonnegative coefficients does not exist: th
 monomial basis is infeasible (margin $-328$). Theorem~\ref{thm:33a} holds; the chart \eqref{eq:r6chart} of
 $\{r_6>0\}$ is what makes the positivity visible.
 
-\item\label{f:H2b} \emph{The test $t_\delta<r_3/(2r_1)$ for (R2) in $\DFC$.} With $\ell_0,\ell_1$ of
-Lemma~\ref{lem:R234}, the simplest rational test for $t_\delta<\delta_2$ uses $\delta_2\ge r_3/(2r_1)$, i.e.\
-$\ell_1r_3-2r_1\ell_0>0$. It is false on $\Rz$ of $\DFC$: at $c_0=63214303307/2^{19}$, $c_1=16161/2^{16}$ and
+\item\label{f:H2b} \emph{Rational tests for the root order $\delta_2<\alpha_2$ in $\DFC$.} With $\ell_0,\ell_1$ of
+Section~\ref{app:second} and $\ell_1>0$, $r_1A(\delta_2)=h^*(\ell_0-\ell_1\delta_2)$ by \eqref{eq:lin}, so the root order
+$\alpha_1<\delta_2<\alpha_2$, i.e.\ $A(\delta_2)<0$, holds if and only if $t_\delta:=\ell_0/\ell_1<\delta_2$. The simplest
+rational test for this uses $\delta_2\ge r_3/(2r_1)$, i.e.\ $\ell_1r_3-2r_1\ell_0>0$. It is false on $\Rz$ of $\DFC$: at $c_0=63214303307/2^{19}$, $c_1=16161/2^{16}$ and
 \[
 h=\Big(\frac7{2^{20}},\ \frac{770803173}{2^{20}},\ \frac{38605062207}{2^{18}},\ \frac{11}{2^{15}},\ \frac{194201}{2^{18}},\
 \frac{351441}{2^{19}},\ \frac{117}{2^{20}},\ \frac{11}{2^{15}}\Big)
 \]
-it is negative (about $-1.8\cdot10^{39}$), while (R2) holds and $S$ has no positive root. The test $P_\delta>0$,
-which replaces $r_3/(2r_1)$ by the mean $L_3$, is certified on $\Rz$ of $\DFC$ (Theorem~\ref{thm:R0D}).
+it is negative (about $-1.8\cdot10^{39}$), while $\delta_2<\alpha_2$ holds and $S$ has no positive root. A finer test
+replaces $r_3/(2r_1)$ by the mean $L_3=(\delta_1^3+\delta_2^3)/(\delta_1^2+\delta_2^2)<\delta_2$; it reads
+$P_\delta:=\ell_1r_3(r_3^2-3r_1r_5)-r_1\ell_0(r_3^2-2r_1r_5)>0$, and $P_\delta$ is certified nonnegative on $\Rz$ of $\DFC$
+(chart images of $106.2$ million terms, none negative; package item \texttt{R234-i}). So in $\DFC$ the root order $\delta_2<\alpha_2$ holds on
+all of $\Rz$. The proof does not use this.
 
-\item\label{f:H2} \emph{The test $P_\delta>0$ for (R2) in $\DFCR$.} It is false on $\Rz^R$: at
+\item\label{f:H2} \emph{The same root order in $\DFCR$.} The test $P_\delta>0$ is false on $\Rz^R$: at
 $c=(16,2^{21},2^{20},1,1,1)$ and
 \[
 h=\big(\tfrac1{16},\ 32,\ \tfrac{40961}{262144},\ 2097184,\ \tfrac1{524288},\
 \tfrac{420959080083620371}{220696963913108972109824},\ 32,\ 32\big)
 \]
-$P_\delta<0$, while (R2), (R3), (R4), the hypotheses of Proposition~\ref{prop:FB} and the conclusion of
+$P_\delta<0$, while $\delta_2<\alpha_2$, (R2), (R3), the hypotheses of Proposition~\ref{prop:FB} and the conclusion of
 Proposition~\ref{prop:R} hold; in fact $S$ has no positive root. At the same point the test of item~\ref{f:H2b} fails
 too. At the $\DFC$ face of the point ($c_2=\dots=c_5=0$) $P_\delta>0$. In the chart computation of $P_\delta$ on $\Rz^R$
 the piece of $c_0$-degree $4$ in the second chart case keeps $22{,}176$ negative coefficients after expansion, and at an
 exact point of that chart the piece alone is negative; so no finer chart can certify it piece by piece. The repository
 records ten exact near-sharp points of $\Rz^R$, with relative gap $(\delta_2-t_\delta)/\delta_1$ between
 $1.28\cdot10^{-11}$ and $4.07\cdot10^{-4}$ and $\delta_1/\delta_2$ between $0.418$ and $0.439$. At all ten, $r$ and $q^*$
-are Hurwitz, (R2) holds, $P_\delta<0$, $N<0$, the hypotheses of Proposition~\ref{prop:FB} hold and $S$ has no positive
+are Hurwitz, $\delta_2<\alpha_2$, $P_\delta<0$, the hypotheses of Proposition~\ref{prop:FB} hold and $S$ has no positive
 root; at three of them (gaps $1.28\cdot10^{-11}$, $1.35\cdot10^{-11}$ and $1.44\cdot10^{-5}$) an independent evaluation
 confirmed all hypotheses of Proposition~\ref{prop:R}. At the sharpest point the Lehmer-mean tests $t_\delta<L_p$ fail
 for $p\le30$ and pass for $p=31$ ($p=1,2,3$ are the tests of item~\ref{f:H2b}, the one obtained from the mean
-$(\delta_1^2+\delta_2^2)/(\delta_1+\delta_2)$, and $P_\delta>0$). This is why Proposition~\ref{prop:R2R} uses the exact criterion of
-Lemma~\ref{lem:R2res}, in which the resultant $N$ replaces every rational test point.
+$(\delta_1^2+\delta_2^2)/(\delta_1+\delta_2)$, and $P_\delta>0$). So no rational test point that depends on $(r_1,r_3,r_5)$ alone is practical, and the
+exact criterion, through $\operatorname{Res}_x(D,\Delta_o)$, resisted certification. We have no proof that $\delta_2<\alpha_2$ on
+all of $\Rz^R$, although no point where it fails was found in more than half a million exact evaluations. This is why
+Proposition~\ref{prop:R} does not assume it and uses Lemma~\ref{lem:second} instead.
 
-\item\label{f:H5r} \emph{The test $6a_4\le a_2r_2$ for (R4).} Lemma~\ref{lem:R234}(iii) uses
+\item\label{f:H5r} \emph{The test $6a_4\le a_2r_2$ for (R3).} Lemma~\ref{lem:R234}(ii) uses
 $\beta_1<2a_4/a_2\le(2r_2^2-3r_4)/(3r_2)\le x^*$. The simpler test with $r_2/3$ in place of $(2r_2^2-3r_4)/(3r_2)$, i.e.\
 $6a_4\le a_2r_2$, is false on $\Rz$ of $\DFC$: at $c_0=7597/2^{24}$, $c_1=83745/2^{24}$, $h_{\Mp}=928645817/2^{22}$,
 $h_{\Mpp}=3041243557/2^{24}$, $h_F=417267463/2^{22}$, $h_{\ME}=1707/2^{23}$, $h_{\MppF}=1669085151/2^{24}$,
 $h_{\MpF}=40946506549/2^{24}$ and rationals $h_E\approx6.023\cdot10^{-4}$, $h_{\MpE}\approx254.697$ (with $34$- and
-$71$-digit numerators, in the repository) one has $6a_4>a_2r_2$, while (R4) holds ($\beta_1<\gamma_3$), the inequality
-of Lemma~\ref{lem:R234}(iii) holds, and $S$ has no positive root.
+$71$-digit numerators, in the repository) one has $6a_4>a_2r_2$, while (R3) holds ($\beta_1<\gamma_3$), the inequality
+of Lemma~\ref{lem:R234}(ii) holds, and $S$ has no positive root.
 
 \item\label{f:win} \emph{Window rules through an auxiliary quartic.} Put $\tilde u=-r_3x^2+r_1r_4x-r_1r_6$,
 $\tilde v=r_1(r_3x-r_5)$ and $\Psi_3=\tilde uB-\tilde vA$, a quartic in $x$. The identity
@@ -2072,7 +2106,7 @@ statements from the reaction lists, with its own builders and planted controls, 
 mode (up to tens of core-hours). The last column of Table~\ref{tab:certs} gives, for each statement, the item of the
 package that checks it and its mode, or says that it is not in the package and why. A statement marked ``not in
 package'' is checked only by the computations in the repository named in the other columns. The package names $K_1$,
-$K_2$, $P_\delta$ and the condition of Lemma~\ref{lem:R234}(iii) \texttt{K\_c}, \texttt{K\_m1}, \texttt{H2r'} and
+$K_2$, $P_\delta$ and the condition of Lemma~\ref{lem:R234}(ii) \texttt{K\_c}, \texttt{K\_m1}, \texttt{H2r'} and
 \texttt{N5a}, and $U$, $W_4$, $G$, $\Lambda$ \texttt{U2p}, \texttt{W4p}, \texttt{GB0}, \texttt{L}.
 
 {\small
@@ -2099,18 +2133,16 @@ Charts of $\Rz$, $\{D_6>0\}$, $\{r_6>0\}$ (Lemma~\ref{lem:charts}) & identities 
 $r$ Hurwitz on $\Rz$, $\Delta_5(r)$ & $1{,}373{,}219$ image terms ($\DFC$); $11{,}979{,}168$ ($\DFCR$) & $\DFC$: 2 builders, chart identity symbolic; $\DFCR$: domination step re-derived independently & $\DFC$: \texttt{r-hurwitz} (q), \texttt{charts-ctl} (f); $\DFCR$: \texttt{r-hurwitz-R} (f)\\
 $Y>0$ & $537{,}756$ + $478{,}119$ image terms ($\DFC$) & 3 builders; control $r_5a_5-2r_6a_4$ fails & $\DFC$: \texttt{Y-A}, \texttt{Y-B} (q); $\DFCR$: \texttt{Y-R} (f)\\
 Prop.~\ref{prop:FB}: $\cE Z_0$, $\cE K_1$, $\cE K_2$, $\cE W_\zeta$ ($\DFC$) & $11.9$M, $14.9$M, $1{,}091.1$M, $67.1$M image terms & 2 impl.\ \ifRcomplete on all pieces\else on all pieces except $18$ of $24$ pieces of $\cE K_2$\fi; condition-specific planted controls detected by both & \texttt{FB-Z0} (q); \texttt{FB-Kc}, \texttt{FB-Wz}, \texttt{FB-Km1} (f); second impl.\ of $\cE K_2$ on all pieces: \texttt{Km1-impl2} (f; not yet run)\\
-Lemma~\ref{lem:R234}(i), $P_\delta$ ($\DFC$) & $106.2$M image terms, 26 pieces & 2 builders & \texttt{R234-i} (f)\\
-Lemma~\ref{lem:R234}(ii) & $217$, $1{,}911$, $217$ terms ($\DFC$); $2{,}618$, $57{,}931$, $2{,}618$ ($\DFCR$) & coefficientwise, 2 impl. & $\DFC$: \texttt{coefwise} (q); $\DFCR$: \texttt{R3-R} (q)\\
-Lemma~\ref{lem:R234}(iii) & $2.55$M + $5.44$M image terms ($\DFC$); $67{,}500$ terms in binding-flux variables ($\DFCR$) & 2 builders ($\DFC$); 1 impl.\ and a partial recheck ($\DFCR$); the weaker test of Appendix~\ref{app:fail}, item~\ref{f:H5r}, fails & \texttt{R234-iii} (f); \texttt{33bR-R4} (f; not yet run)\\
+Lemma~\ref{lem:second}: \eqref{eq:three} & $446$, $1{,}907$, $1{,}658$ terms ($\DFC$); $11{,}370$, $57{,}525$, $82{,}667$ ($\DFCR$) & coefficientwise; 2 builders; Steps~1 and~2 also tried on random states and random numbers (evidence); controls with a wrong constant or without the third polynomial fail & not in package (\texttt{supplementary/} \texttt{checks/second-root}; about a minute)\\
+Lemma~\ref{lem:R234}(i) & $217$, $1{,}911$, $217$ terms ($\DFC$); $2{,}618$, $57{,}931$, $2{,}618$ ($\DFCR$) & coefficientwise, 2 impl. & $\DFC$: \texttt{coefwise} (q); $\DFCR$: \texttt{R3-R} (q)\\
+Lemma~\ref{lem:R234}(ii) & $2.55$M + $5.44$M image terms ($\DFC$); $67{,}500$ terms in binding-flux variables ($\DFCR$) & 2 builders ($\DFC$); 1 impl.\ and a partial recheck ($\DFCR$); the weaker test of Appendix~\ref{app:fail}, item~\ref{f:H5r}, fails & \texttt{R234-iii} (f); \texttt{33bR-R4} (f; not yet run)\\
 $D(q_0)<0$ & $14{,}812{,}669$ terms & orthant; second check on the $\DFC$ face ($92{,}865$ terms) & \texttt{dq-orthant} (f), \texttt{dq-face} (q)\\
 $z_0\ge\delta_1$ & $\sigma_1$: 155 terms, $\sigma_0$: $190{,}483$ & exact; perturbed gate detected & \texttt{m1} (q)\\
 Prop.~\ref{prop:face} & Table~\ref{tab:face} & 2 verifiers; mod-$p$ identity at 9 points independent of the polynomial library; for the largest certificate the coefficient bound $2^{97}$ and degree $37$ make an undetected error less likely than $2^{-330}$ & Table~\ref{tab:face} (q); \texttt{face-W3-ctl} (f); $G_v$, $\kappa$, $\hat H_3$: \texttt{coefwise} (q)\\
 Thm~\ref{thm:R0R}: $\cE Z_0$, $\cE K_1$, $\cE W_\zeta$ ($\DFCR$) & $4.6$, $1.9$, $26.4$ billion terms after expansion & 1 impl.\ each; per-condition planted control detected & \texttt{33bR-Z0}, \texttt{33bR-Kc}, \texttt{33bR-Wz} (f); pipeline: \texttt{dfcr-smoke} (q)\\
-Thm~\ref{thm:R0R}: $\cE K_2$ ($\DFCR$) & $37{,}380{,}023$ terms, $24$ pieces & \ifRcomplete chart pieces\else open condition (OC2); $7$ of $24$ pieces done\fi & not in package (\ifRcomplete to be added\else not complete\fi)\\
+Thm~\ref{thm:R0R}: $\cE K_2$ ($\DFCR$) & $37{,}380{,}023$ terms, $24$ pieces & \ifRcomplete chart pieces\else open condition (OC1); $7$ of $24$ pieces done\fi & not in package (\ifRcomplete to be added\else not complete\fi)\\
 Prop.~\ref{prop:faceR}: $Q_3$, $U$ ($\DFCR$) & $469{,}836$; $955{,}786$ terms in $S_0$ & 2 verifiers; planted errors detected & \texttt{O3-Q3}, \texttt{O3-U2p} (q)\\
-Prop.~\ref{prop:faceR}: $W_1,W_3,W_4$ ($\DFCR$) & --- & \ifRcomplete gated certificates\else open condition (OC3)\fi & not in package (\ifRcomplete to be added\else not yet computed\fi)\\
-Prop.~\ref{prop:R2R}: $\ell_1$, and $N$ on $\Rz^R\cap\{V_2\le0\}$ & $\hat\ell_1$: $1{,}107$ terms & $\ell_1$ coefficientwise; $N$: \ifRcomplete gated certificate\else open condition (OC1)\fi & $\ell_1$: \texttt{R2R-face} (q); $N$: not in package (\ifRcomplete to be added\else not yet computed\fi)\\
-Face $F_0$ computation after Prop.~\ref{prop:R2R} (evidence) & $1{,}378{,}542$ terms & 2 builders; planted error gives $1{,}808$ positive terms & \texttt{R2R-face} (q)\\
+Prop.~\ref{prop:faceR}: $W_1,W_3,W_4$ ($\DFCR$) & --- & \ifRcomplete gated certificates\else open condition (OC2)\fi & not in package (\ifRcomplete to be added\else not yet computed\fi)\\
 Lemma~\ref{lem:affb}(a) ($\DFCR$); end values of Prop.~\ref{prop:transR} (redundant) & $17$/$735$ and $78$ multiplier terms; $\sigma_0$: $412{,}093$, $81{,}180$ & exact & \texttt{window-R} (q)\\
 Prop.~\ref{prop:transR} ($\DFCR$): $\hat Q_0,\dots,\hat Q_4$, $N_3$ on $V_3\ge0$, $\hat Q_1,\hat Q_2,\hat Q_3$ on $T_1\ge0$ & multipliers $2$; $52$, $21$, $19$ terms; $S_0$: $78{,}625$; $40{,}293$; $487{,}562$; $6{,}426{,}951$ & exact; 2 verifiers with own builders; identity mod primes near $2^{61}$; planted mutants detected & coefficient facts: \texttt{leaf3-facts} (q); \texttt{leaf3-N3}, \texttt{leaf3-Qh3}, \texttt{leaf3-Qh2} (q); \texttt{leaf3-Qh1} (f)\\
 Appendix~\ref{app:fail} points & exact rational points & original computation and an independent exact re-evaluation & item~\ref{f:H2}: \texttt{witness} (q); items 1, 2, 4, 5: not in package (points and re-evaluation scripts in the repository)\\

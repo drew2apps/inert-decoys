@@ -1,5 +1,8 @@
 # Verification package: decoy-induced oscillation in the dual futile cycle
 
+Statement numbers here, in STATEMENTS.md and in `verify_all.py --list` are those of version 1.1 of the papers; comments and
+messages inside the other scripts still use those of version 1.0.
+
 This folder rechecks the computer-assisted statements of four papers from the reaction lists, with planted errors
 that must be caught:
 
@@ -38,17 +41,17 @@ for each network.
 | item | paper statement | how it is checked |
 |---|---|---|
 | `build` | polynomials from the reactions | builder 1 and builder 2 agree for DFC and DFC_R, mod 3 primes |
-| `coefwise` | Lemma B.2(ii); parts of "r Hurwitz" (Thm B.5, B.11); Gv, κ, Ĥ3 (Prop. B.4) | the polynomials have no negative coefficient; term counts as recorded |
+| `coefwise` | Lemma B.2(i); parts of "r Hurwitz" (Thm B.6, B.10); Gv, κ, Ĥ3 (Prop. B.4) | the polynomials have no negative coefficient; term counts as recorded |
 | `pencil-D1-4`, `pencil-D5-sliced`, `pencil-D5` | Thm 4.4 for DFC | Δ1…Δ4 of r + tλD are coefficientwise positive; Δ5 under the chart of {r6 > 0} has 13,550,503 terms, none negative, by two routes |
 | `33aR` (full) | Thm 4.4 for DFC_R | 876 slices, 8.1·10⁹ terms (64.5 core-hours), then a second implementation (recipe, 89.0 core-hours: 77.5 for the expansions and 11.5 for the point values, the measured sum of the per-slice times of the recorded run) |
 | `D6pos-*` (full) | Prop. 4.5 (Table 2) | three charts of {D6 > 0}: P2, P1a and P1b (4.9M, 32.1M and 235.6M terms), plus a second implementation |
-| `r-hurwitz`, `Y-A`, `Y-B` | Thm B.5: r Hurwitz on R0; Y > 0 | the chart image is regenerated, then checked by a **standard-library-only** checker (see below) |
-| `FB-*`, `R234-i`, `R234-iii` | Prop. B.1; Lemma B.2(i), (iii) (Thm B.5) | both region charts of R0, slice by slice and streamed; exact point identities; slice sums equal builder 2 |
+| `r-hurwitz`, `Y-A`, `Y-B` | Thm B.6: r Hurwitz on R0; Y > 0 | the chart image is regenerated, then checked by a **standard-library-only** checker (see below) |
+| `FB-*`, `R234-i`, `R234-iii` | Prop. B.1; App. D item 2; Lemma B.2(ii) (Thm B.6) | both region charts of R0, slice by slice and streamed; exact point identities; slice sums equal builder 2 |
 | `dq-face`, `dq-orthant` | D(q0) < 0 (remark after Prop. B.3) | coefficientwise: 92,865 terms on the DFC face (quick); 14,812,669 terms for DFC_R (full) |
 | `m1` | z0 ≥ δ1 (remark after Prop. B.3) | σ1 certificate (155 terms); σ0 has 190,483 terms, none negative |
 | `face-*` | Prop. B.4 (Table 3) | six certificates M·T = Σ S_g·g + S0; S0 is checked to have no negative coefficient, then a mod-p identity is checked against builder 2 |
-| `O3-*` | Prop. B.9: Q3, U for DFC_R | certificates on c2 = 0, with S0 of 469,836 and 955,786 terms |
-| `33bR-*` (full) | Thm B.11, (R1) and (R4) | DFC_R charts in binding-flux variables, with expansion (recipe; 0.2 to 3.8 core-hours each); `33bR-R4` is **not yet run** (estimate only) |
+| `O3-*` | Prop. B.8: Q3, U for DFC_R | certificates on c2 = 0, with S0 of 469,836 and 955,786 terms |
+| `33bR-*` (full) | Thm B.10, (R1) and (R3) | DFC_R charts in binding-flux variables, with expansion (recipe; 0.2 to 3.8 core-hours each); `33bR-R4` is **not yet run** (estimate only) |
 | `dfcr-smoke` | the same pipeline | a small condition, reproduced record by record |
 | `witness` | App. D item 3 (exact points; evidence) | exact rational arithmetic; these are evidence, not proof |
 | `layer`, `layer-all`, `layer-compact` | II Thm 4.3 | exact Lyapunov identities and LDLᵀ positivity for 24 segments and the single classes; tiling of the families; a plain-Fraction point check; a second, compact verifier |
@@ -64,12 +67,12 @@ for each network.
 | `nsite`, `nsite-all` | Lemma 5.1, Thm 5.2 | closed form, base states, Sturm isolation at Table 5 and lifts, double zero, binding variants |
 | `identities` | proofs of Sections 4 and App. B, D | the polynomial identities used in the written proofs (sympy) |
 | `pencilR-D3D4` | Thm 4.4 for DFC_R | Δ3, Δ4 of the pencil, sliced (33,846,152 terms) |
-| `R2R-face`, `window-R`, `R3-R`, `Y-R`, `r-hurwitz-R` | Prop. B.7, Lemma B.8, Prop. B.10, Thm B.11 | the DFC_R facts that are certified (the open conditions (OC1)–(OC3) are not) |
+| `R2R-face`, `window-R`, `R3-R`, `Y-R`, `r-hurwitz-R` | Sec. B.4, Lemma B.7, Prop. B.9, Thm B.10 | the DFC_R facts that are certified (the open conditions (OC1), (OC2) are not); the face N < 0 in `R2R-face` is no longer used |
 | `*-impl2` | Prop. B.1 | the second chart implementation (`lib/chart2.py`) with image counts equal to the first; `Km1-impl2` is **not yet run** (its time and memory are estimates) |
 | `lyapunov` | Prop. 3.8 | the second certificate on the same exact model: Krawczyk enclosure of the Hopf point, quotient Hurwitz, transversality, all nine eigenvalues separated; l1 by Kuznetsov's formula in two rational bases; enclosures compared with the `design` brackets by overlap; an independent 60-digit computation (Hassard–Kazarinoff–Wan formula) must lie inside every enclosure |
 | `scarce-mu0` | II Prop. 3.7 | the closed form μ0 by two implementations |
 | `lean` (full) | Thm 2.1, Lemma 2.2, Prop. 4.3, Prop. 3.3 | Lean 4.24 kernel checks (`lean/README.md`) |
-| `leaf3-*` | I Prop. B.10 for DFC_R, leaf (III) | four positivity certificates (N3 on V3 ≥ 0; Qh3, Qh2, Qh1 on T1 ≥ 0) and the coefficient facts of the convexity argument, with an own builder and a mod-p identity check against a Hessenberg characteristic polynomial (`leaf3-Qh1` full: 2 GB) |
+| `leaf3-*` | I Prop. B.9 for DFC_R, leaf (III) | four positivity certificates (N3 on V3 ≥ 0; Qh3, Qh2, Qh1 on T1 ≥ 0) and the coefficient facts of the convexity argument, with an own builder and a mod-p identity check against a Hessenberg characteristic polynomial (`leaf3-Qh1` full: 2 GB) |
 | `nonosc-counts` | II remark after Thm 4.3 | exact numbers of positive steady states at ten classes of family (i) |
 | `gt-markevich`, `gt-markevich-sym` | III Thm 28, Prop. 29 | Hurwitz determinants of the Markevich model in the steady-state chart (three implementations), clamped polynomials (two), and the rebinding rate symbolic |
 | `gt-cex` | III Prop. 17 | the regular switch that no decoy tips: Gröbner basis, siphons, two exact decisions |

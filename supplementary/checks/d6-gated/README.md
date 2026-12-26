@@ -20,7 +20,7 @@ that image in full (`p2/chart_sliced.py`); the second (`p2/slice2.py`) was run o
 ## Recheck
 
 The slice records (about 0.5 GB) are not in this repository. They are the files `d6-gated-T.tar` and `d6-gated-S.tar` of the Zenodo
-record 10.5281/zenodo.25618085. Unpack both, then, with Python 3, `python-flint` and `sympy`:
+record 10.5281/zenodo.25618084. Unpack both, then, with Python 3, `python-flint` and `sympy`:
 
 ```
 python3 -I cert/combine.py d6-gated-T                       # counts, and the sum of the slices at 6 rational points

@@ -3,8 +3,8 @@
  "files": [
   {
    "path": "README.md",
-   "sha256": "a8013f48ec2f7a5b202dce089abc635253fb9f65a2ff5c9f6c8e2712ab76a813",
-   "bytes": 16196,
+   "sha256": "d893f97a4d1b10fdb01b43b05f040283a33506e2d16e1006b6b22e8213b28042",
+   "bytes": 16439,
    "statement": "documentation",
    "verifier": "-",
    "paper": "-",
@@ -12,8 +12,8 @@
   },
   {
    "path": "STATEMENTS.md",
-   "sha256": "db8950a16139e9c63fc64feb804fe7d958d45daff4d37d197cfe9fe0b5bb82ed",
-   "bytes": 20941,
+   "sha256": "6407bac11d616c93dbab9b2de7f01e8bedeaccf50edd38873081a90613995cd7",
+   "bytes": 21155,
    "statement": "documentation",
    "verifier": "-",
    "paper": "-",
@@ -21,8 +21,8 @@
   },
   {
    "path": "items.py",
-   "sha256": "a3183a5dd8c5477bf4f710bba24d97c1c7952c8eb8b7ede3a09f1bfa3a217d8d",
-   "bytes": 33738,
+   "sha256": "492393798463db2c03a6a4d686f9e970a37e2426537d9264ea2a7b34fbd80c03",
+   "bytes": 33744,
    "statement": "code",
    "verifier": "-",
    "paper": "-",

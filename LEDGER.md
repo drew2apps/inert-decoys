@@ -13,7 +13,7 @@ only). None of the papers has been peer reviewed.
 | 2: ME, MppF never fire (Thm 4.4) | proof and exact | the reversible case is a 65 core-hour expansion, not in the quick set |
 | 2: M, Mpp never fire at stable states, irreversible binding | proof and exact | the written reduction |
 | 2: the case D6 > 0 of the next line (Prop. 4.5, reversible binding) | exact; about 25 core-hours, not in the quick set | 1,688 of 84,676 slices use a positive expansion of 2.8 billion terms that one implementation computed in full and a second only on test slices |
-| 2: the same, reversible binding (Thm 4.10) | **conditional** on (OC1)-(OC3) | three inequalities that are not certified |
+| 2: the same, reversible binding (Thm 4.10) | **conditional** on (OC1) and (OC2) | two inequalities that are not certified; Lemma B.5 is a written argument that no one outside the project has read |
 | 2: relaxation cycles at explicit constants (Thm 3.5); one orbit enclosed at binding rate 1/100 (Thm 3.7) | proof, exact, ball | the ball-arithmetic library Arb |
 | 2: Hopf points at stable states (Prop. 3.3) | exact; 21 of 29 also Lean | existence only; the decoy holds 92.5 % or more of its target |
 | 3: no periodic orbits for scarce enzymes (Thms 3.1, 3.8) | proof | the threshold is explicit but tiny without decoys, not explicit with them |
